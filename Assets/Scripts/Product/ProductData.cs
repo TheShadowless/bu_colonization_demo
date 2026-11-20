@@ -3,6 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ProductData", menuName = "Scriptable Objects/ProductData")]
 public sealed class ProductData : ScriptableObject
 {
+    public int startBid;
+    public int startAsk;
     public int id;
     public string productName;
     public Sprite[] icons;

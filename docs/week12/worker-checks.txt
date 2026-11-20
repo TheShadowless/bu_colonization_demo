@@ -1,0 +1,1 @@
+Actual farmer drag and profession selection -> expert x2; 3 reopens stable; actual drag back removes yield; warehouse adds one calculated turn.

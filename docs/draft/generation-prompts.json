@@ -254,5 +254,11 @@
       "key": "unit_cotton_weaver",
       "prompt": "ONE standalone historical strategy game unit sprite: a colonial textile weaver in work clothes, holding a folded cotton cloth and a wooden shuttle. Full body including feet entirely visible, centered, slight three-quarter view, single coherent subject. Detailed painterly realistic miniature with earthy palette and warm daylight to match bronze-framed terrain tiles. Readable silhouette at 256x256, no border, no scenery, no floor, no cast shadow, no typography, no watermark, no extra figures. True transparent background. Keep all equipment within square canvas with comfortable clear margin. Clothing broadly 1500–1700 inspired, artistic game design."
     }
+  ],
+  "assignments9to12SourceFiles": [
+    "../week12/art-source-prompts-assignment9.json",
+    "../week12/art-source-prompts-assignment10.json",
+    "../week12/art-source-prompts-assignment11.json",
+    "../week12/art-source-prompts-assignment12.json"
   ]
 }

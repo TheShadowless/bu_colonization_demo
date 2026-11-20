@@ -1,0 +1,58 @@
+[
+  {
+    "assignment": 9,
+    "images": 11,
+    "pptx": "Assignment9_Production_Chains.pptx",
+    "pngZip": "Assignment9_PNG.zip",
+    "attachments": [
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment9\\Assignment9_Production_Chains.pptx",
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment9\\Assignment9_PNG.zip"
+    ],
+    "sha256": {
+      "Assignment9_Production_Chains.pptx": "33c69cc9c8176f49dc65fd1e9e140edcb055e4e4eb0090940125a2c75895daf3",
+      "Assignment9_PNG.zip": "e05072709bbc8c70687f877fa0428f719ddbeffcaf7e157342781e4423292f23"
+    }
+  },
+  {
+    "assignment": 10,
+    "images": 16,
+    "pptx": "Assignment10_Starter_Buildings.pptx",
+    "pngZip": "Assignment10_PNG.zip",
+    "attachments": [
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment10\\Assignment10_Starter_Buildings.pptx",
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment10\\Assignment10_PNG.zip"
+    ],
+    "sha256": {
+      "Assignment10_Starter_Buildings.pptx": "1f70386cdde5c878deba6e49b2fe109a92427fcff26d374384d75c3e42f8cafa",
+      "Assignment10_PNG.zip": "4b8b361956cdc75468c9f37d5bbd800992859c682d053d13aa749af71f8b97dc"
+    }
+  },
+  {
+    "assignment": 11,
+    "images": 10,
+    "pptx": "Assignment11_Harbor_Dialogues_v3.pptx",
+    "pngZip": "Assignment11_PNG.zip",
+    "attachments": [
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment11\\Assignment11_Harbor_Dialogues_v3.pptx",
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment11\\Assignment11_PNG.zip"
+    ],
+    "sha256": {
+      "Assignment11_Harbor_Dialogues_v3.pptx": "11e329eb895372304f14332c7e55dcf4529978f3a9af6e68c8fed72495bee036",
+      "Assignment11_PNG.zip": "6664cb9163892ae6eba8bbc3a169a40c20e7e5d53f45799e71e31cb881159a44"
+    }
+  },
+  {
+    "assignment": 12,
+    "images": 7,
+    "pptx": "Assignment12_Core_Loop_Screens.pptx",
+    "pngZip": "Assignment12_PNG.zip",
+    "attachments": [
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment12\\Assignment12_Core_Loop_Screens.pptx",
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment12\\Assignment12_PNG.zip"
+    ],
+    "sha256": {
+      "Assignment12_Core_Loop_Screens.pptx": "f2d1c9fab58fe3640d6d7b75527cb5334c398bb77461ce01e9be8b07ad0cec78",
+      "Assignment12_PNG.zip": "5c20819a2f9cfdcb43e28ef917fffd72d86e2c8074f44c0542cb22af6902535c"
+    }
+  }
+]

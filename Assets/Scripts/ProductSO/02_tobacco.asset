@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5053cfd11df5f074684a2b9f2fe39e8d, type: 3}
   m_Name: 02_tobacco
   m_EditorClassIdentifier: Assembly-CSharp::ProductData
+  startBid: 5
+  startAsk: 8
   id: 2
   productName: Tobacco
   icons:

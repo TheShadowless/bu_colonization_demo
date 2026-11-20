@@ -90,5 +90,11 @@
     "passed": true,
     "evidence": "../week7/validation.json",
     "note": "Earlier entries above are historical pre-Week-7 verification."
+  },
+  "latestThroughAssignment12": {
+    "passed": true,
+    "evidence": "../week12/validation.json",
+    "buildResult": "Succeeded",
+    "historicalEntriesAbove": true
   }
 }

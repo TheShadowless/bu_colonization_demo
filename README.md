@@ -1,13 +1,15 @@
-# BU Colonization — Project Draft
+# Frontier & Crown — BU Colonization
 
-Unity project for the GIS334 Project Draft assignment.
+Unity project for the GI334 Project Draft assignment.
+
+Local integration through **Assignment 12**, 21 November 2026: Main Menu, original nation artwork, Town building art, Europe cargo/trade, seven dialogue portraits and first-time story screens. See [verification, values and scope](docs/week12/migration-report.md). Windows player: `Builds/FrontierAndCrown-A12/FrontierAndCrown.exe` (keep its Data folder and runtime files together). Assignment exports: [A9–A12](deliverables/assignments/). Delivery status: [record](docs/week12/delivery-status.json).
 
 ## Open the project
 
 1. Clone or download this repository.
 2. In Unity Hub, add the repository folder containing `Assets`, `Packages`, and `ProjectSettings`.
 3. Open with Unity **6000.3.19f1** and let Unity import assets and restore packages.
-4. Open `Assets/Scenes/Map01.unity` and press Play.
+4. Open `Assets/Scenes/MainMenu.unity` and press Play.
 
 ## Project contents
 

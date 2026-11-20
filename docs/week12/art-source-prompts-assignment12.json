@@ -1,0 +1,52 @@
+[
+  {
+    "key": "royal-commission",
+    "refs": [
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/portrait_king.png",
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/portrait_scout.png"
+    ],
+    "prompt": "Use case: historical-scene. Asset type: 16:9 full-screen narrative splash illustration for the established historical hex strategy game Frontier & Crown. Create a high quality painterly game illustration with realistic readable shapes, warm parchment-gold light, weathered materials, teal shadows, subtle hand-painted texture matching the attached game artwork. Wide 1920x1080 composition. No text, letters, numbers, interface, border, watermark or logo. Reserve calm lower fifth for a later editable navy caption panel. This is a fictionalized course game setting, do not depict a named historical ruler or include dates. Input image 1 is the fictional king's character and costume reference, image 2 is the player explorer's identity/costume reference. Scene: a restrained royal audience chamber. On the left the same pale-haired fictional king in red coat and blue sash is seated and gives a sealed rolled parchment commission toward the standing explorer on the right; the explorer in the brown leather coat, broad brown hat with feather, and cream shirt respectfully receives it with natural hands. A globe and navigation chart on a side table indicate an overseas expedition. Clearly communicate receiving the king's order to explore a new continent. Keep the two characters large, their gesture clear, a coherent whole scene; no giant written scroll, no crowds, no national flags.",
+    "method": "built-in image_gen",
+    "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-e1429f53-25a6-4ef4-b436-902b08296cc0.png"
+  },
+  {
+    "key": "new-continent",
+    "refs": [
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/portrait_scout.png",
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/europe-harbor.jpg"
+    ],
+    "prompt": "Use case: historical-scene. Asset type: 16:9 full-screen narrative splash illustration for the established historical hex strategy game Frontier & Crown. Create a high quality painterly game illustration with realistic readable shapes, warm parchment-gold light, weathered materials, teal shadows, subtle hand-painted texture matching the attached game artwork. Wide 1920x1080 composition. No text, letters, numbers, interface, border, watermark or logo. Reserve calm lower fifth for a later editable navy caption panel. This is a fictionalized course game setting, do not depict a named historical ruler or include dates. Input image 1 is the recurring explorer's identity/costume reference; image 2 is palette and painterly environment style only, NOT the destination. Scene from the deck of the Caravel at dawn: the same brown-hatted leather-coated explorer stands left foreground, seen three-quarter from behind, pointing toward a newly sighted coastline across teal ocean on the right. A green headland, a sheltered sandy crescent bay, mixed broadleaf forest, and low hills beyond. The distant coast is visually clear, open ocean connects ship to land. Taut ropes and a cream sail partially frame the image; realistic timber deck. This is an arrival/discovery moment before landing. No dock, European town, flags, smoke, battle or invented native settlement.",
+    "method": "built-in image_gen",
+    "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-5035c143-7cc6-4f1d-9718-b341c99f2dd7.png"
+  },
+  {
+    "key": "first-landfall",
+    "refs": [
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/portrait_scout.png",
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/europe-harbor.jpg"
+    ],
+    "prompt": "Use case: historical-scene. Asset type: 16:9 full-screen narrative splash illustration for the established historical hex strategy game Frontier & Crown. Create a high quality painterly game illustration with realistic readable shapes, warm parchment-gold light, weathered materials, teal shadows, subtle hand-painted texture matching the attached game artwork. Wide 1920x1080 composition. No text, letters, numbers, interface, border, watermark or logo. Reserve calm lower fifth for a later editable navy caption panel. This is a fictionalized course game setting, do not depict a named historical ruler or include dates. Input image 1 is the recurring explorer's identity/costume reference; image 2 is environment painting style/palette only. Scene: first landing at a new continent, viewed from shore. The same explorer in brown broad-brimmed feather hat and weathered leather coat has just stepped out of a wooden rowboat onto a sandy crescent beach in the left-middle foreground, a small crew of two carries rope and a wooden chest from the boat. A cream-sailed Caravel anchored offshore, teal water, green headland and mixed broadleaf forest continuous with a sheltered coastal bay. Clear footprints and first step make arrival readable. Warm morning light. No port or colony yet, no banners, no guns raised, no crowd, no writing.",
+    "method": "built-in image_gen",
+    "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-e4287704-e33d-495a-8b8c-b4b7a1305a53.png"
+  },
+  {
+    "key": "first-colony",
+    "refs": [
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/portrait_scout.png",
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/europe-harbor.jpg"
+    ],
+    "prompt": "Use case: historical-scene. Asset type: 16:9 full-screen narrative splash illustration for the established historical hex strategy game Frontier & Crown. Create a high quality painterly game illustration with realistic readable shapes, warm parchment-gold light, weathered materials, teal shadows, subtle hand-painted texture matching the attached game artwork. Wide 1920x1080 composition. No text, letters, numbers, interface, border, watermark or logo. Reserve calm lower fifth for a later editable navy caption panel. This is a fictionalized course game setting, do not depict a named historical ruler or include dates. Input image 1 is the recurring explorer's costume/identity reference; image 2 is painterly materials and palette only. Scene: founding the first modest coastal colony in the same green bay. A small newly built timber town hall and two simple timber houses with pitched shingle roofs, a half-built warehouse frame, a plank landing jetty, stacks of cut lumber. The explorer in brown hat and leather coat stands with a rolled plan near the unfinished town hall, two workers lift a timber beam, one female colonist in a cream bonnet carries supplies. Cultivated clearing is small with broadleaf forest and low green hills behind; cream-sailed Caravel in bay. Make this a believable beginning, not an established city. Warm afternoon light. No stone palace, industrial machinery, massive fortification, flags or writing.",
+    "method": "built-in image_gen",
+    "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-c5ad7af4-5b41-4531-9c30-9edf2ff34a1c.png"
+  },
+  {
+    "key": "first-europe-sale",
+    "refs": [
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/europe-harbor.jpg",
+      "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/outputs/Assignment11/assets/portrait_scout.png"
+    ],
+    "prompt": "Use case: historical-scene. Asset type: 16:9 full-screen narrative splash illustration for the established historical hex strategy game Frontier & Crown. Create a high quality painterly game illustration with realistic readable shapes, warm parchment-gold light, weathered materials, teal shadows, subtle hand-painted texture matching the attached game artwork. Wide 1920x1080 composition. No text, letters, numbers, interface, border, watermark or logo. Reserve calm lower fifth for a later editable navy caption panel. This is a fictionalized course game setting, do not depict a named historical ruler or include dates. Input image 1 is the established Europe harbor environment reference: preserve its warm stepped-gable stone warehouses, red tiled roofs, wooden crane, stone quay and teal basin as the same port seen from a closer angle. Image 2 is the recurring explorer's identity/costume reference. Scene: first return to Europe to sell colony goods. A cream-sailed Caravel is moored beside that quay. In foreground the brown-hatted leather-coated explorer and a merchant in a muted green wool coat shake hands naturally beside an open trade ledger and a small balance scale. Two dockworkers unload wooden crates and tied bundles of furs and cotton from the ship toward the warehouse. Clearly communicate goods arriving and successful trade, but no prices, coins floating in air, charts, labels, celebratory text, flags or market stalls. Bright late afternoon.",
+    "method": "built-in image_gen",
+    "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-02b73d06-3e94-4e16-8acc-a8dd9e736da2.png"
+  }
+]

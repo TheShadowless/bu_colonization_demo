@@ -93,7 +93,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
             hex.Labor.UnitStatus == UnitStatus.WorkInField);
         int id = centerHex ? 0 : hex.YieldID;
         if (!assigned || id < 0 || id >= 8) return;
-        actualYield[id] = normalYield[id];
+        actualYield[id] = normalYield[id] * (gameMgr.GetIfProductIDDoubledFromExpert(hex) == id ? 2 : 1);
         if (yieldText != null)
         {
             yieldText.text = actualYield[id] + " " + gameMgr.ProductData[id].productName;
@@ -109,4 +109,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         }
         uiMgr.SetupParentSpacing(actualYield[id], yieldParent, 64, 210);
     }
+    public void AdjustActualYield() => RefreshYieldDisplay();
+    public void ReduceTownYield() { if (gameMgr != null && gameMgr.CurTown != null) uiMgr.RefreshProduction(); }
+
 }

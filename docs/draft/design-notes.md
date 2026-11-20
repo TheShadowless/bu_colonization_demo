@@ -1,4 +1,4 @@
-# Design catalogue through DOC Week 7
+# Design catalogue through Assignment 12
 
 Completed against the supplied assignment screenshots and the V.2 production manual. Week 1–2 artwork and resource values from the student’s Canva were retained.
 
@@ -202,3 +202,8 @@ All artwork added in this change was generated with the built-in image generatio
 ## DOC Week 7 integration
 
 Forest arrays above are normal game yields before town halving, derived from the preserved Week 2 base values. Fur/Lumber potentials are authored separately. The old design arrays remain in catalogue prior_design_resources for traceability. The new Town Panel, product art, exact ship data and production system are described in [Week 7 delivery](../week7/submission.md). Native preferences and scenario rivals remain design-only.
+
+
+## Assignment 9–12 Unity integration (21 November 2026)
+
+The original 66 data assets and previous artwork were preserved. MainMenu → SelectNation → Map01 now uses Frontier & Crown artwork, the five original nation cards, seven role portraits, six narrative events and sixteen Town building icons. Europe supports cargo trade and the lecturer three-turn voyage. Town Production Guide contains all eleven approved A9 pages. Material ratios remain batch design values, without automatic industrial speed. See `../week12/migration-report.md`, `economy-values.json` and `validation.json` for verified scope, added price values and tests. No Teams submission or push was performed.

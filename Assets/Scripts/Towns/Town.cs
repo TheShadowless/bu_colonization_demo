@@ -10,9 +10,9 @@ public class Town : MonoBehaviour, IPointerClickHandler
     [SerializeField] private int[] totalYieldThisTurn = new int[16];
     public int[] TotalYieldThisTurn { get => totalYieldThisTurn; set => totalYieldThisTurn = value; }
     [SerializeField] private int crossNum;
-    public int CrossNum => crossNum;
+    public int CrossNum { get => crossNum; set => crossNum = value; }
     [SerializeField] private int bellNum;
-    public int BellNum => bellNum;
+    public int BellNum { get => bellNum; set => bellNum = value; }
     [SerializeField]
     protected Faction faction;
     public Faction Faction { get { return faction; } }
@@ -80,7 +80,7 @@ public class Town : MonoBehaviour, IPointerClickHandler
             if (worker == null || worker.CurHex != curHex || worker.Faction != faction ||
                 worker.UnitStatus != UnitStatus.WorkInField || hex.YieldID < 0 ||
                 hex.YieldID >= YieldRules.RawProductCount) continue;
-            totalYieldThisTurn[hex.YieldID] += YieldRules.NormalYield(hex, hex.YieldID);
+            totalYieldThisTurn[hex.YieldID] += YieldRules.NormalYield(hex, hex.YieldID) * (gameManager.GetIfProductIDDoubledFromExpert(hex) == hex.YieldID ? 2 : 1);
         }
     }
 
@@ -91,4 +91,6 @@ public class Town : MonoBehaviour, IPointerClickHandler
             UIManager.instance != null && !UIManager.instance.IsTownOpen)
             gameManager.SetupCurrentTown(this);
     }
+    public void AccumulateToWarehouse() { RecalculateProduction(); for(int i=0;i<16;i++) warehouse[i] += totalYieldThisTurn[i]; }
+
 }

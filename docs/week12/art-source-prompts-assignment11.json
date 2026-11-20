@@ -1,0 +1,78 @@
+{
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "key": "portrait_scout",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-e9f4e3da-0b02-43f0-a768-0a944d98cdda.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one waist-up character portrait sprite for a historical strategy game's dialogue window, square 1024x1024 PNG with actual transparent alpha.\nStyle: detailed hand-painted illustrated game character, matching the supplied project's warm natural miniature illustration rather than pixel art. Natural anatomy, believable fabric and leather, warm soft light from upper left, readable face and silhouette. Subject occupies center-left with full head and torso visible, no cropping of head or hands. Waist-up, facing slightly right toward dialogue text, calm expressive face. Background entirely transparent outside the figure. No brown glow, vignette, floor, shadows outside subject, frame, text, logos, map, UI or watermark.\n\nSubject: Adapt this exact existing Scout's character design into a larger waist-up portrait on foot. Keep the brown wide-brim hat, long brown hair and moustache, brown leather cloak, buff shirt, leather gloves and exploration equipment; his horse is not in the waist-up crop. Hold a rolled map at chest level and look attentively toward the right. Do not turn him into a soldier or change outfit colors.",
+      "references": [
+        "E:/git/bu_colonization_demo/Assets/Textures/StudentDraft/LandUnits/unit_scout.png"
+      ],
+      "method": "built-in image_gen"
+    },
+    {
+      "key": "portrait_naval_officer",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-53286081-dac1-47a8-b2f4-d9a155cb27c5.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one waist-up character portrait sprite for a historical strategy game's dialogue window, square 1024x1024 PNG with actual transparent alpha.\nStyle: detailed hand-painted illustrated game character, matching the supplied project's warm natural miniature illustration rather than pixel art. Natural anatomy, believable fabric and leather, warm soft light from upper left, readable face and silhouette. Subject occupies center-left with full head and torso visible, no cropping of head or hands. Waist-up, facing slightly right toward dialogue text, calm expressive face. Background entirely transparent outside the figure. No brown glow, vignette, floor, shadows outside subject, frame, text, logos, map, UI or watermark.\n\nSubject: Create a NEW fictional adult naval officer. First reference is the project rendering style only. Second pixel image is role/pose inspiration only. Dark navy coat, restrained brass buttons and gold shoulder trim, cream shirt, dark neckcloth, short dark sideburns, simple period captain hat tucked under one arm and a small brass telescope in the other hand. Confident calm seafaring appearance. No medals from real navies or claims of a specific historical person.",
+      "references": [
+        "E:/git/bu_colonization_demo/Assets/Textures/StudentDraft/LandUnits/unit_soldier.png",
+        "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/work/assignment11/references/004.png"
+      ],
+      "method": "built-in image_gen"
+    },
+    {
+      "key": "portrait_king",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-911ead16-446e-47c9-8da6-be3a496a645b.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one waist-up character portrait sprite for a historical strategy game's dialogue window, square 1024x1024 PNG with actual transparent alpha.\nStyle: detailed hand-painted illustrated game character, matching the supplied project's warm natural miniature illustration rather than pixel art. Natural anatomy, believable fabric and leather, warm soft light from upper left, readable face and silhouette. Subject occupies center-left with full head and torso visible, no cropping of head or hands. Waist-up, facing slightly right toward dialogue text, calm expressive face. Background entirely transparent outside the figure. No brown glow, vignette, floor, shadows outside subject, frame, text, logos, map, UI or watermark.\n\nSubject: Create a fictional royal-court representative for the game's King dialogue, adapting the existing lecturer reference's red coat, broad blue diagonal sash, pale curled hair, white neckcloth and dignified upright bearing. The first reference supplies the illustration style; the second pixel image supplies the royal-court character design. Waist-up male, mature, composed, one gloved hand on an ornate cane. Do NOT depict or label a named real monarch. No crown is necessary, match the red coat and blue sash reference. No map or text.",
+      "references": [
+        "E:/git/bu_colonization_demo/Assets/Textures/StudentDraft/LandUnits/unit_soldier.png",
+        "C:/Users/kitti/Documents/Codex/2026-10-17/unity-bu-colonization-git-c-users/work/assignment11/references/005.png"
+      ],
+      "method": "built-in image_gen"
+    },
+    {
+      "key": "portrait_colonist_woman",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-f1cd95ff-2115-451b-85ce-953b7f335809.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one waist-up character portrait sprite for a historical strategy game's dialogue window, square 1024x1024 PNG with actual transparent alpha.\nStyle: detailed hand-painted illustrated game character, matching the supplied project's warm natural miniature illustration rather than pixel art. Natural anatomy, believable fabric and leather, warm soft light from upper left, readable face and silhouette. Subject occupies center-left with full head and torso visible, no cropping of head or hands. Waist-up, facing slightly right toward dialogue text, calm expressive face. Background entirely transparent outside the figure. No brown glow, vignette, floor, shadows outside subject, frame, text, logos, map, UI or watermark.\n\nSubject: Create a NEW fictional adult female colonist who reports town news. Mid-thirties, warm intelligent face, chestnut hair neatly gathered under a plain cream linen bonnet, cream blouse, practical brown bodice and muted sage shawl. Hold a small closed ledger at her waist. Friendly but competent civic expression, no luxury jewelry or fantasy armor.",
+      "references": [
+        "E:/git/bu_colonization_demo/Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+      ],
+      "method": "built-in image_gen"
+    },
+    {
+      "key": "portrait_soldier",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-f743e00c-c2e9-4b1f-af76-ff38dfd2dc35.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one waist-up character portrait sprite for a historical strategy game's dialogue window, square 1024x1024 PNG with actual transparent alpha.\nStyle: detailed hand-painted illustrated game character, matching the supplied project's warm natural miniature illustration rather than pixel art. Natural anatomy, believable fabric and leather, warm soft light from upper left, readable face and silhouette. Subject occupies center-left with full head and torso visible, no cropping of head or hands. Waist-up, facing slightly right toward dialogue text, calm expressive face. Background entirely transparent outside the figure. No brown glow, vignette, floor, shadows outside subject, frame, text, logos, map, UI or watermark.\n\nSubject: Adapt the exact existing Soldier into a larger waist-up portrait. Preserve his brown broad-brim hat with small pale feather, shoulder-length dark hair, moustache, blue coat, cream turned-back cuffs and brown bandolier with wooden cartridge containers. A long period musket stands upright beside his shoulder, safely held, not aiming. Alert expression looking slightly right.",
+      "references": [
+        "E:/git/bu_colonization_demo/Assets/Textures/StudentDraft/LandUnits/unit_soldier.png"
+      ],
+      "method": "built-in image_gen"
+    },
+    {
+      "key": "portrait_missionary",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-e34c98b4-5dfa-4a64-9db6-1ecda0c7fb25.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one waist-up character portrait sprite for a historical strategy game's dialogue window, square 1024x1024 PNG with actual transparent alpha.\nStyle: detailed hand-painted illustrated game character, matching the supplied project's warm natural miniature illustration rather than pixel art. Natural anatomy, believable fabric and leather, warm soft light from upper left, readable face and silhouette. Subject occupies center-left with full head and torso visible, no cropping of head or hands. Waist-up, facing slightly right toward dialogue text, calm expressive face. Background entirely transparent outside the figure. No brown glow, vignette, floor, shadows outside subject, frame, text, logos, map, UI or watermark.\n\nSubject: Adapt the exact existing Missionary into a larger waist-up portrait. Preserve his brown hooded friar robe, rope belt, brown wavy hair and light beard. He holds a small wooden cross in one hand and a closed brown book against his chest. Gentle solemn expression, no modern clerical collar, no fantasy magic or gold cathedral robes.",
+      "references": [
+        "E:/git/bu_colonization_demo/Assets/Textures/StudentDraft/LandUnits/unit_missionary.png"
+      ],
+      "method": "built-in image_gen"
+    },
+    {
+      "key": "portrait_trader",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-ccbb6005-4ef2-4045-97ba-161fce90af47.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: one waist-up character portrait sprite for a historical strategy game's dialogue window, square 1024x1024 PNG with actual transparent alpha.\nStyle: detailed hand-painted illustrated game character, matching the supplied project's warm natural miniature illustration rather than pixel art. Natural anatomy, believable fabric and leather, warm soft light from upper left, readable face and silhouette. Subject occupies center-left with full head and torso visible, no cropping of head or hands. Waist-up, facing slightly right toward dialogue text, calm expressive face. Background entirely transparent outside the figure. No brown glow, vignette, floor, shadows outside subject, frame, text, logos, map, UI or watermark.\n\nSubject: Adapt the exact existing Fur Trader into a larger waist-up trade adviser. Preserve his brown wide-brim hat, dark brown long coat, olive waistcoat, cream shirt, red waist sash, dark hair and short beard. A small roll of brown furs lies over his forearm and he carries a compact ledger in the other hand. Approachable practical merchant expression.",
+      "references": [
+        "E:/git/bu_colonization_demo/Assets/Textures/StudentDraft/LandUnits/unit_fur_trader.png"
+      ],
+      "method": "built-in image_gen"
+    },
+    {
+      "key": "harbor",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-b460c814-35f4-43e8-b855-2e7ba44deb70.png",
+      "prompt": "Use case: historical-scene. Asset type: a clean wide 16:9 illustrated background for the European harbor management screen in the historical strategy game Frontier & Crown.\nScene: a calm European trading harbor inspired by early modern northern European ports. Warm stone and cream plaster waterfront warehouses, terracotta and slate roofs, timber cranes and a few mooring posts along the RIGHT shoreline and distant back edge. Deep teal-blue water fills the foreground and central-left two-thirds. An empty berth and open water, NO ships, NO people. Distant low city skyline along the upper fifth, subtle dawn mist and warm light from upper left. The central water must be low detail and leave usable space for three UI columns. Leave upper center quiet for a title, bottom edge quiet for a 16-icon inventory strip.\nStyle: detailed painterly game illustration, natural muted colors, warm ochre materials, soft atmospheric perspective, visually consistent with the project's European miniature town and hand-painted characters. Restrained elegant composition. No text, lettering, frames, UI, compass symbol, watermark, futuristic machinery, modern vessels or giant palace. Wide landscape 1920x1080.",
+      "method": "built-in image_gen"
+    }
+  ],
+  "reusedShipSource": "work/generated-assets.json: ship_caravel",
+  "mapSource": "E:/git/bu_colonization_demo/docs/week7/screenshots/world-map.png, previously captured 17 October 2026; used as a design backdrop, not a fresh gameplay capture"
+}

@@ -1,0 +1,23 @@
+{
+  "preservedStudentDataAssets": 66,
+  "scenes": [
+    {
+      "scene": "Assets/Scenes/Map01.unity",
+      "missingScripts": 0,
+      "eventSystems": 1
+    },
+    {
+      "scene": "Assets/Scenes/MainMenu.unity",
+      "missingScripts": 0,
+      "eventSystems": 1
+    },
+    {
+      "scene": "Assets/Scenes/SelectNation.unity",
+      "missingScripts": 0,
+      "eventSystems": 1
+    }
+  ],
+  "landRecords": 27,
+  "studentLandArt": 20,
+  "sharedExtraRoleArt": 7
+}

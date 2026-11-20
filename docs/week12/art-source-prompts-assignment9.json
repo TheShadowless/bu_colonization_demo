@@ -1,0 +1,41 @@
+{
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "key": "week9_background",
+      "transparent": false,
+      "prompt": "Use case: productivity-visual. Generate ONLY a decorative background for a 1920x1080 landscape 16:9 historical hex strategy game presentation, Assignment9 production chains. A wide atmospheric colonial craft workshop circa1600, distant copper distilling equipment, wooden loom, unlit forge, timber beams and stacked barrels subtly arranged at the far side edges, calm broad empty blue-charcoal plaster wall and floor across the central75% for readable infographic overlays. Detailed restrained hand-painted strategy-game art, warm gold-brown edges and cool slate-gray center. Already dark and low contrast. No foreground people, no typography, no numbers, no icons, no UI, no arrows, no borders, no watermark. Distinct from a resource warehouse background: this is an artisan production workshop.",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-730ad318-834f-407e-a686-ac6a5c07eec9.png"
+    },
+    {
+      "key": "resource_hammer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: isolated game resource icon on genuine transparent background. A single wooden-handled forged iron carpenter's hammer from circa1600, diagonally rising from lower-left to upper-right, clearly recognisable simple cross-peen woodworking hammer, iron head with tasteful wear, warm wood grain. Detailed hand-painted realistic miniature strategy-game inventory art matching the reference craftsmanship and warm palette. Clean readable silhouette, centered complete object with generous transparent padding, subtle shading on the object only. No hands, no planks, no background, no cast shadow, no text, no border, no additional tools.",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-61292762-236d-4612-8ddc-37f9a43856b2.png"
+    },
+    {
+      "key": "unit_sugar_planter",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Reference image is STYLE reference only. Create a new isolated full-body Sugar Planter game-unit icon circa1600: adult agricultural worker in cream linen shirt, brown waistcoat and trousers, worn broad-brim straw hat and leather shoes, holding a bundle of long recognizable green sugarcane stalks and a short harvesting knife safely pointed down. Detailed painterly realistic miniature historical strategy-game art matching reference unit's scale, warm muted palette and crisp full silhouette. Modest three-quarter front stance, entire hat and feet visible, centered. Genuine transparent background, no ground, no cast shadow, no text, no border, no corn.",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-a13ab9f9-d6e2-4839-92bd-775bfd3b0c3c.png"
+    },
+    {
+      "key": "unit_tobacco_planter",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Reference image is STYLE reference only. Create a new isolated full-body Tobacco Planter game-unit icon circa1600: adult agricultural worker in off-white linen shirt with rolled sleeves, dark brown trousers, leather apron and simple straw hat, carrying a basket of large recognizable fresh green tobacco leaves at his hip and holding one leafy stem. Detailed painterly realistic miniature historical strategy-game art matching reference unit's scale, warm muted palette and crisp full silhouette. Modest three-quarter front stance, entire hat and feet visible, centered. Genuine transparent background, no ground, no cast shadow, no text, no border, no corn.",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-aa25b159-79f3-475f-bc75-3b1d4991fc73.png"
+    },
+    {
+      "key": "unit_rum_distiller",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Reference image is STYLE reference only. Create a new isolated full-body Rum Distiller game-unit icon circa1600: adult artisan in ivory linen shirt, brown leather waist apron, dark trousers, soft brown cap and leather shoes, holding a small polished copper distillation vessel with a curved spout and a small wooden cask beside his boot, occupational items kept inside overall compact silhouette. Detailed painterly realistic miniature historical strategy-game art matching reference unit's scale, warm muted palette and crisp full silhouette. Three-quarter front stance, entire head and feet visible, centered. Genuine transparent background, no ground, no cast shadow, no text, no border, no corn.",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-f5766c0a-0f28-4c8a-a874-27fc73454715.png"
+    },
+    {
+      "key": "unit_tobacconist",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Reference image is STYLE reference only. Create a new isolated full-body Tobacconist cigar-maker game-unit icon circa1600: adult artisan in cream linen shirt, dark brown vest, trousers and leather waist apron, simple dark cap and shoes, holding a compact wooden tray with visible bundles of cured brown tobacco leaves and several rolled cigars, one cigar in his other hand. Detailed painterly realistic miniature historical strategy-game art matching reference unit's scale, warm muted palette and crisp full silhouette. Three-quarter front stance, entire head and feet visible, centered. Genuine transparent background, no ground, no cast shadow, no text, no border, no smoke, no corn.",
+      "source": "C:\\Users\\kitti\\.codex\\generated_images\\01a14635-fd3f-7e70-94b4-8b426de960b2\\exec-07815fbd-da32-4ccb-aa13-f968a357a25d.png"
+    }
+  ]
+}

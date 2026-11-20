@@ -1,0 +1,74 @@
+{
+  "assignment": 9,
+  "approvedDelegationDate": "2026-11-20",
+  "basis": "Gathering uses preserved project terrain potentials and the lecturer expert multiplier. Conversion ratios are the assistant-authored design authorized by the user.",
+  "rates": [
+    {
+      "input": "Sugar",
+      "output": "Rum",
+      "inputCost": 1,
+      "outputCount": 1,
+      "sampleInput": 4,
+      "sampleOutput": 4,
+      "leftover": 0
+    },
+    {
+      "input": "Tobacco",
+      "output": "Cigar",
+      "inputCost": 1,
+      "outputCount": 1,
+      "sampleInput": 2,
+      "sampleOutput": 2,
+      "leftover": 0
+    },
+    {
+      "input": "Cotton",
+      "output": "Clothes",
+      "inputCost": 1,
+      "outputCount": 1,
+      "sampleInput": 4,
+      "sampleOutput": 4,
+      "leftover": 0
+    },
+    {
+      "input": "Fur",
+      "output": "Coats",
+      "inputCost": 1,
+      "outputCount": 1,
+      "sampleInput": 8,
+      "sampleOutput": 8,
+      "leftover": 0
+    },
+    {
+      "input": "Iron Ore",
+      "output": "Tools",
+      "inputCost": 2,
+      "outputCount": 1,
+      "sampleInput": 10,
+      "sampleOutput": 5,
+      "leftover": 0
+    },
+    {
+      "input": "Tools",
+      "output": "Musket",
+      "inputCost": 2,
+      "outputCount": 1,
+      "sampleInput": 5,
+      "sampleOutput": 2,
+      "leftover": 1
+    },
+    {
+      "input": "Lumber",
+      "output": "Hammer",
+      "inputCost": 1,
+      "outputCount": 1,
+      "sampleInput": 10,
+      "sampleOutput": 10,
+      "leftover": 0
+    }
+  ],
+  "rounding": "Only complete batches convert; unused material remains.",
+  "oreChain": "10 Iron Ore -> 5 Tools -> 2 Musket, with 1 Tools retained.",
+  "throughput": "Ratios describe a material batch, not production speed per turn.",
+  "unityImplementationChanged": false
+}

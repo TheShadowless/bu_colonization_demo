@@ -32,6 +32,10 @@ public class NavalUnit : Unit
     private GameObject passengerParent;
     public GameObject PassengerParent { get { return passengerParent; } }
 
+    [SerializeField]
+    private List<Cargo> cargoList = new List<Cargo>();
+    public List<Cargo> CargoList { get { return cargoList; } set { cargoList = value; } }
+
     public void UnitInit(GameManager gameMgr, Faction fact, NavalUnitData data)
     {
         base.gameMgr = gameMgr;
@@ -56,11 +60,17 @@ public class NavalUnit : Unit
 
         if (targetHex.HexType != HexType.Ocean)
         {
-            StayOnHex(curHex);
+            if (targetHex.HasTown)
+            {
+                if (targetHex.Town.Faction != gameMgr.PlayerFaction)
+                    StayOnHex(curHex);
+            }
+            else //No Town
+                StayOnHex(curHex);
         }
     }
 
-    protected override void StayOnHex(Hex hex)
+    public override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);
 
@@ -74,5 +84,36 @@ public class NavalUnit : Unit
             passenger.CurHex = hex;
             passenger.CurPos = hex.Pos;
         }
+
+        gameMgr.CheckUnmetFaction(this);
+
+        gameMgr.CheckShipToEurope();
+
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.CheckIfFoundNewLand(hex);
+
+        if (destinationHex != null)
+            CheckMoveToDestination();
+    }
+
+    public int AddCargo(int id, Cargo newCargo)
+    {
+        if (newCargo == null || newCargo.Quantity <= 0) return 0;
+        if (id < 0 || id >= cargoHoldNum) return newCargo.Quantity;
+        int accepted;
+        if (id < cargoList.Count)
+        {
+            var existing = cargoList[id];
+            if (existing.ProductID != newCargo.ProductID) return newCargo.Quantity;
+            accepted = Mathf.Min(newCargo.Quantity, Mathf.Max(0, 100 - existing.Quantity));
+            existing.Quantity += accepted;
+        }
+        else
+        {
+            if (cargoList.Count + passengers.Count >= cargoHoldNum) return newCargo.Quantity;
+            accepted = Mathf.Min(100, newCargo.Quantity);
+            cargoList.Add(new Cargo(newCargo.ProductID, accepted));
+        }
+        return newCargo.Quantity - accepted;
     }
 }

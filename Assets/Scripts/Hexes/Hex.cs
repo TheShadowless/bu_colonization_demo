@@ -229,15 +229,26 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (UIManager.instance != null && UIManager.instance.IsTownOpen) return;
-        if (gameMgr.CurUnit == null || !gameMgr.PlayerTurn) return;
+        if(UIManager.instance != null && UIManager.instance.IsWorldInputBlocked)return;
         if (eventData.button == PointerEventData.InputButton.Right)
         {
             //Debug.Log($"Right Click-Hex:{x}, {y}");
             if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, this))
             {
                 //Debug.Log("Adjacent-True");
-                gameMgr.CurUnit.PrepareMoveToHex(this);
+
+                Unit target = 
+                    HexCalculator.CheckIfThisHexHasOtherFactionUnit(this, gameMgr.CurUnit.Faction);
+                
+                if (target != null)
+                {
+                    if (target.Faction.AtPeaceWithPlayer == false)//normal attack
+                        gameMgr.CurUnit.AttackUnit(target.CurHex, target);
+                    else//declare war
+                        gameMgr.ToAttackNationAtPeace(target);
+                }
+                else
+                    gameMgr.CurUnit.PrepareMoveToHex(this);
             }
         }
     }
@@ -247,7 +258,6 @@ public class Hex : MonoBehaviour, IPointerClickHandler
         hasForest = false;
         forestSprite.gameObject.SetActive(false);
     }
-
     public int GetResourcePotential(int id)
     {
         if (id < 0 || id >= YieldRules.RawProductCount) return 0;

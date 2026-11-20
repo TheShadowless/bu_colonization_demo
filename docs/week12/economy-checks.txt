@@ -1,0 +1,7 @@
+Europe arrival exactly 3 turn updates; 2 passengers disembarked.
+Actual drag bought 100 food; charged 400 gold.
+Actual drag sold 100 food; credited 200 gold; FirstEuropeSale triggered.
+Actual drag filled 95->100; charged only 5 units, restored remaining 95 to market.
+Actual drag with 3 gold respected affordability; balance never negative.
+Capacity includes passengers; incompatible cargo remains unchanged.
+Actual ship drag departed Europe with one marked passenger; returned in exactly 3 updates.

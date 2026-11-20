@@ -1,0 +1,121 @@
+{
+  "dateBangkok": "2026-11-21",
+  "scope": "Unity integration through Assignment12",
+  "editor": "6000.3.19f1",
+  "sourceProjectVersion": "6000.5.6f1",
+  "sourceZip": {
+    "driveId": "1O2Qxpp69afpo3HJ1JAjsUs0Um-cvMVU6",
+    "bytes": 468922458,
+    "sha256": "0031526a2f58dcfaecd7e5814549e213ab3eb886f245568b132b5c4d47e5dd5e"
+  },
+  "preservedOriginalArtwork": 92,
+  "changedOriginalArtwork": [],
+  "manifestImages": 137,
+  "nativeAudit": {
+    "preservedStudentDataAssets": 66,
+    "scenes": [
+      {
+        "scene": "Assets/Scenes/Map01.unity",
+        "missingScripts": 0,
+        "eventSystems": 1
+      },
+      {
+        "scene": "Assets/Scenes/MainMenu.unity",
+        "missingScripts": 0,
+        "eventSystems": 1
+      },
+      {
+        "scene": "Assets/Scenes/SelectNation.unity",
+        "missingScripts": 0,
+        "eventSystems": 1
+      }
+    ],
+    "landRecords": 27,
+    "studentLandArt": 20,
+    "sharedExtraRoleArt": 7
+  },
+  "inputEvidence": [
+    "New Game, France selection, Royal Commission, Departure -> Map01",
+    "King acknowledgement",
+    "Actual stock-to-hold and hold-to-market drag",
+    "Partial purchase, affordability, passenger capacity",
+    "Actual ship drag to New World; exact 3-update voyages",
+    "Animated landfall; first discovery, colony and first sale hooks",
+    "Actual worker/profession assignment, expert x2, return, 3 reopen stability",
+    "Actual End Turn -> full AI cycle, year/turn +1, warehouse +one turn",
+    "Production Guide open/next/close"
+  ],
+  "build": {
+    "status": "completed",
+    "buildId": "build_04c76962d3c8",
+    "result": "Succeeded",
+    "platform": "StandaloneWindows64",
+    "outputPath": "E:/git/bu_colonization_demo/Builds/FrontierAndCrown-A12/FrontierAndCrown.exe",
+    "totalSizeBytes": 665880319,
+    "buildTimeMs": 14403,
+    "totalErrors": 0,
+    "totalWarnings": 1,
+    "warnings": [
+      {
+        "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+      }
+    ],
+    "exeSha256": "70ed4baffc5bf8cba6116a39811a9c0d2aadfbbacf3836ea822592ec6484a1ca"
+  },
+  "limits": [
+    "A9 material ratios are per batch; automatic industrial throughput is not designed/implemented.",
+    "Load Game is disabled; Options currently opens controls.",
+    "Seven support roles share appropriate original student icons.",
+    "No Teams submission, Git push or public release performed.",
+    "Original nation cards retain designed bonuses and statistics as artwork; custom faction bonuses are not implemented by the lecturer runtime."
+  ],
+  "passed": true,
+  "console": {
+    "sampledUtc": "2026-11-20T18:53:55.4014081Z",
+    "ageMs": 25,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 1,
+    "consoleWarnings": 0,
+    "consoleLogs": 1,
+    "seeded": true
+  },
+  "artAudit": {
+    "passed": true,
+    "images": 137,
+    "pngs": 136,
+    "issues": 0
+  },
+  "playerStartup": {
+    "responding": true,
+    "graphics": "Direct3D12 / NVIDIA GTX1660 SUPER",
+    "logErrors": false,
+    "scope": "Boot smoke check; full pointer gameplay verification was in the Editor."
+  },
+  "consoleClassification": {
+    "gameplayExceptions": 0,
+    "toolingEntriesSinceVerificationStart": [
+      {
+        "seq": 34,
+        "message": "Failed to handle /api/exec request: Main thread operation timed out after 5000ms"
+      },
+      {
+        "seq": 36,
+        "message": "ExecuteCommandByName: No command named 'editor status' is available."
+      },
+      {
+        "seq": 39,
+        "message": "ExecuteCommandByName: No command named 'editor status' is available."
+      },
+      {
+        "seq": 49,
+        "message": "ExecuteCommandByName: No command named 'editor status' is available."
+      },
+      {
+        "seq": 54,
+        "message": "ExecuteCommandByName: No command named 'editor status' is available."
+      }
+    ],
+    "note": "CLI lifecycle probing uses unsupported grouped editor status against Pipeline0.8; one main-thread timeout occurred. No Console clear was performed."
+  }
+}

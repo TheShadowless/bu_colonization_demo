@@ -899,5 +899,46 @@
       "Warehouse"
     ],
     "warehouse_transfer_week": 9
+  },
+  "assignments9to12": {
+    "integratedAt": "2026-11-21",
+    "title": "Frontier & Crown",
+    "latestAssignment": 12,
+    "canva": {
+      "designId": "DAHYPT2j2ko",
+      "pages": 95,
+      "url": "https://www.canva.com/d/bqM4JizvAYW1cYs"
+    },
+    "assignment9": {
+      "designPages": 11,
+      "unity": "Town Production Guide; harvesting expert x2; harvested stock transfer each turn",
+      "ratesFile": "../week12/production-rates.json",
+      "manufacturingPerTurn": "not specified or implemented"
+    },
+    "assignment10": {
+      "buildingIcons": 16,
+      "unity": "Sixteen existing Town sites"
+    },
+    "assignment11": {
+      "portraits": 7,
+      "unity": "Native Europe panel, 16 goods, dialog callbacks and Main Menu"
+    },
+    "assignment12": {
+      "unity": "MainMenu, nation selection, six first-time narrative events",
+      "scenes": [
+        "MainMenu",
+        "SelectNation",
+        "Map01"
+      ]
+    },
+    "landSupport": {
+      "records": 27,
+      "originalStudentIcons": 20,
+      "additionalRolesShareExistingArt": 7
+    },
+    "settings": "../week12/economy-values.json",
+    "evidence": "../week12/validation.json",
+    "teamsSubmitted": false,
+    "pushed": false
   }
 }

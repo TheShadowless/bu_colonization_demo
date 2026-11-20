@@ -1,0 +1,2498 @@
+{
+  "scope": "Read-only artwork inventory; not Unity, Canva, gameplay, or submission verification",
+  "checkedAtUtc": "2026-11-20T18:48:16.413389+00:00",
+  "project": "E:\\git\\bu_colonization_demo",
+  "branch": "main",
+  "commit": "61ac7c98e194f247ed44fd264c5a6e91c8bc092a",
+  "workingTree": "M Assets/Prefabs/UI/UnitDrag.prefab\n M Assets/Prefabs/UI/UnitDrag.prefab.meta\n M Assets/Prefabs/Units/LandUnit.prefab\n M Assets/Prefabs/Units/LandUnit.prefab.meta\n M Assets/Prefabs/Units/NavalUnit.prefab\n M Assets/Prefabs/Units/NavalUnit.prefab.meta\n M Assets/Scenes/Map01.unity\n M Assets/Scripts/AIManager.cs\n M Assets/Scripts/CameraController.cs\n M Assets/Scripts/FactionSO/Apache.asset\n M Assets/Scripts/FactionSO/Aztec.asset\n M Assets/Scripts/FactionSO/England.asset\n M Assets/Scripts/FactionSO/France.asset\n M Assets/Scripts/FactionSO/Huron.asset\n M Assets/Scripts/FactionSO/Inca.asset\n M Assets/Scripts/FactionSO/Iroquois.asset\n M Assets/Scripts/FactionSO/Maya.asset\n M Assets/Scripts/FactionSO/Netherland.asset\n M Assets/Scripts/FactionSO/Portugal.asset\n M Assets/Scripts/FactionSO/Sioux.asset\n M Assets/Scripts/FactionSO/Spain.asset\n M Assets/Scripts/FactionSO/Tupi.asset\n M Assets/Scripts/Factions/Faction.cs\n M Assets/Scripts/Factions/FactionData.cs\n M Assets/Scripts/GameManager.cs\n M Assets/Scripts/Hexes/Hex.cs\n M Assets/Scripts/LandUnitSO/000_FreeColonists.asset\n M Assets/Scripts/LandUnitSO/001_VeteranSoldiers.asset\n M Assets/Scripts/LandUnitSO/002_HardyPioneers.asset\n M Assets/Scripts/LandUnitSO/003_PlainIndians.asset\n M Assets/Scripts/LandUnitSO/004_TropicalIndians.asset\n M Assets/Scripts/LandUnitSO/005_scout.asset\n M Assets/Scripts/LandUnitSO/006_farmer.asset\n M Assets/Scripts/LandUnitSO/007_fisherman.asset\n M Assets/Scripts/LandUnitSO/008_lumberjack.asset\n M Assets/Scripts/LandUnitSO/009_carpenter.asset\n M Assets/Scripts/LandUnitSO/010_ore_miner.asset\n M Assets/Scripts/LandUnitSO/011_blacksmith.asset\n M Assets/Scripts/LandUnitSO/012_fur_trapper.asset\n M Assets/Scripts/LandUnitSO/013_fur_trader.asset\n M Assets/Scripts/LandUnitSO/014_cotton_planter.asset\n M Assets/Scripts/LandUnitSO/015_cotton_weaver.asset\n M Assets/Scripts/LandUnitSO/016_missionary.asset\n M Assets/Scripts/LandUnitSO/017_statesman.asset\n M Assets/Scripts/LandUnitSO/018_gunsmith.asset\n M Assets/Scripts/LandUnitSO/019_criminal.asset\n M Assets/Scripts/NavalUnitSO/000_Caravel.asset\n M Assets/Scripts/NavalUnitSO/001_Merchantman.asset\n M Assets/Scripts/NavalUnitSO/002_galleon.asset\n M Assets/Scripts/NavalUnitSO/003_privateer.asset\n M Assets/Scripts/NavalUnitSO/004_frigate.asset\n M Assets/Scripts/NavalUnitSO/005_man_of_war.asset\n M Assets/Scripts/Product/ProductData.cs\n M Assets/Scripts/ProductSO/00_corn.asset\n M Assets/Scripts/ProductSO/01_sugar.asset\n M Assets/Scripts/ProductSO/02_tobacco.asset\n M Assets/Scripts/ProductSO/03_cotton.asset\n M Assets/Scripts/ProductSO/04_furs.asset\n M Assets/Scripts/ProductSO/05_lumber.asset\n M Assets/Scripts/ProductSO/06_iron_ore.asset\n M Assets/Scripts/ProductSO/07_silver.asset\n M Assets/Scripts/ProductSO/08_horse.asset\n M Assets/Scripts/ProductSO/09_rum.asset\n M Assets/Scripts/ProductSO/10_cigar.asset\n M Assets/Scripts/ProductSO/11_cloth.asset\n M Assets/Scripts/ProductSO/12_coat.asset\n M Assets/Scripts/ProductSO/13_trade_goods.asset\n M Assets/Scripts/ProductSO/14_tools.asset\n M Assets/Scripts/ProductSO/15_musket.asset\n M Assets/Scripts/Static/HexCalculator.cs\n M Assets/Scripts/Towns/Town.cs\n M Assets/Scripts/UI/OutsideSlot.cs\n M Assets/Scripts/UI/TerrainSlot.cs\n M Assets/Scripts/UI/UIManager.cs\n M Assets/Scripts/UI/UnitDrag.cs\n M Assets/Scripts/Units/LandUnit.cs\n M Assets/Scripts/Units/LandUnitData.cs\n M Assets/Scripts/Units/NavalUnit.cs\n M Assets/Scripts/Units/NavalUnitData.cs\n M Assets/Scripts/Units/Unit.cs\n M Assets/Settings/UniversalRP.asset\n M Assets/UniversalRenderPipelineGlobalSettings.asset\n M Packages/manifest.json\n M Packages/packages-lock.json\n M ProjectSettings/EditorBuildSettings.asset\n M ProjectSettings/GraphicsSettings.asset\n M ProjectSettings/ProjectSettings.asset\n M ProjectSettings/ShaderGraphSettings.asset\n M bu_colonization_demo.slnx\n M docs/draft/asset-manifest.json\n M docs/draft/design-catalogue.json\n M docs/draft/design-notes.md\n M docs/draft/submission.md\n M docs/draft/validation.json\n?? Assets/LecturerImported.meta\n?? Assets/LecturerImported/\n?? Assets/Prefabs/UI/CargoDrag.prefab\n?? Assets/Prefabs/UI/CargoDrag.prefab.meta\n?? Assets/Prefabs/UI/CargoSlot.prefab\n?? Assets/Prefabs/UI/CargoSlot.prefab.meta\n?? Assets/Prefabs/UI/NationCard.prefab\n?? Assets/Prefabs/UI/NationCard.prefab.meta\n?? Assets/Prefabs/UI/ShipDrag.prefab\n?? Assets/Prefabs/UI/ShipDrag.prefab.meta\n?? Assets/Prefabs/UI/ShipInPortIcon.prefab\n?? Assets/Prefabs/UI/ShipInPortIcon.prefab.meta\n?? Assets/Prefabs/UI/StockDrag.prefab\n?? Assets/Prefabs/UI/StockDrag.prefab.meta\n?? Assets/Prefabs/UI/StockSlot.prefab\n?? Assets/Prefabs/UI/StockSlot.prefab.meta\n?? Assets/Presentation.meta\n?? Assets/Presentation/\n?? \"Assets/Resources/Art Deco GUI.meta\"\n?? \"Assets/Resources/Art Deco GUI/\"\n?? \"Assets/Resources/Icons Food Spices Drinks.meta\"\n?? \"Assets/Resources/Icons Food Spices Drinks/\"\n?? \"Assets/Resources/Icons Strategic Resources Goods.meta\"\n?? \"Assets/Resources/Icons Strategic Resources Goods/\"\n?? Assets/Resources/LeaderIcons.meta\n?? Assets/Resources/LeaderIcons/\n?? Assets/Scenes/MainMenu.unity\n?? Assets/Scenes/MainMenu.unity.meta\n?? Assets/Scenes/SelectNation.unity\n?? Assets/Scenes/SelectNation.unity.meta\n?? Assets/Scripts/Dialog.meta\n?? Assets/Scripts/Dialog/\n?? Assets/Scripts/DialogManager.cs\n?? Assets/Scripts/DialogManager.cs.meta\n?? Assets/Scripts/DialogSO.meta\n?? Assets/Scripts/DialogSO/\n?? Assets/Scripts/EuropeManager.cs\n?? Assets/Scripts/EuropeManager.cs.meta\n?? Assets/Scripts/LandUnitSO/Expert_FirebrandPreachers.asset\n?? Assets/Scripts/LandUnitSO/Expert_FirebrandPreachers.asset.meta\n?? Assets/Scripts/LandUnitSO/Expert_Ranchers.asset\n?? Assets/Scripts/LandUnitSO/Expert_Ranchers.asset.meta\n?? Assets/Scripts/LandUnitSO/Expert_RumDistillers.asset\n?? Assets/Scripts/LandUnitSO/Expert_RumDistillers.asset.meta\n?? Assets/Scripts/LandUnitSO/Expert_SilverMiners.asset\n?? Assets/Scripts/LandUnitSO/Expert_SilverMiners.asset.meta\n?? Assets/Scripts/LandUnitSO/Expert_SugarPlanters.asset\n?? Assets/Scripts/LandUnitSO/Expert_SugarPlanters.asset.meta\n?? Assets/Scripts/LandUnitSO/Expert_TobaccoPlanters.asset\n?? Assets/Scripts/LandUnitSO/Expert_TobaccoPlanters.asset.meta\n?? Assets/Scripts/LandUnitSO/Expert_Tobacconists.asset\n?? Assets/Scripts/LandUnitSO/Expert_Tobacconists.asset.meta\n?? Assets/Scripts/Presentation.meta\n?? Assets/Scripts/Presentation/\n?? Assets/Scripts/Product/Cargo.cs\n?? Assets/Scripts/Product/Cargo.cs.meta\n?? Assets/Scripts/Product/EUStock.cs\n?? Assets/Scripts/Product/EUStock.cs.meta\n?? Assets/Scripts/Scenes.meta\n?? Assets/Scripts/Scenes/\n?? Assets/Scripts/Static/Settings.cs\n?? Assets/Scripts/Static/Settings.cs.meta\n?? Assets/Scripts/UI/CargoDrag.cs\n?? Assets/Scripts/UI/CargoDrag.cs.meta\n?? Assets/Scripts/UI/CargoSlot.cs\n?? Assets/Scripts/UI/CargoSlot.cs.meta\n?? Assets/Scripts/UI/ShipDrag.cs\n?? Assets/Scripts/UI/ShipDrag.cs.meta\n?? Assets/Scripts/UI/ShipInPort.cs\n?? Assets/Scripts/UI/ShipInPort.cs.meta\n?? Assets/Scripts/UI/ShipInTransit.cs\n?? Assets/Scripts/UI/ShipInTransit.cs.meta\n?? Assets/Scripts/UI/StockDrag.cs\n?? Assets/Scripts/UI/StockDrag.cs.meta\n?? Assets/Scripts/UI/StockSlot.cs\n?? Assets/Scripts/UI/StockSlot.cs.meta\n?? Assets/Scripts/UI/ToNewWorldSlot.cs\n?? Assets/Scripts/UI/ToNewWorldSlot.cs.meta\n?? Assets/Textures/Dialogs.meta\n?? Assets/Textures/Dialogs/\n?? Assets/Textures/LandUnits/Fishermen.png\n?? Assets/Textures/LandUnits/Fishermen.png.meta\n?? Assets/Textures/Status.meta\n?? Assets/Textures/Status/\n?? Assets/Textures/StudentDraft/Buildings.meta\n?? Assets/Textures/StudentDraft/Buildings/\n?? Assets/Textures/StudentDraft/Nations.meta\n?? Assets/Textures/StudentDraft/Nations/\n?? Assets/Textures/StudentDraft/Portraits.meta\n?? Assets/Textures/StudentDraft/Portraits/\n?? Assets/Textures/StudentDraft/ProductionGuide.meta\n?? Assets/Textures/StudentDraft/ProductionGuide/\n?? Assets/Textures/StudentDraft/Story.meta\n?? Assets/Textures/StudentDraft/Story/\n?? Assets/Textures/StudentDraft/UI/europe-harbor.jpg\n?? Assets/Textures/StudentDraft/UI/europe-harbor.jpg.meta\n?? Assets/Textures/UI/Cover.png\n?? Assets/Textures/UI/Cover.png.meta\n?? Assets/Textures/UI/EuropeMockUp.png\n?? Assets/Textures/UI/EuropeMockUp.png.meta\n?? Assets/Textures/UI/KingsCommand.png\n?? Assets/Textures/UI/KingsCommand.png.meta\n?? Assets/Textures/UI/LandFirstTime.jpg\n?? Assets/Textures/UI/LandFirstTime.jpg.meta\n?? Assets/Textures/UI/LeftPort.png\n?? Assets/Textures/UI/LeftPort.png.meta\n?? Assets/Textures/UI/Newland.jpg\n?? Assets/Textures/UI/Newland.jpg.meta\n?? Assets/Textures/UI/Plank1-1.png\n?? Assets/Textures/UI/Plank1-1.png.meta\n?? Assets/Textures/UI/Plank1-2.png\n?? Assets/Textures/UI/Plank1-2.png.meta\n?? Assets/Textures/UI/PrepareToLeave.png\n?? Assets/Textures/UI/PrepareToLeave.png.meta\n?? docs/week12/",
+  "counts": {
+    "Terrain": 11,
+    "Forests": 7,
+    "LandUnits": 20,
+    "NavalUnits": 6,
+    "Leaders": 8,
+    "Towns": 8,
+    "Flags": 13,
+    "Resources": 17,
+    "UI": 3,
+    "Buildings": 16,
+    "Nations": 5,
+    "Portraits": 7,
+    "ProductionGuide": 11,
+    "Story": 5
+  },
+  "checkedPngs": 136,
+  "checkedImages": 137,
+  "manifest": "checked",
+  "assets": [
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_arctic.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "c69cdb3755474d8116c83fcce831f64947ff96ca4fe0d7490ce2270207952441"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_desert.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "32942906055ba6cc51b9e701f298738a4a44cb3986a30c9bd1736b65fab24bc7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_grassland.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        128,
+        251,
+        384
+      ],
+      "sha256": "2cc9c66c79cfa1bba7df9afdf5a9b2b8fad5cfd1a54cc6f7ac75b040fc135fb0"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_hills.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        128,
+        247,
+        384
+      ],
+      "sha256": "1a5e630ca77b15ec069c161264c5fbefdf4b3ab07ae4ad8eb277cfb1511229d9"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_mountains.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "a0bd7a9002d61a80e7d4863eaeeb86d14d0c80b0dabb850eefd0aee6de99d00d"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_ocean.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        7,
+        192,
+        253,
+        383
+      ],
+      "sha256": "299a925fa2d57d28d8f372f0e4c30fcc8dde70f1b04a616f1192127119f59eb2"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_plain.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "3b3b0b21904dbfb435d993342e9a9b55a7e28d345dd70d2695b205b3ce21f8e7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_prairie.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        246,
+        384
+      ],
+      "sha256": "1a886d3b4c95435ceb576dbecb0eba149f34a4177db99b58b94895e5e91374a3"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_savanna.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "3cc60766a40bbec0bc0c40e57d79cd428ef1873cdbde53131bf40d2b718f6dda"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_swamp.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "b68eb39034fdeb35a7df4624f922806aeeec9d3b852b585262ed5d7cd3acd84e"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Terrain/terrain_tundra.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "8d09bc79968c2f0867ddc5b1ef551c7fef1ee380490d4800b66aec58fff64167"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Forests/forest_boreal.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "bf0cfe98adf058eaf3fea3d7e68a6299637fce83416fc20ccfadec37f74bb2b1"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Forests/forest_broadleaf.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        3,
+        128,
+        255,
+        378
+      ],
+      "sha256": "fc7fa0092cb48e35263662802df2a0d79898e1a7a5b89a10c9374a7f0b5be499"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Forests/forest_conifer.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        377
+      ],
+      "sha256": "f194b7d512547caab14ff7a39362977aaf69531ababb202e7ef46f2d6e05b44e"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Forests/forest_mixed.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        381
+      ],
+      "sha256": "3cbd6dbff9b7310cf5946c46e383897dc871a112474fdbb7bee5aa40ef701dd7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Forests/forest_rainforest.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        1,
+        128,
+        256,
+        384
+      ],
+      "sha256": "5700294ddadfd3980590521aa7c5f138d4b5f22e253ad2cefb5a6fb62195f090"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Forests/forest_savanna.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        128,
+        252,
+        384
+      ],
+      "sha256": "563e88b0362c9526b140dcfd9b2ad75379079795fba65a2888e2f40e21b88288"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Forests/forest_scrub.png",
+      "dimensions": [
+        256,
+        384
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        128,
+        256,
+        384
+      ],
+      "sha256": "ef625940abe4dca36ef8d37bf73e9f72521a3c59afe19fd04e1ee47b5ebf447b"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_blacksmith.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        64,
+        8,
+        195,
+        248
+      ],
+      "sha256": "b555eadc4e04b8a70ce113c934a54e855faab5fe0448554bbeb76f3633719b71"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_carpenter.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        15,
+        8,
+        246,
+        247
+      ],
+      "sha256": "14ac9a205363e49da55c6177bde4ced3e758c8e395de89dba824697a3d0b874f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_planter.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        11,
+        231,
+        245
+      ],
+      "sha256": "9fdf4f2217247ee570ac9b9f67b7fd311e83676239618201a45489d2aec0c3b7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_weaver.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        66,
+        8,
+        190,
+        248
+      ],
+      "sha256": "8cd1c7dc8d029587141854b88624c1d65e9af674b08698218ffa70808619a3c7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_criminal.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        26,
+        8,
+        177,
+        248
+      ],
+      "sha256": "822c85d02312eef7ca132a99d358afeb23faf9312de76440db5d214304436f62"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        47,
+        8,
+        225,
+        248
+      ],
+      "sha256": "7d397b8bd50f4be52b07223b4cd1eebad73208261ec42c0e28e8b6d0680eb152"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_fisherman.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        16,
+        8,
+        243,
+        243
+      ],
+      "sha256": "ab764b217a8f272b38bb1b4d045294b08191972dd1d0489633930974617d85e8"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_free_colonist.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        79,
+        8,
+        231,
+        248
+      ],
+      "sha256": "3facb622cef6272595d4f25b9a7cead8c020e6b5d7d79c5d8ef3ebe083c1acbf"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_fur_trader.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        63,
+        8,
+        192,
+        248
+      ],
+      "sha256": "4c788a24cd0ef111ab2ca5bd1270aeb48140b4ec8e4fc1467ce97186d1ebb46e"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_fur_trapper.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        8,
+        228,
+        248
+      ],
+      "sha256": "88ccd511f32ec0818ec70f6c3ad243260fffb636393526779c0a86d5946a0b21"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_gunsmith.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        72,
+        8,
+        210,
+        248
+      ],
+      "sha256": "f64ca4e1776b836b7226b190cf246cb2e01da766fa17b2840af0575fa35647dd"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_hardy_pioneer.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        74,
+        11,
+        206,
+        245
+      ],
+      "sha256": "2b8733b296ccf46762f3b719e5fcd2308f9325faf16149e83455b54503ffcce7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_lumberjack.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        53,
+        11,
+        225,
+        245
+      ],
+      "sha256": "8cc579125237be19728aa20f9ef75edd942b513df26f99c3800107b3716d3209"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_missionary.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        76,
+        13,
+        212,
+        246
+      ],
+      "sha256": "fc4bbecffd48d478f5290db404cd45cf185ce229ff8d17cd42ef2e2f7e4831b8"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_ore_miner.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        22,
+        8,
+        197,
+        248
+      ],
+      "sha256": "ac7e4e9e7206f11dbd97d548fd060a04c9184b1f398c0541ebda4c690fd075cd"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_plain_native.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        11,
+        9,
+        244,
+        238
+      ],
+      "sha256": "33379f839ae562db3d7fa4c5889a67c925e93db3c187bcf3840be4a5c92d4a5f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_scout.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        54,
+        8,
+        235,
+        244
+      ],
+      "sha256": "9065dd66a6b2c2f73a225c3eb41146a282096495b76134227f56e9f73c87dcd9"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_soldier.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        30,
+        10,
+        235,
+        242
+      ],
+      "sha256": "89035db703490d6315181159b71f38f6ae95130ccac65ac5bb778f8e8d48013a"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_statesman.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        79,
+        10,
+        235,
+        246
+      ],
+      "sha256": "db353262e04f685d889a3dfe67f1e3e2ad85b55e3d8576e309684b3380d3a4fe"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/LandUnits/unit_tropical_native.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        11,
+        243,
+        243
+      ],
+      "sha256": "f4ee3a83884a24357c53536592ba85a9eb0335906f4af2746a6a21335e08522c"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/NavalUnits/ship_caravel.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        11,
+        248,
+        245
+      ],
+      "sha256": "853602ebdb641346b19619f798d946a0b17b9283ae6a8ec2000636a6d583be83"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/NavalUnits/ship_frigate.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        14,
+        8,
+        247,
+        243
+      ],
+      "sha256": "71ac8b6904ad261911554f83a4cce20cb146b5e73104eae4ed03c80d1458d906"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/NavalUnits/ship_galleon.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        9,
+        246,
+        244
+      ],
+      "sha256": "77a941d9a0cab4e215675d3c815d8cbab5d90742c165bccd3b0f8480cb11ca34"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/NavalUnits/ship_man_of_war.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        9,
+        8,
+        247,
+        246
+      ],
+      "sha256": "3c763eb22535a8db7561d5477241effc2730c24d22e76d1a002c25a9b102e497"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/NavalUnits/ship_merchantman.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        9,
+        247,
+        243
+      ],
+      "sha256": "55ceece681eacd1930fad2dd0a95403b0edec4a7744a98931cca149b3a32a78c"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/NavalUnits/ship_privateer.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        8,
+        245,
+        243
+      ],
+      "sha256": "35825b3204e8b1a2cd099f32996525f23084c252ef65bc1458ecb82f0ec3b88b"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_apache.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        21,
+        139,
+        500,
+        885
+      ],
+      "sha256": "387d17dcd831a91820b35298867dbb5ab4fb8329c2af14ae757d67c160874ddf"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_aztec.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        15,
+        500,
+        1008
+      ],
+      "sha256": "308e2a6dec9c3fd4371ceeadf1891f5def9228c9e2e8d625f17ce8a3cb6b91ff"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_huron.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        8,
+        502,
+        1016
+      ],
+      "sha256": "be1ebcef2009feda0a2f147064716ccc1be78ab9ecb3c0933c6a82ced1c61ef7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_inca.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        8,
+        502,
+        1016
+      ],
+      "sha256": "131571ad7f4edfd7972f93b9b0f1ca72a385e2539bd78cc26f6eab6c9b46b2a4"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_iroquois.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        19,
+        504,
+        1005
+      ],
+      "sha256": "7b1faacf460a4cf98a31c0bbdf3b43a4cb04b92b816cbcfafd6aff4a0b6309cf"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_maya.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        10,
+        504,
+        1014
+      ],
+      "sha256": "7e92d20f93509614751fbd7dc1958168548d28b2007042ee00d94f7ca40bd7ed"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_sioux.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        20,
+        504,
+        1004
+      ],
+      "sha256": "6c9466feb802f8ec70ccd58e3e6120302ac30360f9e28621336e7926825dba44"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Leaders/leader_tupi.png",
+      "dimensions": [
+        512,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        9,
+        504,
+        1014
+      ],
+      "sha256": "c3f4857dd63ab6e1039b17cc71f0ce8875cdf267f73caa4247da3e4a5e487043"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_apache.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        15,
+        23,
+        248,
+        246
+      ],
+      "sha256": "06498ac9ce497c669278bc03b671e932a519d60c96e19a0b5f7190cdc2c61b33"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_aztec.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        14,
+        31,
+        247,
+        240
+      ],
+      "sha256": "c1eea878b833373de9d837f51aff5e42b19f8d0f440f8e8088e477ca6042078c"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_huron.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        44,
+        248,
+        208
+      ],
+      "sha256": "1371327a78a54798ec135e4cb7ac43648770027f1928a0a1dec7bd0def7514b7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_inca.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        18,
+        248,
+        228
+      ],
+      "sha256": "944b07160c2b1dfa8e00a0ba13a26a5575e560b6f85bb49a0fb27bcb2922b3e8"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_iroquois.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        14,
+        15,
+        245,
+        244
+      ],
+      "sha256": "f3ff9fa4fb322163655c98507a295d86a7c95615896260d0b5a4800210000b20"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_maya.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        36,
+        248,
+        216
+      ],
+      "sha256": "5bb2515324b500d84d57bbe894a660cc6dcc3da2e8b43e8d94377fecd408af60"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_sioux.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        16,
+        248,
+        239
+      ],
+      "sha256": "7c952dbc22cb0389c35c205bdc3b2a94e62a2a7b79c76ec7603addb9bb61d333"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Towns/town_tupi.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        11,
+        46,
+        245,
+        206
+      ],
+      "sha256": "4f8c88fdbb11922fbfb05dee9c6d03127911f682a290a55f39f91d50a57fae99"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_apache.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        31,
+        246,
+        217
+      ],
+      "sha256": "6884f071cab00a9f8f767c35711bd510209dcb5195657e0aae63e9eca36b331f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_aztec.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        11,
+        40,
+        248,
+        223
+      ],
+      "sha256": "917f138eb63371e804f124d6fb9ac7bae6d4704b76b806d347bcf1f6eea0dd82"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_england.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        14,
+        248,
+        236
+      ],
+      "sha256": "d5c6ed6b457fab64bb7db56325f5415fc24c3ab102322e41cbd0d295dcceaad1"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_france.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        10,
+        248,
+        233
+      ],
+      "sha256": "d3045a0ae48a3e16f4beee2170661a0e98de9e38e785aa790fa002a3051450ab"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_huron.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        40,
+        248,
+        218
+      ],
+      "sha256": "23367db899ba4e2d4057492b1efd9baeec8b2eb24b62431c2c6b6f3f0e6a538f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_inca.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        25,
+        248,
+        218
+      ],
+      "sha256": "d192a623d00a99cce6ec55ec410a49915f01b63a0483d81060921c9daf111d32"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_iroquois.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        11,
+        27,
+        248,
+        214
+      ],
+      "sha256": "1792edb9c17f1a6e6e48339740fc8d6a76681db76cdb734655e4bb260586faba"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_maya.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        26,
+        248,
+        230
+      ],
+      "sha256": "daa6ea06ddc591aa1584b999c7cf32914356241b4c6daf7d3fa69383843a3743"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_netherland.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        9,
+        12,
+        248,
+        239
+      ],
+      "sha256": "44def33f60fd99df948928e633b16498e0de35681032981791581426a04e2fea"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_portugal.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        8,
+        246,
+        243
+      ],
+      "sha256": "d3102b9884ebad87f7862b4669e67a51d66489a324bb775a1dab0655e48da096"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_sioux.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        29,
+        247,
+        223
+      ],
+      "sha256": "1ec173926d4bdc290d5a008b1cc203a2835fee6b1def61a506b323136a00877d"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_spain.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        8,
+        8,
+        248,
+        243
+      ],
+      "sha256": "39d4752ca4a1d87bfe3058c418686c5b70bbdac9a6806dd32f7af58f50023b72"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Flags/flag_tupi.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        10,
+        30,
+        248,
+        224
+      ],
+      "sha256": "c31b0db74f12c4a869bb25fdbcb2191b55e92c0ec832a1f0a89d0883f101b80c"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_cigar.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        18,
+        16,
+        243,
+        237
+      ],
+      "sha256": "d72f1f4e22fd9297fbd1390339365283d49431888cc4063711666e2aa8fb3a9c"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_cloth.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        25,
+        244,
+        236
+      ],
+      "sha256": "85b3104c30410af129dbdbc902980a4947c43dd6a1459b3d0c822491424118b2"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_coat.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        13,
+        16,
+        242,
+        242
+      ],
+      "sha256": "ab56f3735318c41796256f47f92d11917e5563cb356c441550758310448d5825"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_corn.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        13,
+        12,
+        242,
+        244
+      ],
+      "sha256": "2fcb931c6b113bd1e51ee847e8177b7b009a456677f44f5a72f380634a01e597"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_cotton.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        12,
+        243,
+        244
+      ],
+      "sha256": "c40fe0d7a4505bafa7395e5f2910a32fc142f192698b74077c9266decebd9d0f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_fish.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        17,
+        27,
+        244,
+        239
+      ],
+      "sha256": "76d0cd139678d7b274a2ea88a73d8ddcc509e6702f69809868472454f5ade30a"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_furs.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        16,
+        244,
+        232
+      ],
+      "sha256": "e4dbb430ee93fbac4b960ae6240f4c194df890d877618adcf4ab6a592b16a316"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_horse.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        13,
+        235,
+        237
+      ],
+      "sha256": "c835c783eeb2370e1410551f3f112b7eae038c381331e984a4d689cd9b9cd9fd"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_iron_ore.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        18,
+        22,
+        244,
+        232
+      ],
+      "sha256": "87f13ebd13eb25363b894cf7af1674d77be580a8c91764a6bac6a591201e5be3"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_lumber.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        24,
+        244,
+        230
+      ],
+      "sha256": "576431f0cd6a8b91673378000fb1e6c755de9109cba23f7fd088ee457b902a4d"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_musket.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        13,
+        244,
+        242
+      ],
+      "sha256": "d83f198aedc345d4b11e42610dfc0a41ce4143de624febe4d1a4999aaead60a9"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_rum.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        12,
+        20,
+        239,
+        237
+      ],
+      "sha256": "7a83fae8b61ce23c333b103868ca4d5acadd06dffc27ccfa772aa83561dbd0b5"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_silver.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        17,
+        18,
+        241,
+        239
+      ],
+      "sha256": "6fc898aab5ccb1c9655dc90b5dc16db42dfdea208cc02c5303057820841b493f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_sugar.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        16,
+        18,
+        243,
+        242
+      ],
+      "sha256": "4e8420ce358f6043a46bf12cdba188496789853fc34c6885b26805d7ddac63a2"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_tobacco.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        15,
+        13,
+        244,
+        241
+      ],
+      "sha256": "b0ffd1e44a22de86d9524b2a575360066200103cd948fbf662bbfe73b70a73a7"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_tools.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        26,
+        15,
+        243,
+        235
+      ],
+      "sha256": "6aeab0eaf69a8cc817cf5e6ad30a0930c8166d13445e6bc392b578054f8da701"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Resources/resource_trade_goods.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        13,
+        23,
+        244,
+        237
+      ],
+      "sha256": "9a528997ccde59c037a69ae5c1b7e087133c531809be3433835d3b74aaaa50db"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/UI/town_european.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        19,
+        17,
+        242,
+        216
+      ],
+      "sha256": "ac797689ab322133f43bc84f3f8bbeb86e59abcb3e752d88795d97ec44fe5238"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/UI/town_scene.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "40ed60cd5cb29f43553c29411305905d14d45fd2f724f1446ae1e316a3f37abc"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_armory.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        26,
+        479,
+        481
+      ],
+      "sha256": "9a4b49e7c3dc80f6d585ddef13e9caaf136bde61a301f98e5855f53f8345e08f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_blacksmith.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        40,
+        27,
+        488,
+        474
+      ],
+      "sha256": "9733243b5f35891212b02552ac00266c286b4c7078f96f8a378c8e5f84672d58"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_carpenter.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        49,
+        30,
+        479,
+        481
+      ],
+      "sha256": "55903d4656269f7b5a5bb835140b3963cd6399f6123d22b689a49d590d71dff1"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_church.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        25,
+        486,
+        483
+      ],
+      "sha256": "cf7925abc9e478346b07771f17889d253285da3f9b3c8790d90a81490451a38b"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_custom_house.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        33,
+        485,
+        477
+      ],
+      "sha256": "ef25ad340002ecb6aae1672ba6359babfe74b9672545a89c2456eadb958ec9a8"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_dock.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        40,
+        50,
+        488,
+        465
+      ],
+      "sha256": "8ddde632be4e25f39e7ad85a921a5154db8d9eee431c4a8fdaa42e9f125604c6"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_fur_trader.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        32,
+        36,
+        483,
+        476
+      ],
+      "sha256": "306c6e63855c01a98dfd59c3a716fb23541096dc86d88541bd510de87764ba4a"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_printing_press.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        27,
+        480,
+        480
+      ],
+      "sha256": "3a586993c7ce31577c049990aaa0e18cba3b54184d32a1b0f15bef0a4ec9fd91"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_rum_distiller.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        31,
+        488,
+        482
+      ],
+      "sha256": "6dc3ca28d8e3d45239225edc1e88b3d9e123610dfaead8766e35ee5228e89ee1"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_schoolhouse.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        30,
+        486,
+        485
+      ],
+      "sha256": "4c73889f024e38fddc7a068fba8b9172b767e860935ed4d622cb4923dae1925b"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_stable.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        34,
+        479,
+        487
+      ],
+      "sha256": "03875f3d8411a3734d0cb946b2f647dc62afb3fe5e3841cc6632adb04c72c3bf"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_stockade.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        24,
+        61,
+        487,
+        468
+      ],
+      "sha256": "47c4a7d121d8f8db3f6dcf5e21ff5e202921a0bdbefd2a9f1a405c3944522c74"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_tobacconist.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        25,
+        29,
+        477,
+        479
+      ],
+      "sha256": "6a448e0e70fffe59c83877537688ca093c9267718b3a6159d8e324dadd16b232"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_townhall.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        34,
+        26,
+        463,
+        473
+      ],
+      "sha256": "ec5dd5978e1859d95bda0fc21066eea88fe94d7a3d783bc85f7cfc6d917c59d1"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_warehouse.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        45,
+        25,
+        479,
+        485
+      ],
+      "sha256": "f3893b42ea8d59113df258eae5bc9c4e5cebbc63b24baadb1c2dd5d4a9d895e0"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Buildings/building_weaver.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        50,
+        24,
+        467,
+        479
+      ],
+      "sha256": "bea0b0980c592bc41c1e1dca6084e0c179d205e85383a4c457dd642bdc4a84b9"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Nations/england.png",
+      "dimensions": [
+        1508,
+        1043
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1508,
+        1043
+      ],
+      "sha256": "20aecd37c7d1eb1a6cfed87dd2d42e6d4345b3c8d118553dd7dfca538c653c28"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Nations/france.png",
+      "dimensions": [
+        1511,
+        1041
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1511,
+        1041
+      ],
+      "sha256": "7af1837f869199f7ee920c81da73232665736a8d75418b11cd3fea72efc7dbec"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Nations/netherlands.png",
+      "dimensions": [
+        1511,
+        1041
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1511,
+        1041
+      ],
+      "sha256": "eae661508b57afdc4c4ca2d9e97719f007c79184d34e35ccc353c9fd8f13ec6d"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Nations/portugal.png",
+      "dimensions": [
+        1501,
+        1048
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1501,
+        1048
+      ],
+      "sha256": "e45538dd1e4c42dba983d8899a99d2f30e4c794ec5e5d778c03436694eb9c8ad"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Nations/spain.png",
+      "dimensions": [
+        1503,
+        1047
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1503,
+        1047
+      ],
+      "sha256": "ffafdc1396b6c57d73414d2a307b0d0031ac601c54a77f924394c3fdd004be2c"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Portraits/portrait_colonist_woman.png",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        27,
+        302,
+        741,
+        1024
+      ],
+      "sha256": "0c62af6ccff6005386809a71ffbd60f2fc23e7f19f2fa0068046e3bd213cf6d8"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Portraits/portrait_king.png",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        27,
+        319,
+        741,
+        1024
+      ],
+      "sha256": "71ab936a625136436063fb4f88fa02c3c7f295ea53c4574a253709fcde0cc5af"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Portraits/portrait_missionary.png",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        27,
+        305,
+        741,
+        1024
+      ],
+      "sha256": "09630e57ef979c6ad68c173b699ddc68391979c39355167b14da470d2eda7869"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Portraits/portrait_naval_officer.png",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        27,
+        294,
+        741,
+        1024
+      ],
+      "sha256": "3b593151291cafb130002442a0082d32da532cde5e2a152635f8491a5c94c8bd"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Portraits/portrait_scout.png",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        27,
+        309,
+        741,
+        1024
+      ],
+      "sha256": "6a753076cb7e55d3cd2f9497e1c10b34d83c327d0aa98f49bde1485569580bb5"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Portraits/portrait_soldier.png",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        27,
+        313,
+        741,
+        1024
+      ],
+      "sha256": "0909c4186ae622bae56bbc40f19c3b649fc9276870d0014f8d3e6234d2b8e2c8"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Portraits/portrait_trader.png",
+      "dimensions": [
+        768,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "visibleBounds": [
+        27,
+        305,
+        737,
+        1024
+      ],
+      "sha256": "ec61bf2c064d3854677d2b009e941a7b56841f7427a95d0e53b5de539a27edcd"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-60.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "82ecf2d1ef8a3c960a8a0b4b694e4e723956c1a641a3725e8c784a0f3d4c3416"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-61.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "5ceb520e056328cc04939c7b0cab81e7c778c1ba209acc42f5b6f1f1c132988f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-62.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "5a54b6b141da9d59910e6f592f641b4a5a566d8d6384af8dd22d7419885d72d9"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-63.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "3e15a159d20542bcbcc50766687406d756356a8af38cd59e181898827c735232"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-64.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "622ef6936ae2e8e39c362f5a3f16f42876e7425a946dcaf59e32d662d2a3fe55"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-65.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "c7fac0030213a84f06490e49bfafb681064598c5d888cf1d0be1cf10d3cebef0"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-66.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "fb8715c789a131eb9675ee86730d2f683117d2af1f3d5a139efb9444e9186a92"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-67.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "40ad5d13b3017588fbf618927d5488651ed59ce16e7bda644abfe3ca2a119895"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-68.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "fa07ceb4815e6822d5b0c93b2afbeb2ee210a6e3cd2f2dae9b6219a7a467f2ce"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-69.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "eb2fef5a654cae7ccac2a0740544d8e085d9c67cbc9e19b7c98b3c5bd265e07b"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/ProductionGuide/page-70.png",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1536,
+        864
+      ],
+      "sha256": "5432714c3433bda2bba9c511160b1ed542050691e6b74be52a0fea3d9de36e46"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Story/first-colony.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "30c2f3bdd50b8cf6fbb2236eb20a2e18146a1bf967f328f78a439763e8716f54"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Story/first-europe-sale.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "c01b2cf99b0185df05436e6042aa3313c4a68f4d3a90da38c5dfe75cc607d49f"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Story/first-landfall.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "610dd2d65b00efcc5086faf135fde48aea4773a8ddb1eaf2a298893a162af67a"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Story/new-continent.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "f3e845ca60afaee967a211999483755d3efb480b9727aa09c84536105e715a52"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/Story/royal-commission.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "sha256": "ecbd38d0e0c9dace46d24b7e7be6f0db102d6f1205a9bb7fffc692c9d766964c"
+    },
+    {
+      "file": "Assets/Textures/StudentDraft/UI/europe-harbor.jpg",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "visibleBounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "f47fcac51d0bb5b74ddac070c78a0d9b866673efb59ee428b8200625c4cf1f7d"
+    }
+  ],
+  "exports": [],
+  "issues": [],
+  "passed": true
+}

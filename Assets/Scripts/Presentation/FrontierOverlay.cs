@@ -1,0 +1,191 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using TMPro;
+
+public enum FrontierStory
+{
+    RoyalCommission, Departure, NewContinent, FirstLandfall, FirstColony, FirstEuropeSale
+}
+
+public enum FrontierRole
+{
+    Scout, NavalOfficer, RoyalCourt, ColonyAdviser, Military, Missionary, TradeAdviser
+}
+
+public class FrontierOverlay : MonoBehaviour
+{
+    [Serializable]
+    public class ViewReferences
+    {
+        public GameObject storyRoot;
+        public GameObject departureRoot;
+        public Image storyImage;
+        public Image departureShip;
+        public TMP_Text storyTitle;
+        public TMP_Text storyBody;
+        public TMP_Text storyContinueLabel;
+        public Button storyContinue;
+        public GameObject dialogRoot;
+        public Image portrait;
+        public TMP_Text dialogRole;
+        public TMP_Text dialogTitle;
+        public TMP_Text dialogBody;
+        public Button acceptButton;
+        public TMP_Text acceptLabel;
+        public Button cancelButton;
+        public TMP_Text cancelLabel;
+    }
+
+    [SerializeField] private FrontierArt artwork;
+    [SerializeField] private ViewReferences view;
+    public static FrontierOverlay Instance { get; private set; }
+    public bool IsOpen => current != null || requests.Count > 0;
+    public FrontierStory? CurrentStory => current != null ? current.story : null;
+    public FrontierRole? CurrentRole => current != null ? current.role : null;
+
+    sealed class Request
+    {
+        public FrontierStory? story;
+        public FrontierRole? role;
+        public string title, body, accept, cancel;
+        public Action onAccept, onCancel;
+    }
+
+    readonly Queue<Request> requests = new Queue<Request>();
+    readonly HashSet<FrontierStory> seenStories = new HashSet<FrontierStory>();
+    Request current;
+    float previousTimeScale;
+    bool holdsTime;
+
+    static readonly string[] StoryTitles = {
+        "พระราชโองการ", "ออกเดินทางสู่โลกใหม่", "พบทวีปใหม่",
+        "ก้าวแรกบนแผ่นดินใหม่", "ก่อตั้งอาณานิคมแรก", "การค้าครั้งแรกสำเร็จ"
+    };
+    static readonly string[] StoryBodies = {
+        "จงออกเรือสำรวจโลกใหม่ และวางรากฐานอาณานิคม",
+        "Caravel พร้อมออกจากท่า เส้นทางใหม่เริ่มต้นจากที่นี่",
+        "มองเห็นแนวชายฝั่งแล้ว เตรียมนำเรือเข้าใกล้ฝั่ง",
+        "คณะสำรวจขึ้นฝั่งพร้อมเสบียง และเริ่มสำรวจพื้นที่",
+        "ชุมชนเล็กริมอ่าวเริ่มต้นขึ้น พร้อมบ้านและพื้นที่เก็บเสบียง",
+        "สินค้าจากอาณานิคมถึงยุโรปแล้ว การเดินทางเริ่มสร้างผลตอบแทน"
+    };
+    static readonly string[] StoryButtons = {
+        "เตรียมออกเรือ", "ดำเนินต่อ", "สำรวจชายฝั่ง", "เริ่มสำรวจ", "เข้าสู่เมือง", "กลับสู่ท่าเรือ"
+    };
+    static readonly string[] Roles = {
+        "SCOUT", "NAVAL OFFICER", "ROYAL COURT", "COLONY ADVISER", "MILITARY", "MISSIONARY", "TRADE ADVISER"
+    };
+
+    void Awake()
+    {
+        Instance = this;
+        view.storyRoot.SetActive(false);
+        view.departureRoot.SetActive(false);
+        view.dialogRoot.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (!IsOpen || Keyboard.current == null) return;
+        if (Keyboard.current.enterKey.wasPressedThisFrame) Accept();
+        else if (Keyboard.current.escapeKey.wasPressedThisFrame && current != null && current.cancel != null) Cancel();
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+        if (holdsTime) Time.timeScale = previousTimeScale;
+    }
+
+    public void Bind(FrontierArt art, ViewReferences references)
+    {
+        artwork = art;
+        view = references;
+    }
+
+    public bool HasSeen(FrontierStory story) => seenStories.Contains(story);
+
+    public bool ShowStoryOnce(FrontierStory story, Action onContinue = null)
+    {
+        if (!seenStories.Add(story)) return false;
+        requests.Enqueue(new Request { story = story, onAccept = onContinue });
+        Pump();
+        return true;
+    }
+
+    public void ShowDialog(FrontierRole role, string title, string body, string accept,
+        Action onAccept = null, string cancel = null, Action onCancel = null)
+    {
+        requests.Enqueue(new Request {
+            role = role, title = title, body = body, accept = accept, cancel = cancel,
+            onAccept = onAccept, onCancel = onCancel
+        });
+        Pump();
+    }
+
+    void Pump()
+    {
+        if (current != null) return;
+        if (requests.Count == 0)
+        {
+            if (holdsTime) Time.timeScale = previousTimeScale;
+            holdsTime = false;
+            return;
+        }
+        if (!holdsTime) { previousTimeScale = Time.timeScale; holdsTime = true; }
+        Time.timeScale = 0;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        current = requests.Dequeue();
+        if (current.story.HasValue)
+        {
+            int i = (int)current.story.Value;
+            view.storyImage.sprite = artwork.storyImages[i];
+            view.storyTitle.text = StoryTitles[i];
+            view.storyBody.text = StoryBodies[i];
+            view.storyContinueLabel.text = StoryButtons[i];
+            bool departure = current.story == FrontierStory.Departure;
+            view.departureRoot.SetActive(departure);
+            view.storyRoot.SetActive(!departure);
+        }
+        else
+        {
+            int i = (int)current.role.Value;
+            view.portrait.sprite = artwork.portraits[i];
+            view.dialogRole.text = Roles[i];
+            view.dialogTitle.text = current.title;
+            view.dialogBody.text = current.body;
+            view.acceptLabel.text = current.accept;
+            view.cancelButton.gameObject.SetActive(current.cancel != null);
+            view.cancelLabel.text = current.cancel ?? "";
+            var acceptRect = (RectTransform)view.acceptButton.transform;
+            float width = current.cancel == null ? 460 : 410;
+            acceptRect.anchoredPosition = new Vector2(current.cancel == null ? 1262 : 1332, -291);
+            acceptRect.sizeDelta = new Vector2(width, 80);
+            view.acceptLabel.rectTransform.sizeDelta = new Vector2(width - 24, 64);
+            view.dialogRoot.SetActive(true);
+        }
+    }
+
+    public void Accept() => Complete(false);
+    public void Cancel()
+    {
+        if (current != null && current.cancel != null) Complete(true);
+    }
+
+    void Complete(bool cancelled)
+    {
+        if (current == null) return;
+        var callback = cancelled ? current.onCancel : current.onAccept;
+        view.storyRoot.SetActive(false);
+        view.departureRoot.SetActive(false);
+        view.dialogRoot.SetActive(false);
+        current = null;
+        callback?.Invoke();
+        Pump();
+    }
+}
+

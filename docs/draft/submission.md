@@ -1,4 +1,6 @@
-# Draft submission through DOC Week 7
+# Draft delivery status through Assignment 12
+
+Current local integration: **Frontier & Crown / Assignment 12**, 21 November 2026. Open `Assets/Scenes/MainMenu.unity` in Unity 6000.3.19f1. The original Canva now has 95 pages: https://www.canva.com/d/bqM4JizvAYW1cYs . Windows build and verification: `../week12/migration-report.md`. Current publishing/submission status: `../week12/delivery-status.json`. The release and scope below describe the historical Week 7 delivery.
 
 - Git: https://github.com/TheShadowless/bu_colonization_demo
 - Canva expanded editable version, 36 pages: https://www.canva.com/d/P0G2pnZW7p8jqBb

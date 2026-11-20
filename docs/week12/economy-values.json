@@ -1,0 +1,290 @@
+{
+  "land": [
+    {
+      "unitName": "Free Colonist",
+      "type": 0,
+      "price": 0,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_free_colonist.png"
+    },
+    {
+      "unitName": "Soldier",
+      "type": 1,
+      "price": 1800,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_soldier.png"
+    },
+    {
+      "unitName": "Hardy Pioneers",
+      "type": 2,
+      "price": 1400,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_hardy_pioneer.png"
+    },
+    {
+      "unitName": "Plain Indians",
+      "type": 3,
+      "price": 0,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_plain_native.png"
+    },
+    {
+      "unitName": "Tropical Indians",
+      "type": 4,
+      "price": 0,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_tropical_native.png"
+    },
+    {
+      "unitName": "Scouts",
+      "type": 5,
+      "price": 1800,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_scout.png"
+    },
+    {
+      "unitName": "Farmer",
+      "type": 6,
+      "price": 900,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "unitName": "Fisherman",
+      "type": 7,
+      "price": 800,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_fisherman.png"
+    },
+    {
+      "unitName": "Lumberjack",
+      "type": 8,
+      "price": 1100,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_lumberjack.png"
+    },
+    {
+      "unitName": "Carpenter",
+      "type": 9,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_carpenter.png"
+    },
+    {
+      "unitName": "Ore Miner",
+      "type": 10,
+      "price": 1000,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_ore_miner.png"
+    },
+    {
+      "unitName": "Blacksmith",
+      "type": 11,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_blacksmith.png"
+    },
+    {
+      "unitName": "Sugar Planters",
+      "type": 20,
+      "price": 900,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "unitName": "Tobacco Planters",
+      "type": 21,
+      "price": 900,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "unitName": "Cotton Planter",
+      "type": 14,
+      "price": 900,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_planter.png"
+    },
+    {
+      "unitName": "Fur Trapper",
+      "type": 12,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_fur_trapper.png"
+    },
+    {
+      "unitName": "Silver Miners",
+      "type": 22,
+      "price": 1000,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_ore_miner.png"
+    },
+    {
+      "unitName": "Ranchers",
+      "type": 23,
+      "price": 900,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "unitName": "Rum Distillers",
+      "type": 24,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_weaver.png"
+    },
+    {
+      "unitName": "Tobacconists",
+      "type": 25,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_weaver.png"
+    },
+    {
+      "unitName": "Cotton Weaver",
+      "type": 15,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_weaver.png"
+    },
+    {
+      "unitName": "Fur Trader",
+      "type": 13,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_fur_trader.png"
+    },
+    {
+      "unitName": "Missionary",
+      "type": 16,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_missionary.png"
+    },
+    {
+      "unitName": "Firebrand Preachers",
+      "type": 26,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_missionary.png"
+    },
+    {
+      "unitName": "Statesman",
+      "type": 17,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_statesman.png"
+    },
+    {
+      "unitName": "Gunsmith",
+      "type": 18,
+      "price": 1600,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_gunsmith.png"
+    },
+    {
+      "unitName": "Criminal",
+      "type": 19,
+      "price": 0,
+      "art": "Assets/Textures/StudentDraft/LandUnits/unit_criminal.png"
+    }
+  ],
+  "ships": [
+    {
+      "unitName": "Caravel",
+      "price": 1000
+    },
+    {
+      "unitName": "Merchantman",
+      "price": 2000
+    },
+    {
+      "unitName": "Galleon",
+      "price": 3000
+    },
+    {
+      "unitName": "Privateer",
+      "price": 2000
+    },
+    {
+      "unitName": "Frigate",
+      "price": 5000
+    },
+    {
+      "unitName": "Man of War",
+      "price": 12000
+    }
+  ],
+  "products": [
+    {
+      "id": 0,
+      "productName": "Food",
+      "startBid": 1,
+      "startAsk": 4
+    },
+    {
+      "id": 1,
+      "productName": "Sugar",
+      "startBid": 5,
+      "startAsk": 8
+    },
+    {
+      "id": 2,
+      "productName": "Tobacco",
+      "startBid": 5,
+      "startAsk": 8
+    },
+    {
+      "id": 3,
+      "productName": "Cotton",
+      "startBid": 5,
+      "startAsk": 8
+    },
+    {
+      "id": 4,
+      "productName": "Furs",
+      "startBid": 5,
+      "startAsk": 8
+    },
+    {
+      "id": 5,
+      "productName": "Lumber",
+      "startBid": 5,
+      "startAsk": 8
+    },
+    {
+      "id": 6,
+      "productName": "Iron Ore",
+      "startBid": 4,
+      "startAsk": 9
+    },
+    {
+      "id": 7,
+      "productName": "Silver",
+      "startBid": 16,
+      "startAsk": 17
+    },
+    {
+      "id": 8,
+      "productName": "Horses",
+      "startBid": 3,
+      "startAsk": 9
+    },
+    {
+      "id": 9,
+      "productName": "Rum",
+      "startBid": 11,
+      "startAsk": 12
+    },
+    {
+      "id": 10,
+      "productName": "Cigars",
+      "startBid": 11,
+      "startAsk": 12
+    },
+    {
+      "id": 11,
+      "productName": "Clothes",
+      "startBid": 11,
+      "startAsk": 12
+    },
+    {
+      "id": 12,
+      "productName": "Coats",
+      "startBid": 11,
+      "startAsk": 12
+    },
+    {
+      "id": 13,
+      "productName": "Trade Goods",
+      "startBid": 2,
+      "startAsk": 3
+    },
+    {
+      "id": 14,
+      "productName": "Tools",
+      "startBid": 2,
+      "startAsk": 3
+    },
+    {
+      "id": 15,
+      "productName": "Musket",
+      "startBid": 12,
+      "startAsk": 13
+    }
+  ]
+}

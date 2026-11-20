@@ -23,11 +23,14 @@ public class OutsideSlot : MonoBehaviour, IDropHandler
         if (UIManager.instance == null || UIManager.instance.IsProfessionOpen) return;
         GameObject unitObj = eventData.pointerDrag;
         UnitDrag unitDrag = unitObj != null ? unitObj.GetComponent<UnitDrag>() : null;
-        if (unitDrag == null || unitDrag.LandUnit == null) return;
+
+        if (unitDrag == null || unitDrag.LandUnit == null)
+            return;
+
         unitDrag.IconParent = transform;
 
         unitDrag.QuitOldTerrainSlot(); //old slot remove this labor
         unitDrag.LandUnit.UnitStatus = UnitStatus.None;
-        UIManager.instance.RefreshProduction();
+        if (!UIManager.instance.InEurope) UIManager.instance.RefreshProduction();
     }
 }
