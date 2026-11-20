@@ -6,12 +6,16 @@
     "pngZip": "Assignment9_PNG.zip",
     "attachments": [
       "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment9\\Assignment9_Production_Chains.pptx",
-      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment9\\Assignment9_PNG.zip"
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment9\\Assignment9_PNG.zip",
+      "E:\\git\\bu_colonization_demo\\deliverables\\assignments\\Assignment9\\Assignment9_Product_Icons.zip"
     ],
     "sha256": {
       "Assignment9_Production_Chains.pptx": "33c69cc9c8176f49dc65fd1e9e140edcb055e4e4eb0090940125a2c75895daf3",
-      "Assignment9_PNG.zip": "e05072709bbc8c70687f877fa0428f719ddbeffcaf7e157342781e4423292f23"
-    }
+      "Assignment9_PNG.zip": "e05072709bbc8c70687f877fa0428f719ddbeffcaf7e157342781e4423292f23",
+      "Assignment9_Product_Icons.zip": "67fb4afae93176d8ba1e102417849179a120ef9c64f37680a9f6e498e09461c8"
+    },
+    "productIcons": 15,
+    "productIconsZip": "Assignment9_Product_Icons.zip"
   },
   {
     "assignment": 10,

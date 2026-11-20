@@ -1,9 +1,10 @@
 {
   "requestedAt": "2026-11-21",
   "git": {
-    "status": "prepared",
+    "status": "pushed",
     "branch": "main",
-    "repository": "https://github.com/TheShadowless/bu_colonization_demo"
+    "repository": "https://github.com/TheShadowless/bu_colonization_demo",
+    "sourceCommit": "acb0a8a989187af5ed60c0b6ff0d0854d92560ba"
   },
   "teams": {
     "class": "69_1_GI334_429B",
@@ -21,7 +22,16 @@
         "sha256": {
           "Assignment9_Production_Chains.pptx": "33c69cc9c8176f49dc65fd1e9e140edcb055e4e4eb0090940125a2c75895daf3",
           "Assignment9_PNG.zip": "e05072709bbc8c70687f877fa0428f719ddbeffcaf7e157342781e4423292f23"
-        }
+        },
+        "status": "submitted",
+        "late": true,
+        "confirmedAtDisplayed": "2026-11-21 06:21 Asia/Bangkok",
+        "verification": "Turn-in confirmation and Completed tab Sent badge observed in Teams",
+        "attachedFiles": [
+          "Assignment9_Production_Chains.pptx",
+          "Assignment9_PNG.zip",
+          "Assignment9_Product_Icons.zip"
+        ]
       },
       {
         "assignment": 10,
@@ -35,7 +45,15 @@
         "sha256": {
           "Assignment10_Starter_Buildings.pptx": "1f70386cdde5c878deba6e49b2fe109a92427fcff26d374384d75c3e42f8cafa",
           "Assignment10_PNG.zip": "4b8b361956cdc75468c9f37d5bbd800992859c682d053d13aa749af71f8b97dc"
-        }
+        },
+        "status": "submitted",
+        "late": true,
+        "confirmedAtDisplayed": "2026-11-21 06:29 Asia/Bangkok",
+        "verification": "Turn-in confirmation and Completed tab Sent badge observed in Teams",
+        "attachedFiles": [
+          "Assignment10_Starter_Buildings.pptx",
+          "Assignment10_PNG.zip"
+        ]
       },
       {
         "assignment": 11,
@@ -49,7 +67,15 @@
         "sha256": {
           "Assignment11_Harbor_Dialogues_v3.pptx": "11e329eb895372304f14332c7e55dcf4529978f3a9af6e68c8fed72495bee036",
           "Assignment11_PNG.zip": "6664cb9163892ae6eba8bbc3a169a40c20e7e5d53f45799e71e31cb881159a44"
-        }
+        },
+        "status": "submitted",
+        "late": true,
+        "confirmedAtDisplayed": "2026-11-21 06:30 Asia/Bangkok",
+        "verification": "Turn-in confirmation and Completed tab Sent badge observed in Teams",
+        "attachedFiles": [
+          "Assignment11_Harbor_Dialogues_v3.pptx",
+          "Assignment11_PNG.zip"
+        ]
       },
       {
         "assignment": 12,
@@ -63,9 +89,24 @@
         "sha256": {
           "Assignment12_Core_Loop_Screens.pptx": "f2d1c9fab58fe3640d6d7b75527cb5334c398bb77461ce01e9be8b07ad0cec78",
           "Assignment12_PNG.zip": "5c20819a2f9cfdcb43e28ef917fffd72d86e2c8074f44c0542cb22af6902535c"
-        }
+        },
+        "status": "submitted",
+        "late": false,
+        "confirmedAtDisplayed": "2026-11-21 06:32 Asia/Bangkok",
+        "verification": "Turn-in confirmation and Completed tab Sent badge observed in Teams",
+        "attachedFiles": [
+          "Assignment12_Core_Loop_Screens.pptx",
+          "Assignment12_PNG.zip"
+        ],
+        "attachedGitLink": "https://github.com/TheShadowless/bu_colonization_demo"
       }
     ],
-    "status": "preparing"
+    "status": "submitted_assignments_9_to_12",
+    "remainingOutsideCompletedDesigns": [
+      "Assignment13 Playtest feedback requires student input",
+      "CLO assessment",
+      "Project Final"
+    ],
+    "evidence": "Completed tab lists all four assignments with Sent badges; screenshot retained privately in the Codex workspace."
   }
 }

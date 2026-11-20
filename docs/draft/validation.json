@@ -95,6 +95,8 @@
     "passed": true,
     "evidence": "../week12/validation.json",
     "buildResult": "Succeeded",
-    "historicalEntriesAbove": true
+    "historicalEntriesAbove": true,
+    "teamsSubmitted": true,
+    "sourcePushed": true
   }
 }

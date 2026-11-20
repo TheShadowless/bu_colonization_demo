@@ -938,7 +938,8 @@
     },
     "settings": "../week12/economy-values.json",
     "evidence": "../week12/validation.json",
-    "teamsSubmitted": false,
-    "pushed": false
+    "teamsSubmitted": true,
+    "pushed": true,
+    "deliveryStatus": "../week12/delivery-status.json"
   }
 }
