@@ -1,0 +1,61 @@
+{
+  "scope": "DOC Week 13 technical progress, not the Assignment 13 report",
+  "canvaStatus": {
+    "existingDesignId": "DAHYPT2j2ko",
+    "existingPageCount": 95,
+    "status": "prepared_verified_awaiting_exact_merge_approval",
+    "importSourceId": "DAHbf3jtV7U",
+    "importSourcePageCount": 5,
+    "previewUrl": "https://www.canva.com/d/K6yGkTjfzCaiFtj",
+    "plannedPages": [
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "nativeTables": [
+      4,
+      5
+    ],
+    "allLocalPagesReviewed": true,
+    "importedDividerVisualReviewed": true,
+    "importedTrainingTableReadBack": true,
+    "titleEdges": "Editable native black text layers behind foreground titles",
+    "PPTXPackagePassed": true,
+    "PPTXLayoutFindings": 0,
+    "PPTXImportPassed": true
+  },
+  "files": [
+    {
+      "file": "previews/page-100.png",
+      "bytes": 1055078,
+      "sha256": "2bfa49a173ad1e788b2f3c27d6cfda020a5d2aab4189a81fb240e059d8e32740"
+    },
+    {
+      "file": "previews/page-96.png",
+      "bytes": 1499992,
+      "sha256": "b1301c8b8c001709b551ea8ed1364dbd646bdc03516660eb223c26442b2af04a"
+    },
+    {
+      "file": "previews/page-97.png",
+      "bytes": 1571841,
+      "sha256": "901be86fb739706d6b2f6e0782766680931e48a1b640b6517da21b00bf8b4f21"
+    },
+    {
+      "file": "previews/page-98.png",
+      "bytes": 1529599,
+      "sha256": "f3251682c77d4742dfac3f494239fd81372a9c85ec99194e1301e41eb1323499"
+    },
+    {
+      "file": "previews/page-99.png",
+      "bytes": 1066399,
+      "sha256": "4fe26eea01dc70c09b1421bae32c1a69aa990bdb5a1e7be4a4132ea380b6ee0d"
+    },
+    {
+      "file": "Week13_Europe_Purchase_Training.pptx",
+      "bytes": 6756971,
+      "sha256": "41a8aa993f243f569d3f8565babaade7ba801a5238aac7b31bc49a910564c97a"
+    }
+  ]
+}

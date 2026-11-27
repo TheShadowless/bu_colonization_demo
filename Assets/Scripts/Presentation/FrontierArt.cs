@@ -8,7 +8,7 @@ public class FrontierArt : ScriptableObject
     public Sprite harbor;
     public Sprite caravel;
     public Sprite[] portraits = new Sprite[7];
-    public Sprite[] storyImages = new Sprite[6];
+    public Sprite[] storyImages = new Sprite[7];
     public Sprite[] buildings = new Sprite[16];
 }
 

@@ -1,0 +1,10 @@
+{
+  "session": "a639cdf342e845308502a52c3e773c52",
+  "sinceCursor": 1,
+  "cursor": 19,
+  "compilationFailed": false,
+  "newGameplayErrors": 0,
+  "toolCompatibilityEntries": 2,
+  "toolCompatibilityMessage": "Older Pipeline does not expose 'editor status'; flat editor_status succeeds.",
+  "consoleCleared": false
+}

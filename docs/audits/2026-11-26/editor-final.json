@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return new { scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path, dirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, playing = UnityEditor.EditorApplication.isPlaying, runInBackground = UnityEngine.Application.runInBackground, startScene = UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene == null ? null : UnityEditor.AssetDatabase.GetAssetPath(UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene) };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/MainMenu.unity",
+        "dirty": false,
+        "playing": false,
+        "runInBackground": false,
+        "startScene": null
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\git\\bu_colonization_demo"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

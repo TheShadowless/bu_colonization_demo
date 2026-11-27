@@ -31,3 +31,7 @@ The original Canva remains separate. The new presentation contains no original p
 ## Published and submitted — 21 November2026
 
 Source commit `acb0a8a989187af5ed60c0b6ff0d0854d92560ba` was pushed to `origin/main`. Assignment9,10,11,12 were submitted in class `69_1_GI334_429B` with the editable PPTX and full PNG ZIPs; A9 also has15 transparent product icons and A12 includes the GitHub project link. All four showed Sent badges in Completed. A9–A11 were late; A12 was on time. A13, the CLO assessment and Project Final were not submitted as part of this completed-design delivery. Exact records: `../week12/delivery-status.json`.
+
+## DOC Week 13 prepared — 21 November 2026
+
+Purchase/Train UI and twelve offer checks are complete locally, with a successful new Windows build. Five editable progress slides are prepared for original Canva pages 96–100, pending exact merge approval; the original deck still has 95 pages. Teams Assignment 13 is a separate personal Playtest report and remains pending student observations/writing. Week 13 has not been pushed or submitted. Details: `../week13/progress.md` and `../week13/validation.json`.

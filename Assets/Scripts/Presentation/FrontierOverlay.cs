@@ -7,7 +7,9 @@ using TMPro;
 
 public enum FrontierStory
 {
-    RoyalCommission, Departure, NewContinent, FirstLandfall, FirstColony, FirstEuropeSale
+    // Append new stories to preserve the IDs of existing artwork and saved references.
+    RoyalCommission, Departure, NewContinent, FirstLandfall, FirstColony, FirstEuropeSale,
+    Preparation
 }
 
 public enum FrontierRole
@@ -62,7 +64,8 @@ public class FrontierOverlay : MonoBehaviour
 
     static readonly string[] StoryTitles = {
         "พระราชโองการ", "ออกเดินทางสู่โลกใหม่", "พบทวีปใหม่",
-        "ก้าวแรกบนแผ่นดินใหม่", "ก่อตั้งอาณานิคมแรก", "การค้าครั้งแรกสำเร็จ"
+        "ก้าวแรกบนแผ่นดินใหม่", "ก่อตั้งอาณานิคมแรก", "การค้าครั้งแรกสำเร็จ",
+        "เตรียมออกเรือ"
     };
     static readonly string[] StoryBodies = {
         "จงออกเรือสำรวจโลกใหม่ และวางรากฐานอาณานิคม",
@@ -70,10 +73,12 @@ public class FrontierOverlay : MonoBehaviour
         "มองเห็นแนวชายฝั่งแล้ว เตรียมนำเรือเข้าใกล้ฝั่ง",
         "คณะสำรวจขึ้นฝั่งพร้อมเสบียง และเริ่มสำรวจพื้นที่",
         "ชุมชนเล็กริมอ่าวเริ่มต้นขึ้น พร้อมบ้านและพื้นที่เก็บเสบียง",
-        "สินค้าจากอาณานิคมถึงยุโรปแล้ว การเดินทางเริ่มสร้างผลตอบแทน"
+        "สินค้าจากอาณานิคมถึงยุโรปแล้ว การเดินทางเริ่มสร้างผลตอบแทน",
+        "ขนเสบียง น้ำจืด และเครื่องมือขึ้น Caravel ให้พร้อม ก่อนนำคณะสำรวจออกสู่โลกใหม่"
     };
     static readonly string[] StoryButtons = {
-        "เตรียมออกเรือ", "ดำเนินต่อ", "สำรวจชายฝั่ง", "เริ่มสำรวจ", "เข้าสู่เมือง", "กลับสู่ท่าเรือ"
+        "เตรียมออกเรือ", "ดำเนินต่อ", "สำรวจชายฝั่ง", "เริ่มสำรวจ", "เข้าสู่เมือง", "กลับสู่ท่าเรือ",
+        "พร้อมออกเดินทาง"
     };
     static readonly string[] Roles = {
         "SCOUT", "NAVAL OFFICER", "ROYAL COURT", "COLONY ADVISER", "MILITARY", "MISSIONARY", "TRADE ADVISER"

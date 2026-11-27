@@ -1,0 +1,650 @@
+{
+  "published": {
+    "path": "Assets/AuditReadOnly20261126/PublishedMap.unity",
+    "missingScripts": 0,
+    "eventSystems": 1,
+    "details": {
+      "mapWidth": 50,
+      "mapHeight": 60,
+      "terrains": 11,
+      "landRecords": 27,
+      "ships": 6,
+      "factions": 13,
+      "products": 16,
+      "Year": 1600,
+      "shipOffers": [
+        {
+          "id": 0,
+          "displayedName": "Merchantman",
+          "actualName": "Caravel",
+          "displayedPrice": "2000 GOLD",
+          "actualPrice": 1000,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 1,
+          "displayedName": "Galleon",
+          "actualName": "Merchantman",
+          "displayedPrice": "3000 GOLD",
+          "actualPrice": 2000,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 2,
+          "displayedName": "Privateer",
+          "actualName": "Galleon",
+          "displayedPrice": "2000 GOLD",
+          "actualPrice": 3000,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 3,
+          "displayedName": "Frigate",
+          "actualName": "Privateer",
+          "displayedPrice": "5000 GOLD",
+          "actualPrice": 2000,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 4,
+          "displayedName": "Man of War",
+          "actualName": "Frigate",
+          "displayedPrice": "12000 GOLD",
+          "actualPrice": 5000,
+          "spriteMatches": false,
+          "matches": false
+        }
+      ],
+      "trainingOffers": [
+        {
+          "id": 7,
+          "displayedName": "Scouts",
+          "actualName": "Fisherman",
+          "displayedPrice": "1800 GOLD",
+          "actualPrice": 800,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 6,
+          "displayedName": "Farmer",
+          "actualName": "Farmer",
+          "displayedPrice": "900 GOLD",
+          "actualPrice": 900,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 10,
+          "displayedName": "Fisherman",
+          "actualName": "Ore Miner",
+          "displayedPrice": "800 GOLD",
+          "actualPrice": 1000,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 8,
+          "displayedName": "Lumberjack",
+          "actualName": "Lumberjack",
+          "displayedPrice": "1100 GOLD",
+          "actualPrice": 1100,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 2,
+          "displayedName": "Carpenter",
+          "actualName": "Hardy Pioneers",
+          "displayedPrice": "1600 GOLD",
+          "actualPrice": 1400,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 9,
+          "displayedName": "Ore Miner",
+          "actualName": "Carpenter",
+          "displayedPrice": "1000 GOLD",
+          "actualPrice": 1600,
+          "spriteMatches": false,
+          "matches": false
+        },
+        {
+          "id": 1,
+          "displayedName": "Blacksmith",
+          "actualName": "Soldier",
+          "displayedPrice": "1600 GOLD",
+          "actualPrice": 1800,
+          "spriteMatches": false,
+          "matches": false
+        }
+      ],
+      "prefabs": [
+        {
+          "field": "hexPrefab",
+          "path": "Assets/Prefabs/Hex.prefab"
+        },
+        {
+          "field": "landUnitPrefab",
+          "path": "Assets/Prefabs/Units/LandUnit.prefab"
+        },
+        {
+          "field": "navalUnitPrefab",
+          "path": "Assets/Prefabs/Units/NavalUnit.prefab"
+        },
+        {
+          "field": "townPrefab",
+          "path": "Assets/Prefabs/Units/Town/Town.prefab"
+        }
+      ],
+      "statusRendererAssigned": true,
+      "statusSprites": [
+        "Assets/Textures/Status/ClearForest.png",
+        "Assets/Textures/Status/BuildSettlement.png",
+        "Assets/Textures/Status/BoardShip.png"
+      ],
+      "boardingIconAssigned": true,
+      "armyDialog": {
+        "yes": [
+          {
+            "method": "LetsDeclareWarOnThem",
+            "id": 0,
+            "flag": false
+          }
+        ],
+        "no": [
+          {
+            "method": "ToggleArmyDialog",
+            "id": 0,
+            "flag": false
+          }
+        ],
+        "okay": [
+          {
+            "method": "AttackAfterDeclareWar",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      "orderButtons": [
+        {
+          "name": "Button",
+          "text": "None",
+          "calls": [
+            {
+              "method": "SetOrderForLandUnit",
+              "id": 0,
+              "flag": false
+            }
+          ]
+        },
+        {
+          "name": "Button (1)",
+          "text": "Board the next ship",
+          "calls": [
+            {
+              "method": "SetOrderForLandUnit",
+              "id": 1,
+              "flag": false
+            }
+          ]
+        },
+        {
+          "name": "Button (2)",
+          "text": "Move to the front",
+          "calls": [
+            {
+              "method": "SetOrderForLandUnit",
+              "id": 2,
+              "flag": false
+            }
+          ]
+        }
+      ]
+    },
+    "buttons": null
+  },
+  "local": {
+    "path": "Assets/Scenes/Map01.unity",
+    "missingScripts": 0,
+    "eventSystems": 1,
+    "details": {
+      "mapWidth": 50,
+      "mapHeight": 60,
+      "terrains": 11,
+      "landRecords": 27,
+      "ships": 6,
+      "factions": 13,
+      "products": 16,
+      "Year": 1600,
+      "shipOffers": [
+        {
+          "id": 0,
+          "displayedName": "Caravel",
+          "actualName": "Caravel",
+          "displayedPrice": "1000 GOLD",
+          "actualPrice": 1000,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 1,
+          "displayedName": "Merchantman",
+          "actualName": "Merchantman",
+          "displayedPrice": "2000 GOLD",
+          "actualPrice": 2000,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 2,
+          "displayedName": "Galleon",
+          "actualName": "Galleon",
+          "displayedPrice": "3000 GOLD",
+          "actualPrice": 3000,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 3,
+          "displayedName": "Privateer",
+          "actualName": "Privateer",
+          "displayedPrice": "2000 GOLD",
+          "actualPrice": 2000,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 4,
+          "displayedName": "Frigate",
+          "actualName": "Frigate",
+          "displayedPrice": "5000 GOLD",
+          "actualPrice": 5000,
+          "spriteMatches": true,
+          "matches": true
+        }
+      ],
+      "trainingOffers": [
+        {
+          "id": 7,
+          "displayedName": "Fisherman",
+          "actualName": "Fisherman",
+          "displayedPrice": "800 GOLD",
+          "actualPrice": 800,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 6,
+          "displayedName": "Farmer",
+          "actualName": "Farmer",
+          "displayedPrice": "900 GOLD",
+          "actualPrice": 900,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 10,
+          "displayedName": "Ore Miner",
+          "actualName": "Ore Miner",
+          "displayedPrice": "1000 GOLD",
+          "actualPrice": 1000,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 8,
+          "displayedName": "Lumberjack",
+          "actualName": "Lumberjack",
+          "displayedPrice": "1100 GOLD",
+          "actualPrice": 1100,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 2,
+          "displayedName": "Hardy Pioneers",
+          "actualName": "Hardy Pioneers",
+          "displayedPrice": "1400 GOLD",
+          "actualPrice": 1400,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 9,
+          "displayedName": "Carpenter",
+          "actualName": "Carpenter",
+          "displayedPrice": "1600 GOLD",
+          "actualPrice": 1600,
+          "spriteMatches": true,
+          "matches": true
+        },
+        {
+          "id": 1,
+          "displayedName": "Soldier",
+          "actualName": "Soldier",
+          "displayedPrice": "1800 GOLD",
+          "actualPrice": 1800,
+          "spriteMatches": true,
+          "matches": true
+        }
+      ],
+      "prefabs": [
+        {
+          "field": "hexPrefab",
+          "path": "Assets/Prefabs/Hex.prefab"
+        },
+        {
+          "field": "landUnitPrefab",
+          "path": "Assets/Prefabs/Units/LandUnit.prefab"
+        },
+        {
+          "field": "navalUnitPrefab",
+          "path": "Assets/Prefabs/Units/NavalUnit.prefab"
+        },
+        {
+          "field": "townPrefab",
+          "path": "Assets/Prefabs/Units/Town/Town.prefab"
+        }
+      ],
+      "statusRendererAssigned": true,
+      "statusSprites": [
+        "Assets/Textures/Status/ClearForest.png",
+        "Assets/Textures/Status/BuildSettlement.png",
+        "Assets/Textures/Status/BoardShip.png"
+      ],
+      "boardingIconAssigned": true,
+      "armyDialog": {
+        "yes": [
+          {
+            "method": "LetsDeclareWarOnThem",
+            "id": 0,
+            "flag": false
+          }
+        ],
+        "no": [
+          {
+            "method": "ToggleArmyDialog",
+            "id": 0,
+            "flag": false
+          }
+        ],
+        "okay": [
+          {
+            "method": "AttackAfterDeclareWar",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      "orderButtons": [
+        {
+          "name": "Button",
+          "text": "None",
+          "calls": [
+            {
+              "method": "SetOrderForLandUnit",
+              "id": 0,
+              "flag": false
+            }
+          ]
+        },
+        {
+          "name": "Button (1)",
+          "text": "Board the next ship",
+          "calls": [
+            {
+              "method": "SetOrderForLandUnit",
+              "id": 1,
+              "flag": false
+            }
+          ]
+        },
+        {
+          "name": "Button (2)",
+          "text": "Move to the front",
+          "calls": [
+            {
+              "method": "SetOrderForLandUnit",
+              "id": 2,
+              "flag": false
+            }
+          ]
+        }
+      ]
+    },
+    "buttons": null
+  },
+  "menu": {
+    "path": "Assets/Scenes/MainMenu.unity",
+    "missingScripts": 0,
+    "eventSystems": 1,
+    "details": null,
+    "buttons": [
+      {
+        "name": "NEW GAME",
+        "interactable": true,
+        "text": "NEW GAME",
+        "calls": [
+          {
+            "method": "LoadNextScene",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "LOAD GAME  /  NO SAVED CAMPAIGN",
+        "interactable": false,
+        "text": "LOAD GAME  /  NO SAVED CAMPAIGN",
+        "calls": []
+      },
+      {
+        "name": "OPTIONS",
+        "interactable": true,
+        "text": "OPTIONS",
+        "calls": [
+          {
+            "method": "ShowOptions",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "EXIT",
+        "interactable": true,
+        "text": "EXIT",
+        "calls": [
+          {
+            "method": "ExitGame",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button ดำเนินต่อ",
+        "interactable": true,
+        "text": "ดำเนินต่อ",
+        "calls": [
+          {
+            "method": "Accept",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button ดำเนินต่อ",
+        "interactable": true,
+        "text": "ดำเนินต่อ",
+        "calls": [
+          {
+            "method": "Accept",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button อยู่บนเรือ",
+        "interactable": true,
+        "text": "อยู่บนเรือ",
+        "calls": [
+          {
+            "method": "Cancel",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button ขึ้นบก",
+        "interactable": true,
+        "text": "ขึ้นบก",
+        "calls": [
+          {
+            "method": "Accept",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      }
+    ]
+  },
+  "nation": {
+    "path": "Assets/Scenes/SelectNation.unity",
+    "missingScripts": 0,
+    "eventSystems": 1,
+    "details": null,
+    "buttons": [
+      {
+        "name": "ENGLAND",
+        "interactable": true,
+        "text": "ENGLAND",
+        "calls": [
+          {
+            "method": "SelectEuropeNation",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "FRANCE",
+        "interactable": true,
+        "text": "FRANCE",
+        "calls": [
+          {
+            "method": "SelectEuropeNation",
+            "id": 1,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "SPAIN",
+        "interactable": true,
+        "text": "SPAIN",
+        "calls": [
+          {
+            "method": "SelectEuropeNation",
+            "id": 2,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "NETHERLANDS",
+        "interactable": true,
+        "text": "NETHERLANDS",
+        "calls": [
+          {
+            "method": "SelectEuropeNation",
+            "id": 3,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "PORTUGAL",
+        "interactable": true,
+        "text": "PORTUGAL",
+        "calls": [
+          {
+            "method": "SelectEuropeNation",
+            "id": 4,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "ACCEPT ROYAL COMMISSION",
+        "interactable": true,
+        "text": "ACCEPT ROYAL COMMISSION",
+        "calls": [
+          {
+            "method": "ShowKingsCommand",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button ดำเนินต่อ",
+        "interactable": true,
+        "text": "ดำเนินต่อ",
+        "calls": [
+          {
+            "method": "Accept",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button ดำเนินต่อ",
+        "interactable": true,
+        "text": "ดำเนินต่อ",
+        "calls": [
+          {
+            "method": "Accept",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button อยู่บนเรือ",
+        "interactable": true,
+        "text": "อยู่บนเรือ",
+        "calls": [
+          {
+            "method": "Cancel",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      },
+      {
+        "name": "Button ขึ้นบก",
+        "interactable": true,
+        "text": "ขึ้นบก",
+        "calls": [
+          {
+            "method": "Accept",
+            "id": 0,
+            "flag": false
+          }
+        ]
+      }
+    ]
+  }
+}

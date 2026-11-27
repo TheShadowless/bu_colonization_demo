@@ -1,0 +1,184 @@
+[
+  {
+    "category": "land",
+    "type": "FreeColonists",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/000_FreeColonists.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "land",
+    "type": "VeteranSoldiers",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/001_VeteranSoldiers.asset",
+    "present": true,
+    "differences": [
+      {
+        "field": "armed",
+        "teacher": 0,
+        "student": true
+      },
+      {
+        "field": "hasMusket",
+        "teacher": 0,
+        "student": true
+      }
+    ]
+  },
+  {
+    "category": "land",
+    "type": "HardyPioneers",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/002_HardyPioneers.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "land",
+    "type": "PlainIndians",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/003_PlainIndians.asset",
+    "present": true,
+    "differences": [
+      {
+        "field": "strength",
+        "teacher": 2,
+        "student": 1
+      }
+    ]
+  },
+  {
+    "category": "land",
+    "type": "TropicalIndians",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/004_TropicalIndians.asset",
+    "present": true,
+    "differences": [
+      {
+        "field": "strength",
+        "teacher": 2,
+        "student": 1
+      }
+    ]
+  },
+  {
+    "category": "land",
+    "type": "SeasonedScouts",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/005_SeasonedScouts.asset",
+    "present": true,
+    "differences": [
+      {
+        "field": "movePointMax",
+        "teacher": 3,
+        "student": 4
+      },
+      {
+        "field": "visualRange",
+        "teacher": 1,
+        "student": 2
+      },
+      {
+        "field": "hasHorse",
+        "teacher": 0,
+        "student": true
+      }
+    ]
+  },
+  {
+    "category": "land",
+    "type": "Farmers",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/006_Farmers.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "land",
+    "type": "Fishermen",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/007_Fishermen.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "land",
+    "type": "Lumberjacks",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/008_Lumberjacks.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "land",
+    "type": "Carpenters",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/009_Carpenters.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "land",
+    "type": "OreMiners",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/010_OreMiners.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "land",
+    "type": "Blacksmiths",
+    "teacherAsset": "Assets/Scripts/LandUnitSO/011_Blacksmiths.asset",
+    "present": true,
+    "differences": [
+      {
+        "field": "price",
+        "teacher": 0,
+        "student": 1600
+      }
+    ]
+  },
+  {
+    "category": "ships",
+    "type": "Caravel",
+    "teacherAsset": "Assets/Scripts/NavalUnitSO/000_Caravel.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "ships",
+    "type": "Merchantman",
+    "teacherAsset": "Assets/Scripts/NavalUnitSO/001_Merchantman.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "ships",
+    "type": "Galleon",
+    "teacherAsset": "Assets/Scripts/NavalUnitSO/002_Galleon.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "ships",
+    "type": "Privateer",
+    "teacherAsset": "Assets/Scripts/NavalUnitSO/003_Privateer.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "ships",
+    "type": "Frigate",
+    "teacherAsset": "Assets/Scripts/NavalUnitSO/004_Frigate.asset",
+    "present": true,
+    "differences": []
+  },
+  {
+    "category": "ships",
+    "type": "ManOWar",
+    "teacherAsset": "Assets/Scripts/NavalUnitSO/005_ManOWar.asset",
+    "present": true,
+    "differences": [
+      {
+        "field": "strength",
+        "teacher": 6,
+        "student": 24
+      },
+      {
+        "field": "movePointMax",
+        "teacher": 5,
+        "student": 6
+      }
+    ]
+  }
+]

@@ -30,6 +30,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a28e227a2508ec14d889307e4efc19e7, type: 3}
   - {fileID: 21300000, guid: 424fac33d6b1a8d46b30c516cd66a2e5, type: 3}
   - {fileID: 21300000, guid: 66c1990a8bdf1244ea2cee5fc561d7d3, type: 3}
+  - {fileID: 21300000, guid: af09c70b554473e4aabb1bba96e01739, type: 3}
   buildings:
   - {fileID: 21300000, guid: f96ac27349e14cd48905e5ca38c00e69, type: 3}
   - {fileID: 21300000, guid: 260ff813cf9f4cb40a558ee1714feca4, type: 3}

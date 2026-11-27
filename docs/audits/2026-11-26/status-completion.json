@@ -1,0 +1,9 @@
+{
+  "clearStart": true,
+  "clearDone": true,
+  "clearIconRemainsAfterCompletion": true,
+  "buildStart": true,
+  "buildDone": true,
+  "buildIconRemainsAfterCompletion": true,
+  "conclusion": "FAIL: completed jobs retain busy status sprite"
+}

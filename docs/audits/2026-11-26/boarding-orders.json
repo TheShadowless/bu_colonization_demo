@@ -1,0 +1,7 @@
+{
+  "rightClick": "UnitDrag pointer handler",
+  "orderButtons": "actual virtual mouse",
+  "moveToFront": true,
+  "boardNextShip": true,
+  "boardingMarker": true
+}

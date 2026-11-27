@@ -1,0 +1,13 @@
+{
+  "scene": "Assets/AuditReadOnly20261126/PublishedMap.unity",
+  "frameDelta": 23,
+  "year": 1600,
+  "turn": 1,
+  "gold": 1000,
+  "hexes": 3000,
+  "factions": 13,
+  "units": 3,
+  "ships": 1,
+  "passengers": 2,
+  "aiShipsWithDestination": 4
+}

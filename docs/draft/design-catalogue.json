@@ -941,5 +941,57 @@
     "teamsSubmitted": true,
     "pushed": true,
     "deliveryStatus": "../week12/delivery-status.json"
+  },
+  "docWeek13": {
+    "scope": "Europe Purchase and Train",
+    "evidence": "../week13/validation.json",
+    "canva": {
+      "existingDesignId": "DAHYPT2j2ko",
+      "existingPageCount": 95,
+      "status": "prepared_verified_awaiting_exact_merge_approval",
+      "importSourceId": "DAHbf3jtV7U",
+      "importSourcePageCount": 5,
+      "previewUrl": "https://www.canva.com/d/K6yGkTjfzCaiFtj",
+      "plannedPages": [
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "nativeTables": [
+        4,
+        5
+      ],
+      "allLocalPagesReviewed": true,
+      "importedDividerVisualReviewed": true,
+      "importedTrainingTableReadBack": true,
+      "titleEdges": "Editable native black text layers behind foreground titles",
+      "PPTXPackagePassed": true,
+      "PPTXLayoutFindings": 0,
+      "PPTXImportPassed": true
+    },
+    "assignment13": {
+      "status": "awaiting_student_observations_and_own_writing",
+      "minimumWords": 600,
+      "studentPlaySessionInvented": false,
+      "articleWritten": false,
+      "teamsSubmitted": false
+    }
+  },
+  "docWeek14Corrections": {
+    "dateBangkok": "2026-11-28",
+    "scope": [
+      "completed-job icons",
+      "three-step intro"
+    ],
+    "intro": [
+      "RoyalCommission",
+      "Preparation",
+      "Departure"
+    ],
+    "evidence": "../fixes/2026-11-28/validation.json",
+    "storyIdsPreserved": true,
+    "manufacturingAdded": false
   }
 }

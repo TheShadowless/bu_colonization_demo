@@ -1,0 +1,625 @@
+{
+  "dateBangkok": "2026-11-21",
+  "audit": "Read-only native Editor scene and data inventory; no gameplay playtest.",
+  "scene": "Assets/Scenes/Map01.unity",
+  "sceneDirty": false,
+  "missingScripts": 0,
+  "purchase": {
+    "path": "PurchasePanel",
+    "assigned": true,
+    "active": false,
+    "buttons": [
+      {
+        "name": "Button",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Caravel",
+          "1000 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/NavalUnits/ship_caravel.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "AddNewShipInEurope",
+            "intArgument": 0,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (1)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Merchantman",
+          "2000 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/NavalUnits/ship_merchantman.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "AddNewShipInEurope",
+            "intArgument": 1,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (2)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Galleon",
+          "3000 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/NavalUnits/ship_galleon.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "AddNewShipInEurope",
+            "intArgument": 2,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (3)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Privateer",
+          "2000 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/NavalUnits/ship_privateer.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "AddNewShipInEurope",
+            "intArgument": 3,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (4)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Frigate",
+          "5000 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/NavalUnits/ship_frigate.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "AddNewShipInEurope",
+            "intArgument": 4,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "ExitButton",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "X"
+        ],
+        "images": [],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "TogglePurchasePanel",
+            "intArgument": 0,
+            "boolArgument": false
+          }
+        ]
+      }
+    ]
+  },
+  "train": {
+    "path": "TrainPanel",
+    "assigned": true,
+    "active": false,
+    "scrollViews": 1,
+    "buttons": [
+      {
+        "name": "ExitButton",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "X"
+        ],
+        "images": [],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "ToggleTrainPanel",
+            "intArgument": 0,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Fisherman",
+          "800 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/LandUnits/unit_fisherman.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "CreateUnitDragInEuropePort",
+            "intArgument": 7,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (1)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Farmer",
+          "900 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "CreateUnitDragInEuropePort",
+            "intArgument": 6,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (2)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Ore Miner",
+          "1000 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/LandUnits/unit_ore_miner.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "CreateUnitDragInEuropePort",
+            "intArgument": 10,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (3)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Lumberjack",
+          "1100 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/LandUnits/unit_lumberjack.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "CreateUnitDragInEuropePort",
+            "intArgument": 8,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (4)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Hardy Pioneers",
+          "1400 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/LandUnits/unit_hardy_pioneer.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "CreateUnitDragInEuropePort",
+            "intArgument": 2,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (5)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Carpenter",
+          "1600 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/LandUnits/unit_carpenter.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "CreateUnitDragInEuropePort",
+            "intArgument": 9,
+            "boolArgument": false
+          }
+        ]
+      },
+      {
+        "name": "Button (6)",
+        "active": true,
+        "interactable": true,
+        "labels": [
+          "Soldier",
+          "1800 GOLD"
+        ],
+        "images": [
+          {
+            "name": "UnitImage",
+            "sprite": "Assets/Textures/StudentDraft/LandUnits/unit_soldier.png"
+          }
+        ],
+        "actions": [
+          {
+            "target": "UIManager",
+            "method": "CreateUnitDragInEuropePort",
+            "intArgument": 1,
+            "boolArgument": false
+          }
+        ]
+      }
+    ]
+  },
+  "europeButtons": [
+    {
+      "name": "RecruitButton",
+      "active": false,
+      "interactable": true,
+      "labels": [
+        "Recruit"
+      ],
+      "images": [],
+      "actions": []
+    },
+    {
+      "name": "PurchaseButton",
+      "active": true,
+      "interactable": true,
+      "labels": [
+        "Purchase"
+      ],
+      "images": [],
+      "actions": [
+        {
+          "target": "UIManager",
+          "method": "TogglePurchasePanel",
+          "intArgument": 0,
+          "boolArgument": true
+        }
+      ]
+    },
+    {
+      "name": "TrainButton",
+      "active": true,
+      "interactable": true,
+      "labels": [
+        "Train"
+      ],
+      "images": [],
+      "actions": [
+        {
+          "target": "UIManager",
+          "method": "ToggleTrainPanel",
+          "intArgument": 0,
+          "boolArgument": true
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "field": "europePortUnitParent",
+      "assigned": true
+    },
+    {
+      "field": "orderPanel",
+      "assigned": true
+    },
+    {
+      "field": "unitDragPrefab",
+      "assigned": true
+    },
+    {
+      "field": "shipInPortPrefab",
+      "assigned": true
+    }
+  ],
+  "ships": [
+    {
+      "index": 0,
+      "unitName": "Caravel",
+      "price": 1000,
+      "icon": "Assets/Textures/StudentDraft/NavalUnits/ship_caravel.png"
+    },
+    {
+      "index": 1,
+      "unitName": "Merchantman",
+      "price": 2000,
+      "icon": "Assets/Textures/StudentDraft/NavalUnits/ship_merchantman.png"
+    },
+    {
+      "index": 2,
+      "unitName": "Galleon",
+      "price": 3000,
+      "icon": "Assets/Textures/StudentDraft/NavalUnits/ship_galleon.png"
+    },
+    {
+      "index": 3,
+      "unitName": "Privateer",
+      "price": 2000,
+      "icon": "Assets/Textures/StudentDraft/NavalUnits/ship_privateer.png"
+    },
+    {
+      "index": 4,
+      "unitName": "Frigate",
+      "price": 5000,
+      "icon": "Assets/Textures/StudentDraft/NavalUnits/ship_frigate.png"
+    },
+    {
+      "index": 5,
+      "unitName": "Man of War",
+      "price": 12000,
+      "icon": "Assets/Textures/StudentDraft/NavalUnits/ship_man_of_war.png"
+    }
+  ],
+  "people": [
+    {
+      "index": 0,
+      "unitName": "Free Colonist",
+      "price": 0,
+      "type": "FreeColonists",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_free_colonist.png"
+    },
+    {
+      "index": 1,
+      "unitName": "Soldier",
+      "price": 1800,
+      "type": "VeteranSoldiers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_soldier.png"
+    },
+    {
+      "index": 2,
+      "unitName": "Hardy Pioneers",
+      "price": 1400,
+      "type": "HardyPioneers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_hardy_pioneer.png"
+    },
+    {
+      "index": 3,
+      "unitName": "Plain Indians",
+      "price": 0,
+      "type": "PlainIndians",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_plain_native.png"
+    },
+    {
+      "index": 4,
+      "unitName": "Tropical Indians",
+      "price": 0,
+      "type": "TropicalIndians",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_tropical_native.png"
+    },
+    {
+      "index": 5,
+      "unitName": "Scouts",
+      "price": 1800,
+      "type": "SeasonedScouts",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_scout.png"
+    },
+    {
+      "index": 6,
+      "unitName": "Farmer",
+      "price": 900,
+      "type": "Farmers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "index": 7,
+      "unitName": "Fisherman",
+      "price": 800,
+      "type": "Fishermen",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_fisherman.png"
+    },
+    {
+      "index": 8,
+      "unitName": "Lumberjack",
+      "price": 1100,
+      "type": "Lumberjacks",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_lumberjack.png"
+    },
+    {
+      "index": 9,
+      "unitName": "Carpenter",
+      "price": 1600,
+      "type": "Carpenters",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_carpenter.png"
+    },
+    {
+      "index": 10,
+      "unitName": "Ore Miner",
+      "price": 1000,
+      "type": "OreMiners",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_ore_miner.png"
+    },
+    {
+      "index": 11,
+      "unitName": "Blacksmith",
+      "price": 1600,
+      "type": "Blacksmiths",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_blacksmith.png"
+    },
+    {
+      "index": 12,
+      "unitName": "Sugar Planters",
+      "price": 900,
+      "type": "SugarPlanters",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "index": 13,
+      "unitName": "Tobacco Planters",
+      "price": 900,
+      "type": "TobaccoPlanters",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "index": 14,
+      "unitName": "Cotton Planter",
+      "price": 900,
+      "type": "CottonPlanters",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_planter.png"
+    },
+    {
+      "index": 15,
+      "unitName": "Fur Trapper",
+      "price": 1600,
+      "type": "FurTrappers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_fur_trapper.png"
+    },
+    {
+      "index": 16,
+      "unitName": "Silver Miners",
+      "price": 1000,
+      "type": "SilverMiners",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_ore_miner.png"
+    },
+    {
+      "index": 17,
+      "unitName": "Ranchers",
+      "price": 900,
+      "type": "Ranchers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_farmer.png"
+    },
+    {
+      "index": 18,
+      "unitName": "Rum Distillers",
+      "price": 1600,
+      "type": "RumDistillers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_weaver.png"
+    },
+    {
+      "index": 19,
+      "unitName": "Tobacconists",
+      "price": 1600,
+      "type": "Tobacconists",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_weaver.png"
+    },
+    {
+      "index": 20,
+      "unitName": "Cotton Weaver",
+      "price": 1600,
+      "type": "CottonWeavers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_cotton_weaver.png"
+    },
+    {
+      "index": 21,
+      "unitName": "Fur Trader",
+      "price": 1600,
+      "type": "FurTraders",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_fur_trader.png"
+    },
+    {
+      "index": 22,
+      "unitName": "Missionary",
+      "price": 1600,
+      "type": "Missionaries",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_missionary.png"
+    },
+    {
+      "index": 23,
+      "unitName": "Firebrand Preachers",
+      "price": 1600,
+      "type": "FirebrandPreachers",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_missionary.png"
+    },
+    {
+      "index": 24,
+      "unitName": "Statesman",
+      "price": 1600,
+      "type": "Statesmen",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_statesman.png"
+    },
+    {
+      "index": 25,
+      "unitName": "Gunsmith",
+      "price": 1600,
+      "type": "Gunsmiths",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_gunsmith.png"
+    },
+    {
+      "index": 26,
+      "unitName": "Criminal",
+      "price": 0,
+      "type": "PettyCriminals",
+      "icon": "Assets/Textures/StudentDraft/LandUnits/unit_criminal.png"
+    }
+  ]
+}

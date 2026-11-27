@@ -206,4 +206,12 @@ Forest arrays above are normal game yields before town halving, derived from the
 
 ## Assignment 9–12 Unity integration (21 November 2026)
 
-The original 66 data assets and previous artwork were preserved. MainMenu → SelectNation → Map01 now uses Frontier & Crown artwork, the five original nation cards, seven role portraits, six narrative events and sixteen Town building icons. Europe supports cargo trade and the lecturer three-turn voyage. Town Production Guide contains all eleven approved A9 pages. Material ratios remain batch design values, without automatic industrial speed. See `../week12/migration-report.md`, `economy-values.json` and `validation.json` for verified scope, added price values and tests. No Teams submission or push was performed.
+The original 66 data assets and previous artwork were preserved. MainMenu → SelectNation → Map01 now uses Frontier & Crown artwork, the five original nation cards, seven role portraits, six narrative events and sixteen Town building icons. Europe supports cargo trade and the lecturer three-turn voyage. Town Production Guide contains all eleven approved A9 pages. Material ratios remain batch design values, without automatic industrial speed. See `../week12/migration-report.md`, `economy-values.json` and `validation.json` for verified scope, added price values and tests. A9–A12 were subsequently pushed and submitted; actual delivery is recorded in `../week12/delivery-status.json`.
+
+## DOC Week 13 (21 November 2026)
+
+Europe Purchase/Train now displays the name, icon and price associated with each actual saved callback ID. Ten prior display mismatches were corrected without changing any price or offer choice. Both menus use the approved harbor and role artwork and fit the reference screen. All five ship and seven training choices passed actual pointer purchase/type/charge checks, including insufficient money. See `../week13/progress.md` and `validation.json`. Five editable Canva supplement pages are prepared, awaiting exact merge approval; Teams Assignment 13 personal feedback still awaits the student's observations and own writing.
+
+## Manual alignment corrections (28 November 2026)
+
+The DOC13 offer correction is included with the DOC14 completed-job icon refresh and separate preparation story screen. The introduction now follows RoyalCommission → Preparation → Departure → Map01, preserving the six original story IDs/art references. Twelve offers, three intro screens and two full job/End Turn cycles passed fresh automated pointer verification. See `../fixes/2026-11-28-manual-alignment.md` for exact scope, new artwork provenance, build and source delivery status.

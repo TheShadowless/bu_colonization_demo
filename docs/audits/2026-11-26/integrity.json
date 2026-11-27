@@ -1,0 +1,21 @@
+{
+  "trackedDiffUnchanged": true,
+  "preAuditDiffSha256": "c44190076a546ceba8d259441cfba51dadeee3b65bf13164c7c49c09f587c2c0",
+  "afterAuditDiffSha256": "c44190076a546ceba8d259441cfba51dadeee3b65bf13164c7c49c09f587c2c0",
+  "sceneHashes": {
+    "Map01": {
+      "before": "314b194127d0ba91f2fc3a1868f55c0d189ad7862b60d9a752f137d52328d0c6",
+      "after": "314b194127d0ba91f2fc3a1868f55c0d189ad7862b60d9a752f137d52328d0c6"
+    },
+    "MainMenu": {
+      "before": "1439727c1c71b1c3d14f42b05e0c725d460b6f275ba26511710fd899ca76f144",
+      "after": "1439727c1c71b1c3d14f42b05e0c725d460b6f275ba26511710fd899ca76f144"
+    },
+    "SelectNation": {
+      "before": "ce0c0741812905b03923fe075fdea3dc331456d8d787c68f52b19bdeb720ad96",
+      "after": "ce0c0741812905b03923fe075fdea3dc331456d8d787c68f52b19bdeb720ad96"
+    }
+  },
+  "runtimeDiffNames": [],
+  "temporarySceneFolderRemoved": true
+}

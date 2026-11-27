@@ -56,7 +56,7 @@ public class SelectNation : MonoBehaviour
         if (FrontierOverlay.Instance != null)
         {
             FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.RoyalCommission,
-                () => FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.Departure,StartGame));
+                ShowPrepareToLeave);
             return;
         }
         blackPanel.SetActive(true);
@@ -65,12 +65,22 @@ public class SelectNation : MonoBehaviour
 
     public void ShowPrepareToLeave()
     {
+        if (FrontierOverlay.Instance != null)
+        {
+            FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.Preparation, ShowLeftThePort);
+            return;
+        }
         panels[0].SetActive(false);
         panels[1].SetActive(true);
     }
 
     public void ShowLeftThePort()
     {
+        if (FrontierOverlay.Instance != null)
+        {
+            FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.Departure, StartGame);
+            return;
+        }
         panels[1].SetActive(false);
         panels[2].SetActive(true);
     }

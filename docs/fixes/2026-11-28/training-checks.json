@@ -1,0 +1,54 @@
+{
+  "offers": [
+    {
+      "unitName": "Fisherman",
+      "price": 800,
+      "actual": "Fishermen",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Farmer",
+      "price": 900,
+      "actual": "Farmers",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Ore Miner",
+      "price": 1000,
+      "actual": "OreMiners",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Lumberjack",
+      "price": 1100,
+      "actual": "Lumberjacks",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Hardy Pioneers",
+      "price": 1400,
+      "actual": "HardyPioneers",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Carpenter",
+      "price": 1600,
+      "actual": "Carpenters",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Soldier",
+      "price": 1800,
+      "actual": "VeteranSoldiers",
+      "status": "pass",
+      "input": "actual pointer"
+    }
+  ],
+  "insufficientMoney": "pass"
+}

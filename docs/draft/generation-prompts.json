@@ -260,5 +260,8 @@
     "../week12/art-source-prompts-assignment10.json",
     "../week12/art-source-prompts-assignment11.json",
     "../week12/art-source-prompts-assignment12.json"
+  ],
+  "gameplayCorrectionSourceFiles": [
+    "../fixes/2026-11-28/generation-prompts.json"
   ]
 }

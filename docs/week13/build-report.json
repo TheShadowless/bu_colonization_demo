@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "result": "Succeeded",
+  "buildId": "build_a6c380de4c82",
+  "outputPath": "E:/git/bu_colonization_demo/Builds/FrontierAndCrown-Week13/FrontierAndCrown.exe",
+  "totalSizeBytes": 664531359,
+  "buildTimeMs": 13819,
+  "totalWarnings": 1,
+  "totalErrors": 0,
+  "warnings": [
+    {
+      "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds."
+    }
+  ]
+}

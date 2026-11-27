@@ -1,0 +1,11 @@
+{
+  "clearingBusyIcon": true,
+  "clearingComplete": true,
+  "clearingIconHidden": true,
+  "buildingBusyIcon": true,
+  "buildingComplete": true,
+  "buildingIconHidden": true,
+  "spriteCleared": true,
+  "input": "Clear/build command methods plus actual END TURN mouse clicks for two complete player/AI turn cycles",
+  "result": "pass"
+}

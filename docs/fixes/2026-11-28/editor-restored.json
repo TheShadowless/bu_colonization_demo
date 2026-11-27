@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return new { scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path, dirty=UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, playing=UnityEditor.EditorApplication.isPlaying, background=UnityEngine.Application.runInBackground, scenes=UnityEditor.EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray(), target=UnityEditor.EditorUserBuildSettings.activeBuildTarget.ToString(), inputBackground=UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior.ToString() };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/MainMenu.unity",
+        "dirty": false,
+        "playing": false,
+        "background": false,
+        "scenes": [
+          "Assets/Scenes/MainMenu.unity",
+          "Assets/Scenes/SelectNation.unity",
+          "Assets/Scenes/Map01.unity"
+        ],
+        "target": "StandaloneWindows64",
+        "inputBackground": "ResetAndDisableNonBackgroundDevices"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\git\\bu_colonization_demo"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

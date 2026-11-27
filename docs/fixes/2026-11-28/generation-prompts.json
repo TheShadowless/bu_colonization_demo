@@ -1,0 +1,18 @@
+{
+  "dateBangkok": "2026-11-28",
+  "tool": "built-in image_gen",
+  "intent": "edit reference into a new sibling story asset",
+  "reference": "Assets/Textures/StudentDraft/UI/europe-harbor.jpg",
+  "output": "Assets/Textures/StudentDraft/Story/prepare-to-leave.png",
+  "transparent_background": false,
+  "prompt": "Edit this harbor illustration into a PREPARING TO DEPART story scene for the existing historical illustrated strategy game Frontier & Crown. Preserve the exact visual family of the reference: warm golden late-afternoon light, terracotta-roofed European port on the far shore, teal blue harbor water, painterly detailed but readable game illustration. Keep wide landscape 16:9 composition suitable as a full-screen 1920x1080 game backdrop. Show a historically inspired wooden caravel moored beside the right-hand quay, sails furled or being readied, gangplank down, several small adult sailors and colonists loading plain wooden crates, food sacks, tools and water barrels onboard. A navigator in a dark blue coat checks a parchment chart near the gangplank; a few supplies remain on the stone quay. The ship is still tied at dock; this must clearly depict preparation, before departure. Natural dignified people, no exaggerated stereotyped costumes. Main action in center and upper two thirds. Keep the lower 22 percent visually quiet and dark teal for the game's native text strip. Retain the reference's harbor architecture and color palette. Render artwork only: NO writing, letters, numbers, captions, interface, UI borders, symbols, logos or watermarks. Opaque background. This is a new sibling asset, do not overwrite the reference.",
+  "actualDimensions": [
+    1672,
+    941
+  ],
+  "unityCanvas": [
+    1920,
+    1080
+  ],
+  "sha256": "64e5a6eecce3d6a2f61ceef2b3e4382948f524969782cec0ab8d3ad34853a8cc"
+}

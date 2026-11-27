@@ -1,0 +1,14 @@
+{
+  "input": "Button pointer handlers via ExecuteEvents; not hardware input",
+  "newGame": true,
+  "selection": "France",
+  "introScreens": [
+    "RoyalCommission",
+    "Departure"
+  ],
+  "introScreenCount": 2,
+  "doc14IntroScreenCount": 3,
+  "loadGameDisabled": true,
+  "nextScene": "Map01",
+  "note": "MainMenu and SelectNation bytes match published Git. Final Map01 here is the local scene; other gameplay checks used exact published scene bytes. Virtual mouse events on the menu were filtered while Editor lacked Game view focus, so menu pointer-input verification is limited today."
+}

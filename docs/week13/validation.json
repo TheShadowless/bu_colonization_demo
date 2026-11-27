@@ -1,0 +1,152 @@
+{
+  "dateBangkok": "2026-11-21",
+  "scope": "DOC Week 13 Purchase/Train, distinct from Teams Assignment 13 personal reflection",
+  "sourceCommitBeforeWork": "4a33a16e4a07d73d820210ad16c6a25ab2d9aa13",
+  "unity": {
+    "compilePassed": true,
+    "newConsoleErrors": 0,
+    "missingScripts": 0,
+    "offersChecked": 12,
+    "incorrectBefore": 10,
+    "incorrectAfter": 0,
+    "callbackChoicesPreserved": true,
+    "economyValuesPreserved": true,
+    "offers": [
+      {
+        "panel": "purchase",
+        "id": 0,
+        "name": "Caravel",
+        "price": 1000,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "purchase",
+        "id": 1,
+        "name": "Merchantman",
+        "price": 2000,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "purchase",
+        "id": 2,
+        "name": "Galleon",
+        "price": 3000,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "purchase",
+        "id": 3,
+        "name": "Privateer",
+        "price": 2000,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "purchase",
+        "id": 4,
+        "name": "Frigate",
+        "price": 5000,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "train",
+        "id": 7,
+        "name": "Fisherman",
+        "price": 800,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "train",
+        "id": 6,
+        "name": "Farmer",
+        "price": 900,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "train",
+        "id": 10,
+        "name": "Ore Miner",
+        "price": 1000,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "train",
+        "id": 8,
+        "name": "Lumberjack",
+        "price": 1100,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "train",
+        "id": 2,
+        "name": "Hardy Pioneers",
+        "price": 1400,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "train",
+        "id": 9,
+        "name": "Carpenter",
+        "price": 1600,
+        "displayMatchesCallback": true
+      },
+      {
+        "panel": "train",
+        "id": 1,
+        "name": "Soldier",
+        "price": 1800,
+        "displayMatchesCallback": true
+      }
+    ],
+    "inputVerification": "Actual virtual mouse through InputSystemUIInputModule and GraphicRaycaster in advancing Play Mode",
+    "shipsPassed": 5,
+    "trainingPassed": 7,
+    "insufficientMoneyPassed": [
+      "ship",
+      "training"
+    ],
+    "testMoney": 40000,
+    "testMoneyPersisted": false,
+    "restoredScene": "MainMenu",
+    "restoredPlayMode": "stopped",
+    "runInBackgroundRestored": false,
+    "temporaryQAAssetsRemoved": true,
+    "build": "build-report.json"
+  },
+  "canva": {
+    "existingDesignId": "DAHYPT2j2ko",
+    "existingPageCount": 95,
+    "status": "prepared_verified_awaiting_exact_merge_approval",
+    "importSourceId": "DAHbf3jtV7U",
+    "importSourcePageCount": 5,
+    "previewUrl": "https://www.canva.com/d/K6yGkTjfzCaiFtj",
+    "plannedPages": [
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "nativeTables": [
+      4,
+      5
+    ],
+    "allLocalPagesReviewed": true,
+    "importedDividerVisualReviewed": true,
+    "importedTrainingTableReadBack": true,
+    "titleEdges": "Editable native black text layers behind foreground titles",
+    "PPTXPackagePassed": true,
+    "PPTXLayoutFindings": 0,
+    "PPTXImportPassed": true
+  },
+  "assignment13": {
+    "status": "awaiting_student_observations_and_own_writing",
+    "minimumWords": 600,
+    "studentPlaySessionInvented": false,
+    "articleWritten": false,
+    "teamsSubmitted": false
+  },
+  "publishing": {
+    "week13Pushed": false,
+    "teamsSubmitted": false
+  }
+}

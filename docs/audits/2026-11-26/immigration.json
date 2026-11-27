@@ -1,0 +1,7 @@
+{
+  "deterministicFixtureSeed": 9,
+  "waitingUnitAdded": true,
+  "free": true,
+  "naturalPerTurnCallExists": true,
+  "acknowledgement": "Button pointer handler via ExecuteEvents; not hardware input"
+}

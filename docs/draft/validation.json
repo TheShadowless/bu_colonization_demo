@@ -98,5 +98,19 @@
     "historicalEntriesAbove": true,
     "teamsSubmitted": true,
     "sourcePushed": true
+  },
+  "latestDocWeek13": {
+    "unityPassed": true,
+    "evidence": "../week13/validation.json",
+    "canvaPrepared": true,
+    "canvaMerged": false,
+    "studentPlaytestReportPending": true,
+    "pushed": false
+  },
+  "latestManualAlignmentCorrections": {
+    "passed": true,
+    "evidence": "../fixes/2026-11-28/validation.json",
+    "buildResult": "Succeeded",
+    "sourceDelivery": "../fixes/2026-11-28/delivery-status.json"
   }
 }

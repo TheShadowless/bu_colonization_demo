@@ -1,0 +1,1 @@
+Actual END TURN click completed AI cycle, year +1, turn +1 and one warehouse yield addition.

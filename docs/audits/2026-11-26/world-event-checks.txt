@@ -1,0 +1,2 @@
+Ship StayOnHex coast -> NewContinent; actual animated passenger move -> FirstLandfall.
+First GenerateTown -> FirstColony; actual Town Production Guide open/next/close passed.

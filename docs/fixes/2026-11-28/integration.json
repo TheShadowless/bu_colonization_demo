@@ -1,0 +1,16 @@
+{
+  "storyImages": [
+    "Assets/Textures/StudentDraft/Story/royal-commission.png",
+    "Assets/Textures/StudentDraft/UI/europe-harbor.jpg",
+    "Assets/Textures/StudentDraft/Story/new-continent.png",
+    "Assets/Textures/StudentDraft/Story/first-landfall.png",
+    "Assets/Textures/StudentDraft/Story/first-colony.png",
+    "Assets/Textures/StudentDraft/Story/first-europe-sale.png",
+    "Assets/Textures/StudentDraft/Story/prepare-to-leave.png"
+  ],
+  "enumIdsPreserved": true,
+  "imageWidth": 1672,
+  "imageHeight": 941,
+  "offerSyncRun": true,
+  "helperRecovery": "Original scene path is now cached before unloading its Scene handle; saved asset binding was inspected before recovery."
+}

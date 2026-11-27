@@ -1368,6 +1368,18 @@
     "sha256": "f3e845ca60afaee967a211999483755d3efb480b9727aa09c84536105e715a52"
   },
   {
+    "file": "Assets/Textures/StudentDraft/Story/prepare-to-leave.png",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "alpha": [
+      255,
+      255
+    ],
+    "sha256": "64e5a6eecce3d6a2f61ceef2b3e4382948f524969782cec0ab8d3ad34853a8cc"
+  },
+  {
     "file": "Assets/Textures/StudentDraft/Story/royal-commission.png",
     "dimensions": [
       1672,

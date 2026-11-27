@@ -1,0 +1,574 @@
+{
+  "land": [
+    {
+      "type": "FreeColonists",
+      "unitName": "Free Colonist",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 0
+    },
+    {
+      "type": "VeteranSoldiers",
+      "unitName": "Soldier",
+      "strength": 2,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": true,
+      "hasMusket": true,
+      "hasHorse": false,
+      "price": 1800
+    },
+    {
+      "type": "HardyPioneers",
+      "unitName": "Hardy Pioneers",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1400
+    },
+    {
+      "type": "PlainIndians",
+      "unitName": "Plain Indians",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 0
+    },
+    {
+      "type": "TropicalIndians",
+      "unitName": "Tropical Indians",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 0
+    },
+    {
+      "type": "SeasonedScouts",
+      "unitName": "Scouts",
+      "strength": 1,
+      "movePointMax": 4,
+      "visualRange": 2,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": true,
+      "price": 1800
+    },
+    {
+      "type": "Farmers",
+      "unitName": "Farmer",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 900
+    },
+    {
+      "type": "Fishermen",
+      "unitName": "Fisherman",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 800
+    },
+    {
+      "type": "Lumberjacks",
+      "unitName": "Lumberjack",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1100
+    },
+    {
+      "type": "Carpenters",
+      "unitName": "Carpenter",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "OreMiners",
+      "unitName": "Ore Miner",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1000
+    },
+    {
+      "type": "Blacksmiths",
+      "unitName": "Blacksmith",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "SugarPlanters",
+      "unitName": "Sugar Planters",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 900
+    },
+    {
+      "type": "TobaccoPlanters",
+      "unitName": "Tobacco Planters",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 900
+    },
+    {
+      "type": "CottonPlanters",
+      "unitName": "Cotton Planter",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 900
+    },
+    {
+      "type": "FurTrappers",
+      "unitName": "Fur Trapper",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "SilverMiners",
+      "unitName": "Silver Miners",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1000
+    },
+    {
+      "type": "Ranchers",
+      "unitName": "Ranchers",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 900
+    },
+    {
+      "type": "RumDistillers",
+      "unitName": "Rum Distillers",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "Tobacconists",
+      "unitName": "Tobacconists",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "CottonWeavers",
+      "unitName": "Cotton Weaver",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "FurTraders",
+      "unitName": "Fur Trader",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "Missionaries",
+      "unitName": "Missionary",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "FirebrandPreachers",
+      "unitName": "Firebrand Preachers",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "Statesmen",
+      "unitName": "Statesman",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "Gunsmiths",
+      "unitName": "Gunsmith",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 1600
+    },
+    {
+      "type": "PettyCriminals",
+      "unitName": "Criminal",
+      "strength": 1,
+      "movePointMax": 3,
+      "visualRange": 1,
+      "armed": false,
+      "hasMusket": false,
+      "hasHorse": false,
+      "price": 0
+    }
+  ],
+  "ships": [
+    {
+      "type": "Caravel",
+      "unitName": "Caravel",
+      "strength": 2,
+      "movePointMax": 4,
+      "visualRange": 1,
+      "armed": false,
+      "cargoHoldNum": 2,
+      "price": 1000
+    },
+    {
+      "type": "Merchantman",
+      "unitName": "Merchantman",
+      "strength": 6,
+      "movePointMax": 5,
+      "visualRange": 1,
+      "armed": false,
+      "cargoHoldNum": 4,
+      "price": 2000
+    },
+    {
+      "type": "Galleon",
+      "unitName": "Galleon",
+      "strength": 10,
+      "movePointMax": 6,
+      "visualRange": 1,
+      "armed": false,
+      "cargoHoldNum": 6,
+      "price": 3000
+    },
+    {
+      "type": "Privateer",
+      "unitName": "Privateer",
+      "strength": 8,
+      "movePointMax": 8,
+      "visualRange": 1,
+      "armed": true,
+      "cargoHoldNum": 2,
+      "price": 2000
+    },
+    {
+      "type": "Frigate",
+      "unitName": "Frigate",
+      "strength": 16,
+      "movePointMax": 6,
+      "visualRange": 1,
+      "armed": true,
+      "cargoHoldNum": 4,
+      "price": 5000
+    },
+    {
+      "type": "ManOWar",
+      "unitName": "Man of War",
+      "strength": 24,
+      "movePointMax": 6,
+      "visualRange": 1,
+      "armed": true,
+      "cargoHoldNum": 6,
+      "price": 12000
+    }
+  ],
+  "terrain": [
+    {
+      "type": "Ocean",
+      "hexName": "Ocean",
+      "moveCost": 1,
+      "resourceYield": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "forestProducts": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "Grassland",
+      "hexName": "Grassland",
+      "moveCost": 1,
+      "resourceYield": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "forestProducts": [
+        3,
+        5
+      ]
+    },
+    {
+      "type": "Prairie",
+      "hexName": "Prairie",
+      "moveCost": 1,
+      "resourceYield": [
+        5,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "forestProducts": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "Savanna",
+      "hexName": "Savanna",
+      "moveCost": 1,
+      "resourceYield": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "forestProducts": [
+        1,
+        3
+      ]
+    },
+    {
+      "type": "Plain",
+      "hexName": "Plain",
+      "moveCost": 1,
+      "resourceYield": [
+        4,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "forestProducts": [
+        3,
+        4
+      ]
+    },
+    {
+      "type": "Tundra",
+      "hexName": "Tundra",
+      "moveCost": 1,
+      "resourceYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "forestProducts": [
+        4,
+        3
+      ]
+    },
+    {
+      "type": "Desert",
+      "hexName": "Desert",
+      "moveCost": 1,
+      "resourceYield": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3
+      ],
+      "forestProducts": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "Swamp",
+      "hexName": "Swamp",
+      "moveCost": 2,
+      "resourceYield": [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "forestProducts": [
+        2,
+        5
+      ]
+    },
+    {
+      "type": "Arctic",
+      "hexName": "Arctic",
+      "moveCost": 1,
+      "resourceYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "forestProducts": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "Hills",
+      "hexName": "Hills",
+      "moveCost": 2,
+      "resourceYield": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        2
+      ],
+      "forestProducts": [
+        0,
+        0
+      ]
+    },
+    {
+      "type": "Mountains",
+      "hexName": "Mountains",
+      "moveCost": 3,
+      "resourceYield": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        5
+      ],
+      "forestProducts": [
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "offers": [
+    {
+      "unitName": "Caravel",
+      "price": 1000,
+      "actual": "Caravel",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Merchantman",
+      "price": 2000,
+      "actual": "Merchantman",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Galleon",
+      "price": 3000,
+      "actual": "Galleon",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Privateer",
+      "price": 2000,
+      "actual": "Privateer",
+      "status": "pass",
+      "input": "actual pointer"
+    },
+    {
+      "unitName": "Frigate",
+      "price": 5000,
+      "actual": "Frigate",
+      "status": "pass",
+      "input": "actual pointer"
+    }
+  ],
+  "insufficientMoney": "pass"
+}

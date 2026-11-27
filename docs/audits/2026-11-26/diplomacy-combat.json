@@ -1,0 +1,13 @@
+{
+  "input": "Right-click world handlers plus actual virtual mouse on No/Yes/Okay",
+  "hexBackgroundWarning": true,
+  "unitSpriteWarning": true,
+  "cancelPreservesPeace": true,
+  "declareWar": true,
+  "combatAnalysis": true,
+  "loserRemoved": true,
+  "fixtureStrengths": {
+    "attacker": 20,
+    "defender": 1
+  }
+}

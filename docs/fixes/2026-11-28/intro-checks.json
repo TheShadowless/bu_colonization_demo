@@ -1,0 +1,42 @@
+{
+  "input": "actual virtual mouse on each button",
+  "nation": "France",
+  "screens": [
+    "RoyalCommission",
+    "Preparation",
+    "Departure"
+  ],
+  "count": 3,
+  "nextScene": "Map01",
+  "timeScale": 1.0,
+  "storyIds": [
+    {
+      "name": "RoyalCommission",
+      "id": 0
+    },
+    {
+      "name": "Departure",
+      "id": 1
+    },
+    {
+      "name": "NewContinent",
+      "id": 2
+    },
+    {
+      "name": "FirstLandfall",
+      "id": 3
+    },
+    {
+      "name": "FirstColony",
+      "id": 4
+    },
+    {
+      "name": "FirstEuropeSale",
+      "id": 5
+    },
+    {
+      "name": "Preparation",
+      "id": 6
+    }
+  ]
+}

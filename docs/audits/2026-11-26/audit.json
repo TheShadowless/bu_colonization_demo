@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-26",
+  "project": "Frontier & Crown",
+  "remoteMain": "4a33a16e4a07d73d820210ad16c6a25ab2d9aa13",
+  "manualUrl": "https://docs.google.com/document/d/1NsBjHvkrKcvsueD1rh744pW0UhJ5y31fyJU96eOS_Fw/edit",
+  "manualWeeksRead": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "manualSnapshotSha256": "41921e8c954959299eb58dee117f7d5fae95014d4fbc78feb1bafe5df9afb504",
+  "unity": "6000.3.19f1",
+  "pipeline": "0.8-exp",
+  "cliVersionAtClosure": "1.1.0",
+  "findings": [
+    {
+      "id": "purchase-training-labels",
+      "priority": "high",
+      "docWeek": 13,
+      "publishedMismatchCount": 10,
+      "localMismatchCount": 0,
+      "offerCount": 12,
+      "localCorrectionPushed": false
+    },
+    {
+      "id": "completed-job-status-icons",
+      "priority": "medium",
+      "docWeek": 14,
+      "affectsPublishedAndLocal": true,
+      "fixedThisAudit": false
+    },
+    {
+      "id": "startup-sequence",
+      "kind": "manual-fidelity",
+      "docWeek": 14,
+      "requiredScreens": 3,
+      "actualScreens": 2,
+      "fixedThisAudit": false
+    }
+  ],
+  "sourceComparison": {
+    "teacherOnlyClasses": [],
+    "methodsAbsentByName": [
+      {
+        "class": "TerrainSlot",
+        "methods": [
+          "Accumulate",
+          "ConvertNormalToActualYield",
+          "GenerateYieldIcon",
+          "GenerateYieldIcons",
+          "SetupNormalYield"
+        ]
+      }
+    ],
+    "note": "TerrainSlot yield methods were replaced by YieldRules, Town recalculation and yield display; method-name differences alone are not missing gameplay."
+  },
+  "statComparison": {
+    "assetsCompared": 18,
+    "assetsWithDifferentFields": 6,
+    "note": "These differences are separately explained in the report; ZIP defaults are not all authoritative over DOC text/table and authored design."
+  },
+  "verification": {
+    "kind": "live automated Editor Play Mode plus static/native scene comparison",
+    "publishedSceneCopiedFromExactGitBytes": true,
+    "runtimeScriptsAndReferencedPrefabsMatchHead": true,
+    "newBuildCreated": false,
+    "fullHumanPlaytest": false,
+    "mainMenuInput": "ExecuteEvents pointer handlers, not hardware input; Editor focus filtered virtual mouse events in the later menu test.",
+    "gameplayInput": "Virtual Input System mouse for trade, Europe, order buttons and combat dialogs; world warning tests use Unit/Hex right-click handlers.",
+    "consoleSession": "954a94fe0601451fa4d561b797c992fc",
+    "consoleErrorsAtClosure": 1,
+    "consoleErrorClassification": "One unsupported editor status tool command; not a gameplay exception. Console retained, not cleared.",
+    "compilationFailed": false
+  },
+  "editorRestored": {
+    "scene": "Assets/Scenes/MainMenu.unity",
+    "dirty": false,
+    "playing": false,
+    "runInBackground": false,
+    "startScene": null
+  },
+  "integrity": {
+    "trackedDiffUnchanged": true,
+    "preAuditDiffSha256": "c44190076a546ceba8d259441cfba51dadeee3b65bf13164c7c49c09f587c2c0",
+    "afterAuditDiffSha256": "c44190076a546ceba8d259441cfba51dadeee3b65bf13164c7c49c09f587c2c0",
+    "sceneHashes": {
+      "Map01": {
+        "before": "314b194127d0ba91f2fc3a1868f55c0d189ad7862b60d9a752f137d52328d0c6",
+        "after": "314b194127d0ba91f2fc3a1868f55c0d189ad7862b60d9a752f137d52328d0c6"
+      },
+      "MainMenu": {
+        "before": "1439727c1c71b1c3d14f42b05e0c725d460b6f275ba26511710fd899ca76f144",
+        "after": "1439727c1c71b1c3d14f42b05e0c725d460b6f275ba26511710fd899ca76f144"
+      },
+      "SelectNation": {
+        "before": "ce0c0741812905b03923fe075fdea3dc331456d8d787c68f52b19bdeb720ad96",
+        "after": "ce0c0741812905b03923fe075fdea3dc331456d8d787c68f52b19bdeb720ad96"
+      }
+    },
+    "runtimeDiffNames": [],
+    "temporarySceneFolderRemoved": true
+  },
+  "productionChangesMade": false,
+  "committed": false,
+  "pushed": false,
+  "submittedToTeams": false,
+  "evidenceFiles": [
+    "native-scene-audit.json",
+    "published-offer-runtime.json",
+    "status-completion.json",
+    "menu-intro.json",
+    "startup.json",
+    "boarding-orders.json",
+    "immigration.json",
+    "diplomacy-combat.json",
+    "configured-data.json",
+    "configured-data-comparison.json",
+    "economy-checks.txt",
+    "worker-checks.txt",
+    "turn-checks.txt",
+    "world-event-checks.txt",
+    "integrity.json",
+    "console-final.json",
+    "editor-final.json"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "dateBangkok": "2026-11-28",
+  "sourceCommitBeforeFix": "4a33a16e4a07d73d820210ad16c6a25ab2d9aa13",
+  "scope": "The three findings in the 26 November gameplay/manual audit; includes the existing local DOC13 offer correction.",
+  "passed": true,
+  "unity": "6000.3.19f1",
+  "ui": "existing uGUI/TMP with InputSystemUIInputModule",
+  "offers": {
+    "ships": 5,
+    "people": 7,
+    "incorrectAfter": 0,
+    "allTypesIconsAndExactChargesMatched": true,
+    "insufficientMoneyBothPanelsPassed": true,
+    "pricesAndCallbackChoicesPreserved": true
+  },
+  "intro": {
+    "count": 3,
+    "order": [
+      "RoyalCommission",
+      "Preparation",
+      "Departure"
+    ],
+    "oldStoryIdsPreserved": true,
+    "oldSixArtworkReferencesPreserved": true,
+    "newArtwork": "Assets/Textures/StudentDraft/Story/prepare-to-leave.png",
+    "timeRestoredBeforeMap": true
+  },
+  "jobIcons": {
+    "clearAndBuildBusyIconsAppear": true,
+    "bothHiddenAndSpriteNullOnCompletion": true,
+    "fullEndTurnCyclesTested": 2
+  },
+  "verification": {
+    "kind": "live automated Editor Play Mode",
+    "input": "Virtual Input System mouse for all intro, purchase, training and End Turn buttons. Clear/build orders use their normal command methods.",
+    "virtualDeviceBackgroundOverride": "IgnoreFocus only during each helper click, restored in finally",
+    "fullHumanPlaytest": false,
+    "playerBuildPlaytested": false,
+    "captureNativeCanvas": [
+      1920,
+      1080
+    ],
+    "captureOutputSizes": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "newGameplayConsoleErrors": 0
+  },
+  "fixtureNotes": [
+    "Test-only 40000 Gold and generated units are discarded on stopping Play Mode.",
+    "Initial turn fixture waited behind the legitimate FirstColony story pause; normal Continue acknowledgement then completed the AI turn. The corrected fixture acknowledges story events while waiting.",
+    "An external authoring helper initially read an unloaded Scene handle for restoration; the saved asset state was inspected and the helper was corrected to cache its path."
+  ],
+  "build": {
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 1,
+    "report": "build-report.json"
+  },
+  "sourceSha256": {
+    "Assets/Scripts/GameManager.cs": "12df4a78d7a9c39ca44cb306564344e3268e726843a6a8e5e22471c38f551a93",
+    "Assets/Scripts/Scenes/SelectNation.cs": "cd16d334bf00548d523a3395c1f3ae3ceb81e59cc104c717b2c92cd5f5f371fe",
+    "Assets/Scripts/Presentation/FrontierOverlay.cs": "e2697de4327584e20cc7117d03139206c782640db0be6008c87369292f2f6a57",
+    "Assets/Scripts/Presentation/FrontierArt.cs": "2be6359777d567b14b5f1e8d82cf81f50ee36cb68f8f0695531c47c1e78e0a6b",
+    "Assets/Presentation/FrontierArt.asset": "ffdc5a19e5e38a5596944527f40e5d727393265a07e9434de9cf08ea5efc47d2",
+    "Assets/Scenes/Map01.unity": "314b194127d0ba91f2fc3a1868f55c0d189ad7862b60d9a752f137d52328d0c6",
+    "Assets/Editor/FrontierEuropeOfferSync.cs": "c8286f7045182fd6aec324ef9eaf5b1b73fe02b84a83099e94d601ffa0831082",
+    "Assets/Presentation/FrontierTitleOutline.mat": "9d9d3a1df5469fd32a8f52101a45e2f5e26b0cea2fe53511b739d324d0633529",
+    "Assets/Textures/StudentDraft/Story/prepare-to-leave.png": "64e5a6eecce3d6a2f61ceef2b3e4382948f524969782cec0ab8d3ad34853a8cc"
+  },
+  "delivery": "delivery-status.json"
+}
