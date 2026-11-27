@@ -34,4 +34,8 @@ Source commit `acb0a8a989187af5ed60c0b6ff0d0854d92560ba` was pushed to `origin/m
 
 ## DOC Week 13 prepared — 21 November 2026
 
-Purchase/Train UI and twelve offer checks are complete locally, with a successful new Windows build. Five editable progress slides are prepared for original Canva pages 96–100, pending exact merge approval; the original deck still has 95 pages. Teams Assignment 13 is a separate personal Playtest report and remains pending student observations/writing. Week 13 has not been pushed or submitted. Details: `../week13/progress.md` and `../week13/validation.json`.
+Purchase/Train UI and twelve offer checks are complete, with a successful Windows build. The Unity correction was pushed with the manual-alignment fixes on 28 November; verified source delivery is recorded in `../fixes/2026-11-28/delivery-status.json`. Five editable progress slides are prepared for original Canva pages 96–100, pending exact merge approval; the original deck still has 95 pages. Teams Assignment 13 is a separate personal Playtest report and remains pending student observations/writing. Details: `../week13/progress.md` and `../week13/validation.json`.
+
+## Manual alignment corrections — 28 November 2026
+
+Purchase/Train displays match all 12 actual offers, completed clearing/building icons reset correctly, and the opening sequence has three screens including new preparation artwork. Fresh automated Input System checks passed and `Builds/FrontierAndCrown-20261128/FrontierAndCrown.exe` built successfully (0 errors). See [changes and evidence](../fixes/2026-11-28-manual-alignment.md). The build is local; this source push did not create a new release, submit to Teams, or change Canva.

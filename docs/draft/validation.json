@@ -105,12 +105,14 @@
     "canvaPrepared": true,
     "canvaMerged": false,
     "studentPlaytestReportPending": true,
-    "pushed": false
+    "pushed": true,
+    "sourceDelivery": "../fixes/2026-11-28/delivery-status.json"
   },
   "latestManualAlignmentCorrections": {
     "passed": true,
     "evidence": "../fixes/2026-11-28/validation.json",
     "buildResult": "Succeeded",
-    "sourceDelivery": "../fixes/2026-11-28/delivery-status.json"
+    "sourceDelivery": "../fixes/2026-11-28/delivery-status.json",
+    "sourcePushed": true
   }
 }

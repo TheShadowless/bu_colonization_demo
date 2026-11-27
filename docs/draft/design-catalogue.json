@@ -977,6 +977,13 @@
       "studentPlaySessionInvented": false,
       "articleWritten": false,
       "teamsSubmitted": false
+    },
+    "sourcePublication": {
+      "pushed": true,
+      "sourceCommit": "bcdd86a2a9d8a26e6f811476cdaea9661b64b812",
+      "verifiedAtBangkok": "2026-11-28T01:56:52.074963+07:00",
+      "remoteMainAtSourcePush": "bcdd86a2a9d8a26e6f811476cdaea9661b64b812",
+      "sourceUrl": "https://github.com/TheShadowless/bu_colonization_demo/commit/bcdd86a2a9d8a26e6f811476cdaea9661b64b812"
     }
   },
   "docWeek14Corrections": {
@@ -992,6 +999,13 @@
     ],
     "evidence": "../fixes/2026-11-28/validation.json",
     "storyIdsPreserved": true,
-    "manufacturingAdded": false
+    "manufacturingAdded": false,
+    "sourcePublication": {
+      "pushed": true,
+      "sourceCommit": "bcdd86a2a9d8a26e6f811476cdaea9661b64b812",
+      "verifiedAtBangkok": "2026-11-28T01:56:52.074963+07:00",
+      "remoteMainAtSourcePush": "bcdd86a2a9d8a26e6f811476cdaea9661b64b812",
+      "sourceUrl": "https://github.com/TheShadowless/bu_colonization_demo/commit/bcdd86a2a9d8a26e6f811476cdaea9661b64b812"
+    }
   }
 }

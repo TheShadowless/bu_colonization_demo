@@ -1,6 +1,17 @@
 {
-  "status": "prepared_verified",
-  "pushed": false,
+  "status": "pushed_verified",
+  "pushed": true,
+  "sourceCommit": "bcdd86a2a9d8a26e6f811476cdaea9661b64b812",
+  "verifiedAtBangkok": "2026-11-28T01:56:52.074963+07:00",
+  "remoteMainAtSourcePush": "bcdd86a2a9d8a26e6f811476cdaea9661b64b812",
+  "sourceUrl": "https://github.com/TheShadowless/bu_colonization_demo/commit/bcdd86a2a9d8a26e6f811476cdaea9661b64b812",
+  "repository": "https://github.com/TheShadowless/bu_colonization_demo",
+  "onlineScreenshotVerified": true,
+  "onlineScreenshotSha256": "35b3b02082b5339480f161ba3e14229329fdc8fb0fe0e0848e258cc14532bb0f",
+  "screenshotUrl": "https://raw.githubusercontent.com/TheShadowless/bu_colonization_demo/bcdd86a2a9d8a26e6f811476cdaea9661b64b812/docs/fixes/2026-11-28/screenshots/preparation-2.png",
+  "localBuild": "Builds/FrontierAndCrown-20261128/FrontierAndCrown.exe",
+  "buildUploaded": false,
+  "newReleaseCreated": false,
   "teamsSubmittedThisTask": false,
   "canvaChangedThisTask": false
 }
