@@ -142,7 +142,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current == null || !playerTurn || (UIManager.instance != null && UIManager.instance.IsTownOpen) || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
+        if (Keyboard.current == null || !playerTurn || FrontierHelp.IsOpen || (UIManager.instance != null && UIManager.instance.IsTownOpen) || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
         if (Keyboard.current.iKey.wasPressedThisFrame)
             ToggleHexText();
 
@@ -155,11 +155,13 @@ public class GameManager : MonoBehaviour
 
     private void GenerateAllHexes()
     {
+        var mapBounds = new Bounds(grid.GetCellCenterWorld(Vector3Int.zero), Vector3.zero);
         for (int x = 0; x < WIDTH; x++)
         {
             for (int y = 0; y < HEIGHT; y++)
             {
                 Vector3 hexPos = grid.GetCellCenterWorld(new Vector3Int(x, y));
+                mapBounds.Encapsulate(hexPos);
                 //Debug.Log(hexPos);
 
                 GameObject hexObj = Instantiate(hexPrefab, hexPos, Quaternion.identity, hexParent);
@@ -180,6 +182,7 @@ public class GameManager : MonoBehaviour
                 allHexes[x, y] = hex;
             }
         }
+        CameraController.instance.SetMapBounds(mapBounds);
     }
 
     private void ToggleHexText()
@@ -596,7 +599,7 @@ public class GameManager : MonoBehaviour
 
     public void Endturn()
     {
-        if (!playerTurn || IsCombatInProgress || (UIManager.instance != null && UIManager.instance.IsTownOpen) || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
+        if (!playerTurn || IsCombatInProgress || FrontierHelp.IsOpen || (UIManager.instance != null && UIManager.instance.IsTownOpen) || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
 
         if (curUnit != null)
             curUnit.ToggleBorder(false, Color.green);

@@ -134,7 +134,7 @@ public class UIManager : MonoBehaviour
     public UnitDrag CurUnitIcon { get { return curUnitIcon; } set { curUnitIcon = value; } }
 
 
-    public bool IsWorldInputBlocked => IsTownOpen || inEurope ||
+    public bool IsWorldInputBlocked => IsTownOpen || inEurope || FrontierHelp.IsOpen ||
         (GameManager.instance != null && GameManager.instance.IsCombatInProgress) ||
         (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) ||
         (DialogManager.instance != null && DialogManager.instance.IsOpen);
@@ -159,8 +159,14 @@ public class UIManager : MonoBehaviour
         }
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (inEurope) { ToggleEuropePanel(false); return; }
             if (orderPanel != null && orderPanel.activeSelf) { ToggleOrderPanel(false); return; }
+            if (inEurope)
+            {
+                if (trainUnitPanel.activeSelf) ToggleTrainPanel(false);
+                else if (purchaseShipPanel.activeSelf) TogglePurchasePanel(false);
+                else ToggleEuropePanel(false);
+                return;
+            }
         }
         if (IsTownOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -593,6 +599,8 @@ public class UIManager : MonoBehaviour
     {
         if (flag == false)
         {
+            ToggleTrainPanel(false);
+            TogglePurchasePanel(false);
             DestroyAllShipsEuropeIcons();
             DestroyOldUnitDrag();
             DeleteAllCargoDragsInSlots(cargoSlotsEurope);

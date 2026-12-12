@@ -50,13 +50,13 @@ public sealed class TownWorkshopSlot : MonoBehaviour, IDropHandler
 
         if (occupied && (draggedWorker != null || rejectedDrop))
         {
-            productionText.text = "Occupied · Move worker first";
+            productionText.text = "Occupied · Move worker";
             return;
         }
 
         int batches = town.GetWorkshopBatches(recipeIndex);
         productionText.text = worker == null
-            ? $"Drop worker: {recipe.InputPerBatch} {recipe.InputName} → 1 {recipe.OutputName}"
+            ? $"{recipe.InputPerBatch} {recipe.InputName} → 1 {recipe.OutputName}"
             : batches > 0
                 ? $"-{batches * recipe.InputPerBatch} {recipe.InputName} / +{batches} {recipe.OutputName}"
                 : $"Needs {town.GetMissingWorkshopInput(recipeIndex)} more {recipe.InputName}";

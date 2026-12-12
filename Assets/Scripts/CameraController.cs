@@ -3,7 +3,10 @@ using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
+    private const float MapEdgeInsetFraction = 0.35f;
     private Camera cam;
+    private Bounds mapBounds;
+    private bool hasMapBounds;
 
     private InputAction moveAction;
     private Vector2 moveValue;
@@ -42,6 +45,26 @@ public class CameraController : MonoBehaviour
         ZoomInOut();
     }
 
+    private void LateUpdate() => KeepWithinMap();
+
+    public void SetMapBounds(Bounds bounds)
+    {
+        mapBounds = bounds;
+        hasMapBounds = true;
+    }
+
+    private void KeepWithinMap()
+    {
+        if (!hasMapBounds) return;
+        // Permit some space past the map edge so a selected ship stays near the centre.
+        float insetY = Mathf.Min(cam.orthographicSize * MapEdgeInsetFraction, mapBounds.extents.y);
+        float insetX = Mathf.Min(cam.orthographicSize * cam.aspect * MapEdgeInsetFraction, mapBounds.extents.x);
+        Vector3 position = transform.position;
+        position.x = Mathf.Clamp(position.x, mapBounds.min.x + insetX, mapBounds.max.x - insetX);
+        position.y = Mathf.Clamp(position.y, mapBounds.min.y + insetY, mapBounds.max.y - insetY);
+        transform.position = position;
+    }
+
     public void MoveByKB()
     {
         moveValue = moveAction.ReadValue<Vector2>();
@@ -55,10 +78,11 @@ public class CameraController : MonoBehaviour
         zoomValue = zoomAction.ReadValue<Vector2>();
         zoomModifier = zoomValue.y * 0.05f;
 
-        if (Keyboard.current.zKey.isPressed)
-            zoomModifier = -0.005f;
-        if (Keyboard.current.xKey.isPressed)
-            zoomModifier = 0.005f;
+        if (Keyboard.current != null)
+        {
+            if (Keyboard.current.zKey.isPressed) zoomModifier = -0.005f;
+            if (Keyboard.current.xKey.isPressed) zoomModifier = 0.005f;
+        }
 
         cam.orthographicSize += zoomModifier * zoomSpeed;
         cam.orthographicSize = Mathf.Clamp(cam.orthographicSize, 4, 10);
@@ -67,5 +91,6 @@ public class CameraController : MonoBehaviour
     public void MoveCamera(Vector3 pos)
     {
         transform.position = new Vector3(pos.x, pos.y, -10f);
+        KeepWithinMap();
     }
 }

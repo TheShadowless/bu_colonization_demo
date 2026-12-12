@@ -6,10 +6,20 @@ using TMPro;
 public class SelectNation : MonoBehaviour
 {
     [SerializeField]
-    private Sprite[] leaderSprites;
+    private FactionData[] europeanFactions;
 
     [SerializeField]
     private Image leaderImage;
+    [SerializeField] private Image flagImage;
+    [SerializeField] private TMP_Text leaderName;
+    [SerializeField] private Button[] nationButtons;
+
+    private static readonly string[] NationNames = { "England", "France", "Spain", "Netherlands", "Portugal" };
+    private static readonly string[] LeaderNames = {
+        "Sir Francis Drake", "Samuel de Champlain", "Pedro Menéndez de Avilés", "Piet Heyn", "Duarte Coelho Pereira"
+    };
+    private static readonly Color Selected = new Color32(65, 99, 103, 255);
+    private static readonly Color Unselected = new Color32(22, 39, 49, 255);
 
     [SerializeField]
     private string nextScene = "Map01";
@@ -41,9 +51,13 @@ public class SelectNation : MonoBehaviour
         index = Mathf.Clamp(i,0,4);
         Settings.playerNationId = index;
 
-        if (leaderSprites != null && leaderSprites.Length > index && leaderSprites[index] != null)
-            leaderImage.sprite = leaderSprites[index];
-        if (selectedLabel != null) selectedLabel.text = ((Nation)index).ToString().ToUpperInvariant();
+        var faction = europeanFactions[index];
+        leaderImage.sprite = faction.leaderSprite;
+        flagImage.sprite = faction.flagIcon;
+        selectedLabel.text = NationNames[index].ToUpperInvariant();
+        leaderName.text = LeaderNames[index];
+        for (int buttonIndex = 0; buttonIndex < nationButtons.Length; buttonIndex++)
+            nationButtons[buttonIndex].targetGraphic.color = buttonIndex == index ? Selected : Unselected;
     }
 
     public void StartGame()
