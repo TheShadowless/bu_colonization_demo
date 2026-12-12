@@ -281,11 +281,11 @@ public class GameManager : MonoBehaviour
 
     public void ClearDarkFogAroundUnit(Unit unit)
     {
-        if (unit == null || unit.CurHex == null) return;
-        if (unit == null)
+        if (unit == null || unit.CurHex == null || unit.UnitStatus == UnitStatus.OnBoard)
             return;
-
-        if (unit.CurHex == null)
+        // Units waiting in Europe can still have a placeholder or stale map position.
+        if ((unit.UnitStatus == UnitStatus.Hidden && !unit.gameObject.activeSelf) ||
+            (unit is LandUnit passenger && EuropeManager.instance.LandUnitsInEurope.Contains(passenger)))
             return;
 
         unit.CurHex.DiscoverHex();
@@ -311,7 +311,7 @@ public class GameManager : MonoBehaviour
                 curUnit.gameObject.SetActive(false);
         }
 
-        if (unit.UnitType == UnitType.Land && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.Hidden)
+        if (unit.UnitType == UnitType.Land && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.WorkInTown && unit.UnitStatus != UnitStatus.Hidden)
         {
             unit.gameObject.SetActive(true);
             unit.SetUnitToFrontLayerOrder();
@@ -681,7 +681,7 @@ public class GameManager : MonoBehaviour
         {
             if (other.UnitType == UnitType.Land && other.Faction == playerFaction)
             {
-                if (other != thisUnit && (other.UnitStatus != UnitStatus.WorkInField && other.UnitStatus != UnitStatus.OnBoard))
+                if (other != thisUnit && (other.UnitStatus != UnitStatus.WorkInField && other.UnitStatus != UnitStatus.WorkInTown && other.UnitStatus != UnitStatus.OnBoard))
                 {
                     other.gameObject.SetActive(true);
                     return;

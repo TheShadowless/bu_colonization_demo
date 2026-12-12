@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     private bool dragging;
+    private Vector3 originalScale;
     [SerializeField] private Image statusIcon;
     [SerializeField]
     private Image unitImage;
@@ -37,6 +38,8 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     {
         unitImage.sprite = landUnit.UnitSprite.sprite;
         this.landUnit = landUnit;
+        originalScale = transform.localScale;
+        UpdateWorkplaceLayout();
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -59,10 +62,32 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         if (!dragging) return;
         dragging = false;
         transform.SetParent(iconParent);
+        UpdateWorkplaceLayout();
         unitImage.raycastTarget = true;
     }
 
-    public void QuitOldTerrainSlot()
+    private void UpdateWorkplaceLayout()
+    {
+        transform.localScale = originalScale;
+        var workshop = transform.parent.GetComponentInParent<TownWorkshopSlot>();
+        if (workshop == null || transform.parent != workshop.WorkerAnchor) return;
+
+        var rect = (RectTransform)transform;
+        var size = workshop.WorkerAnchor.rect.size;
+        float scale = Mathf.Min(1f, size.x / rect.rect.width, size.y / rect.rect.height);
+        rect.localScale = originalScale * scale;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+        rect.anchoredPosition = Vector2.zero;
+    }
+
+    public void QuitOldWorkplace()
+    {
+        var town = GameManager.instance.CurTown;
+        if (town != null) town.ReleaseWorkshopWorker(landUnit);
+        QuitOldTerrainSlot();
+    }
+
+    private void QuitOldTerrainSlot()
     {
         if (terrainSlot != null)
         {

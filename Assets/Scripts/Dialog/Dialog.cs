@@ -234,12 +234,13 @@ public class Dialog : MonoBehaviour
             btnOkay.gameObject.SetActive(true);
     }
 
-    public void PriceInEuropeChange(string productName, string newPrice)
+    public void PriceInEuropeChange(string productName, int previousBid, int previousAsk, int newBid, int newAsk)
     {
         if (notiText != null)
         {
             notiText.text = 
-                $"<color=yellow>{productName}</color> price in Europe changes to <color=yellow>{newPrice}</color>.";
+                $"<color=yellow>{productName}</color> prices changed in Europe.\n" +
+                $"Sell (Bid) {previousBid} → {newBid}     Buy (Ask) {previousAsk} → {newAsk}";
         }
 
         if (btnYes != null)
@@ -284,8 +285,8 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                $"Press <color=yellow>Tab</color> to select other <color=yellow>Land Units</color>. " +
-                $"Then right click on land to make landfall.";
+                "Press <color=yellow>Tab</color> until a passenger is selected. " +
+                "Right-click a reachable coastal land tile to go ashore.";
         }
 
         if (btnYes != null)
@@ -305,8 +306,8 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                $"Find a suitable clear land and press <color=yellow>B</color> to build a settlement. " +
-                $"You can press <color=yellow>P</color> to cut trees.";
+                "Select your Pioneers and choose a site. Press <color=yellow>P</color> on forest, then end the turn to clear it. " +
+                "On clear ground, press <color=yellow>B</color> to start founding the colony.";
         }
 
         if (btnYes != null)

@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject townPanel;
     public GameObject TownPanel { get => townPanel; set => townPanel = value; }
+    private TownWorkshopSlot[] workshopSlots;
     public bool IsTownOpen => townPanel != null && townPanel.activeSelf;
     public bool IsProfessionOpen => professionPanel != null && professionPanel.activeSelf;
     [SerializeField] private TerrainSlot centerSlot;
@@ -140,7 +141,11 @@ public class UIManager : MonoBehaviour
         "Fur Trapper", "Lumberjack", "Ore Miner", "Silver Miner"
     };
 
-    private void Awake() => instance = this;
+    private void Awake()
+    {
+        instance = this;
+        workshopSlots = townPanel.GetComponentsInChildren<TownWorkshopSlot>(true);
+    }
 
     private void Update()
     {
@@ -180,7 +185,8 @@ public class UIManager : MonoBehaviour
     {
         if (hex == null) return;
         foreach (var unit in hex.UnitsInHex)
-            if (unit.UnitStatus == UnitStatus.WorkInField) unit.gameObject.SetActive(false);
+            if (unit.UnitStatus == UnitStatus.WorkInField || unit.UnitStatus == UnitStatus.WorkInTown)
+                unit.gameObject.SetActive(false);
     }
 
     public void SetupUnitDragOutsideTown(Hex hex)
@@ -214,6 +220,15 @@ public class UIManager : MonoBehaviour
         DestroyOldUnitDrag();
         SetupUnitDragOutsideTown(GameManager.instance.CurTown.CurHex);
         SetupUnitDragWorkingInTerrain();
+        var town = GameManager.instance.CurTown;
+        foreach (var slot in workshopSlots)
+        {
+            var worker = town.GetWorkshopWorker(slot.RecipeIndex);
+            if (worker == null) continue;
+            var icon = Instantiate(unitDragPrefab, slot.WorkerAnchor);
+            allUnitDrags.Add(icon);
+            icon.GetComponent<UnitDrag>().UnitInit(worker);
+        }
     }
 
     public void ToggleTownPanel(bool show)
@@ -259,12 +274,31 @@ public class UIManager : MonoBehaviour
             townNameText.text = town.TownName + "     " + gm.CurrentYear + "     TURN " + gm.GameTurn + "     GOLD " + town.Faction.Gold;
         if (infoText != null)
             infoText.text = "BELLS  " + town.BellNum + "\nCROSSES  " + town.CrossNum + "\n" + town.Faction.Nation;
-        if (warehouseTexts != null)
-            for (int i = 0; i < warehouseTexts.Length && i < 16; i++)
-                if (warehouseTexts[i] != null)
-                    warehouseTexts[i].text = town.Warehouse[i] + "  (+" + town.TotalYieldThisTurn[i] + ")";
-        if (stockSlots != null) foreach (var stock in stockSlots) if (stock != null) stock.UpdateStockText();
+        RefreshWarehouse(town);
         RefreshPort();
+    }
+
+    public void RefreshWarehouse(Town town)
+    {
+        if (warehouseTexts != null)
+            for (int i = 0; i < warehouseTexts.Length && i < YieldRules.ProductCount; i++)
+                if (warehouseTexts[i] != null)
+                    warehouseTexts[i].text = town.Warehouse[i] + "  (" + town.TotalYieldThisTurn[i].ToString("+0;-0;0") + ")";
+        if (stockSlots != null) foreach (var stock in stockSlots) if (stock != null) stock.UpdateStockText();
+        RefreshWorkshops();
+    }
+
+    private void RefreshWorkshops()
+    {
+        if (!IsTownOpen || GameManager.instance.CurTown == null) return;
+        var town = GameManager.instance.CurTown;
+        foreach (var slot in workshopSlots) slot.Refresh(town);
+    }
+
+    public void RefreshEuropePrice(int productId)
+    {
+        if (inEurope && productId >= 0 && productId < stockSlotsEurope.Length)
+            stockSlotsEurope[productId].RefreshEuropePrice();
     }
 
     public void SetupParentSpacing(int n, Transform parent, int iconWidth, int parentWidth)

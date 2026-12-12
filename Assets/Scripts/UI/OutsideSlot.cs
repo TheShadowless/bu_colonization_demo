@@ -29,7 +29,7 @@ public class OutsideSlot : MonoBehaviour, IDropHandler
 
         unitDrag.IconParent = transform;
 
-        unitDrag.QuitOldTerrainSlot(); //old slot remove this labor
+        unitDrag.QuitOldWorkplace();
         unitDrag.LandUnit.UnitStatus = UnitStatus.None;
         if (!UIManager.instance.InEurope) UIManager.instance.RefreshProduction();
     }

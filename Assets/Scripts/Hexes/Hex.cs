@@ -159,6 +159,9 @@ public class Hex : MonoBehaviour, IPointerClickHandler
         moveCost = gameMgr.HexData[i].moveCost;
 
         SetSortingOrder();
+        visible = false;
+        ToggleFog(false);
+        ToggleDark(true);
 
         RandomTerrainSprite(terrainSprites);
 

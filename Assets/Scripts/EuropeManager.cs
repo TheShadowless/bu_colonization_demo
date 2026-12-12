@@ -154,10 +154,14 @@ public class EuropeManager : MonoBehaviour
         int diffPrice = diffStock / -100;
         //Debug.Log($"Diff Price-{i} = {diffPrice}");
 
-        europeStocks[i].UpdatePrice(diffPrice);
+        var stock = europeStocks[i];
+        int previousBid = stock.BidPrice;
+        int previousAsk = stock.AskPrice;
+        stock.UpdatePrice(diffPrice);
+        if (stock.BidPrice == previousBid && stock.AskPrice == previousAsk) return;
 
-        if (diffPrice != 0)
-            DialogManager.instance.PriceChangeNotification(i, europeStocks[i].BidPrice);
+        UIManager.instance.RefreshEuropePrice(i);
+        DialogManager.instance.PriceChangeNotification(i, previousBid, previousAsk, stock.BidPrice, stock.AskPrice);
     }
 
     public void AllowToGoToNewWorld(NavalUnit ship)

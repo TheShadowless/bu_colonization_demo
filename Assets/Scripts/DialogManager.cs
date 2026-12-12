@@ -204,14 +204,12 @@ public class DialogManager : MonoBehaviour
         dialogs[7].gameObject.SetActive(flag);
     }
 
-    public void PriceChangeNotification(int id, int newPrice)
+    public void PriceChangeNotification(int id, int previousBid, int previousAsk, int newBid, int newAsk)
     {
         dialogs[7].gameObject.SetActive(true);
 
-        string productName = GameManager.instance.ProductData[id].productName;
-        string newPriceString = newPrice.ToString();
-
-        dialogs[7].PriceInEuropeChange(productName, newPriceString);
+        string product = GameManager.instance.ProductData[id].productName;
+        dialogs[7].PriceInEuropeChange(product, previousBid, previousAsk, newBid, newAsk);
     }
     #endregion
 
@@ -245,12 +243,22 @@ public class DialogManager : MonoBehaviour
     #region Events
     public void ToggleNewLandEvent(bool flag)
     {
-        if(flag && FrontierOverlay.Instance!=null)FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.NewContinent);
+        if (!flag) return;
+        var overlay = FrontierOverlay.Instance;
+        if (overlay != null)
+            overlay.ShowStoryOnce(FrontierStory.NewContinent, ShowScoutToMakeLandFall);
+        else
+            ShowScoutToMakeLandFall();
     }
 
     public void ToggleMakeLandfallEvent(bool flag)
     {
-        if(flag && FrontierOverlay.Instance!=null)FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.FirstLandfall);
+        if (!flag) return;
+        var overlay = FrontierOverlay.Instance;
+        if (overlay != null)
+            overlay.ShowStoryOnce(FrontierStory.FirstLandfall, ShowColonyNotifyBuildSettlement);
+        else
+            ShowColonyNotifyBuildSettlement();
     }
     #endregion
 }

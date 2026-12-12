@@ -14,6 +14,7 @@ public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
     [SerializeField]
     private Cargo cargo;
+    private int reservedQuantity;
     public Cargo Cargo { get { return cargo; } set { cargo = value; } }
 
     [SerializeField]
@@ -49,6 +50,7 @@ public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
         stockSlot.UpdateQuantityStock(-qnty);
 
+        reservedQuantity = qnty;
         cargo = new Cargo(stockSlot.ProductId, qnty);
     }
 
@@ -76,8 +78,11 @@ public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         image.raycastTarget = true;
         transform.position = stockSlot.Image.transform.position;
 
+        if (cargo == null) return;
         stockSlot.UpdateQuantityStock(cargo.Quantity);
-        if (UIManager.instance.InEurope) EuropeManager.instance.UpdateEuropePrice(stockSlot.ProductId);
+        if (UIManager.instance.InEurope && cargo.Quantity < reservedQuantity)
+            EuropeManager.instance.UpdateEuropePrice(stockSlot.ProductId);
+        reservedQuantity = 0;
         cargo.Quantity = 0;
     }
 }

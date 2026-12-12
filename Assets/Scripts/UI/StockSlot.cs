@@ -123,7 +123,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
     public void UpdateStockText()
     {
         if (town == null) return;
-        stockText.text = town.Warehouse[productId] + " (+" + town.TotalYieldThisTurn[productId] + ")";
+        stockText.text = town.Warehouse[productId] + " (" + town.TotalYieldThisTurn[productId].ToString("+0;-0;0") + ")";
     }
 
     public void UpdateQuantityStock(int n)
@@ -141,7 +141,8 @@ public class StockSlot : MonoBehaviour, IDropHandler
         {
             town.Warehouse[productId] += n;
             quantity = town.Warehouse[productId];
-            UpdateStockText();
+            town.RecalculateProduction();
+            uiMgr.RefreshWarehouse(town);
         }
     }
 
@@ -169,6 +170,12 @@ public class StockSlot : MonoBehaviour, IDropHandler
             stockDrag.Image.raycastTarget = flag;
     }
 
+    public void RefreshEuropePrice()
+    {
+        var stock = EUMgr.EuropeStocks[productId];
+        stockText.text = $"{stock.BidPrice}/{stock.AskPrice}";
+    }
+
     public void StockInitEurope(int i)
     {
         //Debug.Log($"stock Init Europe:{i}");
@@ -177,7 +184,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
         image.sprite = gameMgr.ProductData[i].icons[0];
 
         quantity = EUMgr.EuropeStocks[productId].Quantity;
-        stockText.text = $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].AskPrice}";
+        RefreshEuropePrice();
 
         if (stockDrag == null)
         {

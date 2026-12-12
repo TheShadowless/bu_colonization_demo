@@ -57,7 +57,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         if (hex.Labor != null && hex.Labor != drag.LandUnit) return;
         if (hex.Labor != drag.LandUnit)
         {
-            drag.QuitOldTerrainSlot();
+            drag.QuitOldWorkplace();
             hex.Labor = drag.LandUnit;
             hex.YieldID = -1;
         }

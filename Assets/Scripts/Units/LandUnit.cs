@@ -79,17 +79,15 @@ public class LandUnit : Unit
         base.Update();
         if(UIManager.instance != null && UIManager.instance.IsWorldInputBlocked)return;
 
-        if (Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            if (this == gameMgr.CurUnit)
-                BuildSettlement();
-        }
+        var keyboard = Keyboard.current;
+        if (keyboard == null || this != gameMgr.CurUnit || unitStatus == UnitStatus.WorkInTown)
+            return;
 
-        if (Keyboard.current.pKey.wasPressedThisFrame)
-        {
-            if (this == gameMgr.CurUnit)
-                ClearingLand();
-        }
+        if (keyboard.bKey.wasPressedThisFrame)
+            BuildSettlement();
+
+        if (keyboard.pKey.wasPressedThisFrame)
+            ClearingLand();
     }
 
     public void UnitInit(GameManager gameMgr, UIManager uiMgr, Faction fact, LandUnitData data)

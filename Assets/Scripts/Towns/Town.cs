@@ -9,6 +9,34 @@ public class Town : MonoBehaviour, IPointerClickHandler
     public int[] Warehouse { get => warehouse; set => warehouse = value; }
     [SerializeField] private int[] totalYieldThisTurn = new int[16];
     public int[] TotalYieldThisTurn { get => totalYieldThisTurn; set => totalYieldThisTurn = value; }
+    public readonly struct WorkshopRecipe
+    {
+        public readonly int Input;
+        public readonly int Output;
+        public readonly int InputPerBatch;
+        public readonly LandUnitType Specialist;
+        public readonly string InputName;
+        public readonly string OutputName;
+
+        public WorkshopRecipe(int input, int output, LandUnitType specialist, string inputName, string outputName)
+        {
+            Input = input;
+            Output = output;
+            InputPerBatch = 2;
+            Specialist = specialist;
+            InputName = inputName;
+            OutputName = outputName;
+        }
+    }
+
+    public static readonly WorkshopRecipe[] WorkshopRecipes =
+    {
+        new WorkshopRecipe(6, 14, LandUnitType.Blacksmiths, "Ore", "Tools"),
+        new WorkshopRecipe(14, 15, LandUnitType.Gunsmiths, "Tools", "Muskets")
+    };
+
+    private readonly LandUnit[] workshopWorkers = new LandUnit[WorkshopRecipes.Length];
+    private readonly int[] fieldYieldThisTurn = new int[YieldRules.RawProductCount];
     [SerializeField] private int crossNum;
     public int CrossNum { get => crossNum; set => crossNum = value; }
     [SerializeField] private int bellNum;
@@ -71,6 +99,7 @@ public class Town : MonoBehaviour, IPointerClickHandler
         if (totalYieldThisTurn == null || totalYieldThisTurn.Length != YieldRules.ProductCount)
             totalYieldThisTurn = new int[YieldRules.ProductCount];
         System.Array.Clear(totalYieldThisTurn, 0, totalYieldThisTurn.Length);
+        System.Array.Clear(fieldYieldThisTurn, 0, fieldYieldThisTurn.Length);
         if (curHex == null || gameManager == null) return;
         curHex.YieldID = 0;
         totalYieldThisTurn[0] = YieldRules.NormalYield(curHex, 0);
@@ -81,6 +110,51 @@ public class Town : MonoBehaviour, IPointerClickHandler
                 worker.UnitStatus != UnitStatus.WorkInField || hex.YieldID < 0 ||
                 hex.YieldID >= YieldRules.RawProductCount) continue;
             totalYieldThisTurn[hex.YieldID] += YieldRules.NormalYield(hex, hex.YieldID) * (gameManager.GetIfProductIDDoubledFromExpert(hex) == hex.YieldID ? 2 : 1);
+        }
+        System.Array.Copy(totalYieldThisTurn, fieldYieldThisTurn, fieldYieldThisTurn.Length);
+        ApplyWorkshopYields();
+    }
+
+    public LandUnit GetWorkshopWorker(int index)
+    {
+        var worker = workshopWorkers[index];
+        return worker != null && worker.CurHex == curHex && worker.Faction == faction &&
+            worker.UnitStatus == UnitStatus.WorkInTown ? worker : null;
+    }
+
+    public void ReleaseWorkshopWorker(LandUnit worker)
+    {
+        for (int i = 0; i < workshopWorkers.Length; i++)
+            if (workshopWorkers[i] == worker) workshopWorkers[i] = null;
+    }
+
+    public void AssignWorkshopWorker(int index, LandUnit worker)
+    {
+        ReleaseWorkshopWorker(worker);
+        workshopWorkers[index] = worker;
+        worker.UnitStatus = UnitStatus.WorkInTown;
+    }
+
+    public int GetWorkshopBatches(int index)
+    {
+        var worker = GetWorkshopWorker(index);
+        if (worker == null) return 0;
+        var recipe = WorkshopRecipes[index];
+        int harvested = recipe.Input < fieldYieldThisTurn.Length ? fieldYieldThisTurn[recipe.Input] : 0;
+        int available = warehouse[recipe.Input] + harvested;
+        int capacity = worker.LandUnitType == recipe.Specialist ? 2 : 1;
+        return Mathf.Clamp(available / recipe.InputPerBatch, 0, capacity);
+    }
+
+    private void ApplyWorkshopYields()
+    {
+        for (int i = 0; i < workshopWorkers.Length; i++)
+        {
+            int batches = GetWorkshopBatches(i);
+            if (batches == 0) continue;
+            var recipe = WorkshopRecipes[i];
+            totalYieldThisTurn[recipe.Input] -= batches * recipe.InputPerBatch;
+            totalYieldThisTurn[recipe.Output] += batches;
         }
     }
 

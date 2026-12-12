@@ -1,6 +1,8 @@
 # Frontier & Crown — BU Colonization
 
-Unity project for the GI334 Project Draft assignment.
+Unity project for the GI334 Final. Open `Assets/Scenes/MainMenu.unity` in Unity 6000.3.19f1 to start the current version.
+
+The final version connects the Scout and Colony Adviser prompts, enables fog of war, and adds a Blacksmith to the Europe training menu for 1,600 gold. In town, drag a worker onto the smithy to convert 2 Ore into 1 Tools, or onto the gunsmith to convert 2 Tools into 1 Musket. Each workshop processes one batch per turn, or up to two with its specialist and enough stock. The warehouse previews the net change before you end the turn. [Final feature list and design notes](docs/final-gi334-plan.md)
 
 Local integration through **Assignment 12**, 21 November 2026: Main Menu, original nation artwork, Town building art, Europe cargo/trade, seven dialogue portraits and first-time story screens. See [verification, values and scope](docs/week12/migration-report.md). Windows player: `Builds/FrontierAndCrown-A12/FrontierAndCrown.exe` (keep its Data folder and runtime files together). Assignment exports: [A9–A12](deliverables/assignments/). Delivery status: [record](docs/week12/delivery-status.json).
 
@@ -37,7 +39,7 @@ The student artwork is connected through the original Texture2D/Sprite and Scrip
 
 [Download the gameplay video, assignment PNGs and presentation](https://github.com/TheShadowless/bu_colonization_demo/releases/tag/draft-week7-2026-10-17).
 
-The live Unity demonstration covers sailing, disembarking, forest clearing, founding a town, opening the town panel, dragging a worker into a surrounding terrain slot, and returning the worker to the idle area. Both fog renderers are disabled in the Hex prefab for this Draft demonstration.
+The archived Draft demonstration covers sailing, disembarking, forest clearing, founding a town, opening the town panel, dragging a worker into a surrounding terrain slot, and returning the worker to the idle area. The video was recorded with fog disabled.
 
 Terrain and forest illustrations now fit the Grid without the visible background gaps. See the [updated map screenshot](docs/draft/screenshots/hex-map-after.png) and [artwork fitting notes](docs/draft/hex-artwork-fit.md).
 

@@ -587,6 +587,7 @@ GameObject:
   - component: {fileID: 350874499860774931}
   - component: {fileID: 7425651516015670732}
   - component: {fileID: 8442470821396613525}
+  - component: {fileID: 1043070465178049495}
   m_Layer: 0
   m_Name: FrontierOverlayCanvas
   m_TagString: Untagged
@@ -606,9 +607,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5717965486020058511}
-  - {fileID: 39530691292516711}
-  - {fileID: 2647541105803905074}
+  - {fileID: 4689473906656746874}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -710,6 +709,21 @@ MonoBehaviour:
     acceptLabel: {fileID: 7973519025544711491}
     cancelButton: {fileID: 5892228070551321575}
     cancelLabel: {fileID: 7759591900810522309}
+--- !u!114 &1043070465178049495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1204844494723959720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62b2cb1c016debc428b0664993169150, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrontierSafeArea
+  content: {fileID: 4689473906656746874}
+  designSize: {x: 1920, y: 1080}
+  margin: 24
 --- !u!1 &1267541756897650528
 GameObject:
   m_ObjectHideFlags: 0
@@ -2364,7 +2378,7 @@ RectTransform:
   - {fileID: 7546483272599329878}
   - {fileID: 9076900899310271874}
   - {fileID: 9152851520157648781}
-  m_Father: {fileID: 4500991328947167654}
+  m_Father: {fileID: 4689473906656746874}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -3298,7 +3312,7 @@ RectTransform:
   - {fileID: 5438756191963585011}
   - {fileID: 8961111548707344742}
   - {fileID: 7885323375204441457}
-  m_Father: {fileID: 4500991328947167654}
+  m_Father: {fileID: 4689473906656746874}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -4040,6 +4054,44 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &6812864604573940014
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4689473906656746874}
+  m_Layer: 0
+  m_Name: SafeArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4689473906656746874
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6812864604573940014}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5717965486020058511}
+  - {fileID: 39530691292516711}
+  - {fileID: 2647541105803905074}
+  m_Father: {fileID: 4500991328947167654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7172443042641878682
 GameObject:
   m_ObjectHideFlags: 0
@@ -4705,7 +4757,7 @@ RectTransform:
   - {fileID: 9051476909493824746}
   - {fileID: 3218615412584720994}
   - {fileID: 8104242783170717266}
-  m_Father: {fileID: 4500991328947167654}
+  m_Father: {fileID: 4689473906656746874}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
