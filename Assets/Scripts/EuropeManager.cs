@@ -72,13 +72,11 @@ public class EuropeManager : MonoBehaviour
 
     public void AllowToGoToEurope()
     {
-        ShipInTransit shipInTransit = new ShipInTransit(curShip, EUROPE_DISTANCE);
-        shipsToEurope.Add(shipInTransit);
-
+        if (curShip == null || curShip.CurHex == null) return;
+        shipsToEurope.Add(new ShipInTransit(curShip, EUROPE_DISTANCE));
         GameManager.instance.LeaveSeenFogAroundUnit(curShip);
-        curShip.CurHex.UnitsInHex.Remove(curShip);
-        curShip.CurHex = null;
-        curShip.gameObject.SetActive(false);
+        curShip.LeaveMap();
+        curShip = null;
     }
 
     public void UpdateShipInTransitTurn()
@@ -94,12 +92,7 @@ public class EuropeManager : MonoBehaviour
                 shipsReachEurope.Add(shipInTransit);
 
                 //Passenger arrives Europe
-                foreach (LandUnit passenger in shipInTransit.Ship.Passengers)
-                {
-                    passenger.UnitStatus = UnitStatus.None;
-                    landUnitsInEurope.Add(passenger);
-                }
-                shipInTransit.Ship.Passengers.Clear();
+                landUnitsInEurope.AddRange(shipInTransit.Ship.DisembarkPassengers());
             }
             else
             {
@@ -128,7 +121,7 @@ public class EuropeManager : MonoBehaviour
                 NavalUnit ship = shipInTransit.Ship;
 
                 //Show up in Map01
-                GameManager.instance.CheckToGenerateShipFromEurope(ship);
+                GameManager.instance.ReceiveReturningShip(ship);
                 shipsReachNewWorld.Add(shipInTransit);
             }
             else
@@ -163,13 +156,9 @@ public class EuropeManager : MonoBehaviour
 
     public void AllowToGoToNewWorld(NavalUnit ship)
     {
-        ShipInTransit shipInTransit = new ShipInTransit(ship, EUROPE_DISTANCE);
-
-        if (!shipsFromEurope.Contains(shipInTransit))
-            shipsFromEurope.Add(shipInTransit);
-
-        shipsInEurope.Remove(ship);
-
+        if (!shipsInEurope.Remove(ship)) return;
+        ship.LeaveMap();
+        shipsFromEurope.Add(new ShipInTransit(ship, EUROPE_DISTANCE));
         UIManager.instance.UpdateIconsFromEuropeToNewWorld();
     }
 

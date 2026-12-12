@@ -55270,6 +55270,9 @@ MonoBehaviour:
     storyRoot: {fileID: 1969407726}
     departureRoot: {fileID: 1620960003}
     storyImage: {fileID: 450516962}
+    storyBrand:
+    - {fileID: 373753864}
+    - {fileID: 204161800}
     departureShip: {fileID: 448122811}
     storyTitle: {fileID: 185398510}
     storyBody: {fileID: 1567215440}

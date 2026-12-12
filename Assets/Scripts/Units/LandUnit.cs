@@ -120,12 +120,13 @@ public class LandUnit : Unit
             horseNum = 50;
     }
 
-    private void MakeLandFall()
+    public void Disembark()
     {
-        unitStatus = UnitStatus.None;
-        gameObject.transform.parent = faction.UnitParent.transform;
-        transportShip.Passengers.Remove(this);
+        if (transportShip != null) transportShip.Passengers.Remove(this);
         transportShip = null;
+        unitStatus = UnitStatus.None;
+        transform.SetParent(faction.UnitParent, true);
+        ChangeStatusIcon();
     }
 
     public void ClearingLand()
@@ -201,8 +202,8 @@ public class LandUnit : Unit
         {
             base.PrepareMoveToHex(targetHex);
 
-            if (unitStatus == UnitStatus.OnBoard)
-                MakeLandFall();
+            if (unitStatus == UnitStatus.OnBoard && isMoving && this.targetHex == targetHex)
+                Disembark();
         }
         else if (gameMgr.CheckIfHexHasOurShipToBoard(targetHex))
         {

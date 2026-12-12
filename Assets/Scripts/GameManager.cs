@@ -136,7 +136,9 @@ public class GameManager : MonoBehaviour
         GenerateAllEuropeanExplorerUnits();
         GenerateAllNativeTowns();
         GenerateAllNativeUnits();
-        ShowFirstKingDialogText();
+        var overlay = FrontierOverlay.Instance;
+        if (overlay == null || !overlay.ShowStoryOnce(FrontierStory.NewWorldArrival, ShowFirstKingDialogText))
+            ShowFirstKingDialogText();
     }
 
     // Update is called once per frame
@@ -304,6 +306,8 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerUnit(Unit unit)
     {
+        if (!IsOnMap(unit)) return;
+
         if (curUnit != null)
         {
             ClearToggleBorder(curUnit);
@@ -321,8 +325,7 @@ public class GameManager : MonoBehaviour
 
         curUnit = unit;
 
-        if (unit.UnitStatus != UnitStatus.Hidden)
-            CameraController.instance.MoveCamera(curUnit.transform.position);
+        CameraController.instance.MoveCamera(curUnit.transform.position);
 
         HideOtherLandUnits(curUnit);
         FocusPlayerUnit(curUnit);
@@ -331,6 +334,7 @@ public class GameManager : MonoBehaviour
 
     public bool CheckIfHexIsAdjacent(Hex centerHex, Hex targetHex)
     {
+        if (centerHex == null || targetHex == null) return false;
         List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, centerHex);
 
         return (adjHexes.Contains(targetHex)) ? true : false;
@@ -449,30 +453,20 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private int FindIndexOfCurUnit()
-    {
-        if (playerFaction.Units.Contains(curUnit))
-        {
-            for (int i = 0; i < playerFaction.Units.Count; i++)
-            {
-                if (curUnit == playerFaction.Units[i])
-                    return i;
-            }
-            return -1;
-        }
-        else
-            return -1;
-    }
+    private static bool IsOnMap(Unit unit) => unit != null && unit.CurHex != null && unit.UnitStatus != UnitStatus.Hidden;
 
     private void SelectNextPlayerUnit()
     {
-        int i = FindIndexOfCurUnit();
-        i++;
-
-        if (i >= playerFaction.Units.Count)
-            i = 0;
-
-        SelectPlayerUnit(playerFaction.Units[i]);
+        var units = playerFaction.Units;
+        int start = units.IndexOf(curUnit) + 1;
+        for (int offset = 0; offset < units.Count; offset++)
+        {
+            var unit = units[(start + offset) % units.Count];
+            if (!IsOnMap(unit)) continue;
+            SelectPlayerUnit(unit);
+            return;
+        }
+        curUnit = null;
     }
 
     public void GenerateTown(Faction faction, Hex curHex)
@@ -589,12 +583,13 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerFirstUnit()
     {
-        if (playerFaction.Units.Count > 0)
+        foreach (var unit in playerFaction.Units)
         {
-            Unit firstUnit = playerFaction.Units[0];
-            SelectPlayerUnit(firstUnit);
-            CameraController.instance.MoveCamera(firstUnit.CurPos);
+            if (!IsOnMap(unit)) continue;
+            SelectPlayerUnit(unit);
+            return;
         }
+        curUnit = null;
     }
 
     public void Endturn()
@@ -713,37 +708,13 @@ public class GameManager : MonoBehaviour
             }
         }
     }
-    private void MoveEuropeanShip(NavalUnit ship)
+    public void ReceiveReturningShip(NavalUnit ship)
     {
-        int x = WIDTH - 2; //near right edge of a map
-        int y = Random.Range(0, HEIGHT);
-        Hex hex = allHexes[x, y];
-
-        Debug.Log($"Position: {hex.Pos}");
-
-        ship.SetupPosition(hex);
-        ship.gameObject.SetActive(true);
-        ship.gameObject.transform.position = ship.CurPos;
-
+        Hex hex = allHexes[WIDTH - 2, Random.Range(0, HEIGHT)];
+        ship.ArriveOnMap(hex);
         ClearDarkFogAroundUnit(ship);
         SelectPlayerUnit(ship);
-        CameraController.instance.MoveCamera(ship.CurPos);
         ship.Visible = true;
-    }
-    public void CheckToGenerateShipFromEurope(NavalUnit ship)
-    {
-        int y = Random.Range(0, HEIGHT);
-
-        if (!playerFaction.Units.Contains(ship))
-        {
-            Debug.Log("New Ship");
-            GenerateEuropeanShip(playerFaction, y);
-        }
-        else
-        {
-            Debug.Log("Old Ship");
-            MoveEuropeanShip(ship);
-        }
     }
     public void SetupDeadUnit(Unit deadUnit)
     {
@@ -912,18 +883,6 @@ public class GameManager : MonoBehaviour
 
         foreach (Unit unit in unitsToRemove)
             hex.UnitsInHex.Remove(unit);
-    }
-    public void CheckPassengerArriving(NavalUnit ship, Hex hex, Faction faction)
-    {
-        foreach (LandUnit unit in ship.Passengers)
-        {
-            //ArriveAtPort
-            unit.UnitStatus = UnitStatus.None;
-            unit.ChangeStatusIcon();
-            gameObject.transform.parent = faction.UnitParent.transform;
-            unit.TransportShip = null;
-        }
-        ship.Passengers.Clear();
     }
     private Hex FindNearestLandHexToLand(int y)
     {

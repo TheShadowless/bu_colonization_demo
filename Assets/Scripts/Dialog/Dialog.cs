@@ -57,20 +57,6 @@ public class Dialog : MonoBehaviour
     [SerializeField]
     private TMP_Text[] defenderStrText;
 
-    private DialogManager dialogMgr;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        dialogMgr = DialogManager.instance;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void DialogGoToEuropeInit(DialogData data)
     {
         if (notiText != null)
@@ -187,7 +173,7 @@ public class Dialog : MonoBehaviour
         {
             btnOkay.gameObject.SetActive(true);
             btnOkay.onClick.RemoveAllListeners();
-            btnOkay.onClick.AddListener(() => dialogMgr.AttackAfterDeclareWar());
+            btnOkay.onClick.AddListener(DialogManager.instance.AttackAfterDeclareWar);
         }
     }
 
@@ -251,7 +237,7 @@ public class Dialog : MonoBehaviour
         {
             btnOkay.gameObject.SetActive(true);
             btnOkay.onClick.RemoveAllListeners();
-            btnOkay.onClick.AddListener(() => dialogMgr.ToggleTradeDialog(false));
+            btnOkay.onClick.AddListener(() => DialogManager.instance.ToggleTradeDialog(false));
         }
     }
 
@@ -274,7 +260,7 @@ public class Dialog : MonoBehaviour
         {
             btnOkay.gameObject.SetActive(true);
             btnOkay.onClick.RemoveAllListeners();
-            btnOkay.onClick.AddListener(() => dialogMgr.ToggleReligiousDialog(false));
+            btnOkay.onClick.AddListener(() => DialogManager.instance.ToggleReligiousDialog(false));
         }
     }
 
@@ -318,7 +304,7 @@ public class Dialog : MonoBehaviour
         {
             btnOkay.gameObject.SetActive(true);
             btnOkay.onClick.RemoveAllListeners();
-            btnOkay.onClick.AddListener(() => dialogMgr.ToggleColonyDialog(false));
+            btnOkay.onClick.AddListener(() => DialogManager.instance.ToggleColonyDialog(false));
         }
     }
 }

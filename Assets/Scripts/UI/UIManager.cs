@@ -763,11 +763,8 @@ public class UIManager : MonoBehaviour
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType == UnitType.Naval)
-            {
-                NavalUnit ship = (NavalUnit)unit;
-                GameManager.instance.CheckPassengerArriving(ship, hex, ship.Faction);
-            }
+            if (unit is not NavalUnit ship || ship.Faction != hex.Town.Faction) continue;
+            ship.DisembarkPassengers();
         }
     }
     private void SwapUnitMemberInTownToTheFront(List<Unit> unitList)

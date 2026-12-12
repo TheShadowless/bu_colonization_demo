@@ -73,17 +73,7 @@ public class NavalUnit : Unit
     public override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);
-
-        foreach (LandUnit passenger in passengers)
-        {
-            //Remove passenger from old ocean hex
-            passenger.CurHex.UnitsInHex.Remove(passenger);
-            //Add passenger to new ocean hex
-            hex.UnitsInHex.Add(passenger);
-
-            passenger.CurHex = hex;
-            passenger.CurPos = hex.Pos;
-        }
+        MovePassengerLocations(hex);
 
         gameMgr.CheckUnmetFaction(this);
 
@@ -94,6 +84,56 @@ public class NavalUnit : Unit
 
         if (destinationHex != null)
             CheckMoveToDestination();
+    }
+
+    public void LeaveMap()
+    {
+        if (gameMgr.CurUnit == this || gameMgr.CurUnit is LandUnit selectedPassenger && selectedPassenger.TransportShip == this)
+            gameMgr.CurUnit = null;
+        CurHex?.UnitsInHex.Remove(this);
+        CurHex = null;
+        isMoving = false;
+        targetHex = null;
+        UnitStatus = UnitStatus.Hidden;
+        MovePassengerLocations(null);
+        gameObject.SetActive(false);
+    }
+
+    public void ArriveOnMap(Hex hex)
+    {
+        CurHex?.UnitsInHex.Remove(this);
+        SetupPosition(hex);
+        transform.position = CurPos;
+        UnitStatus = UnitStatus.None;
+        hex.UnitsInHex.Add(this);
+        MovePassengerLocations(hex);
+        gameObject.SetActive(true);
+    }
+
+    public LandUnit[] DisembarkPassengers()
+    {
+        var arriving = passengers.ToArray();
+        passengers.Clear();
+        foreach (var passenger in arriving)
+            passenger.Disembark();
+        return arriving;
+    }
+
+    private void MovePassengerLocations(Hex hex)
+    {
+        foreach (LandUnit passenger in passengers)
+        {
+            passenger.CurHex?.UnitsInHex.Remove(passenger);
+            if (hex == null)
+            {
+                passenger.CurHex = null;
+                passenger.gameObject.SetActive(false);
+                continue;
+            }
+            passenger.SetupPosition(hex);
+            passenger.transform.position = hex.Pos;
+            hex.UnitsInHex.Add(passenger);
+        }
     }
 
     public int AddCargo(int id, Cargo newCargo)

@@ -9,7 +9,7 @@ public enum FrontierStory
 {
     // Append new stories to preserve the IDs of existing artwork and saved references.
     RoyalCommission, Departure, NewContinent, FirstLandfall, FirstColony, FirstEuropeSale,
-    Preparation
+    Preparation, NewWorldArrival
 }
 
 public enum FrontierRole
@@ -25,6 +25,7 @@ public class FrontierOverlay : MonoBehaviour
         public GameObject storyRoot;
         public GameObject departureRoot;
         public Image storyImage;
+        public GameObject[] storyBrand = Array.Empty<GameObject>();
         public Image departureShip;
         public TMP_Text storyTitle;
         public TMP_Text storyBody;
@@ -65,7 +66,7 @@ public class FrontierOverlay : MonoBehaviour
     static readonly string[] StoryTitles = {
         "พระราชโองการ", "ออกเดินทางสู่โลกใหม่", "พบทวีปใหม่",
         "ก้าวแรกบนแผ่นดินใหม่", "ก่อตั้งอาณานิคมแรก", "การค้าครั้งแรกสำเร็จ",
-        "เตรียมออกเรือ"
+        "เตรียมออกเรือ", "ถึงโลกใหม่"
     };
     static readonly string[] StoryBodies = {
         "จงออกเรือสำรวจโลกใหม่ และวางรากฐานอาณานิคม",
@@ -74,11 +75,12 @@ public class FrontierOverlay : MonoBehaviour
         "คณะสำรวจขึ้นฝั่งพร้อมเสบียง และเริ่มสำรวจพื้นที่",
         "ชุมชนเล็กริมอ่าวเริ่มต้นขึ้น พร้อมบ้านและพื้นที่เก็บเสบียง",
         "สินค้าจากอาณานิคมถึงยุโรปแล้ว การเดินทางเริ่มสร้างผลตอบแทน",
-        "ขนเสบียง น้ำจืด และเครื่องมือขึ้น Caravel ให้พร้อม ก่อนนำคณะสำรวจออกสู่โลกใหม่"
+        "ขนเสบียง น้ำจืด และเครื่องมือขึ้น Caravel ให้พร้อม ก่อนนำคณะสำรวจออกสู่โลกใหม่",
+        "เรือมาถึงน่านน้ำโลกใหม่แล้ว เตรียมรับคำสั่งจากพระราชสำนัก"
     };
     static readonly string[] StoryButtons = {
         "เตรียมออกเรือ", "ดำเนินต่อ", "สำรวจชายฝั่ง", "เริ่มสำรวจ", "เข้าสู่เมือง", "กลับสู่ท่าเรือ",
-        "พร้อมออกเดินทาง"
+        "พร้อมออกเดินทาง", "รับคำสั่ง"
     };
     static readonly string[] Roles = {
         "SCOUT", "NAVAL OFFICER", "ROYAL COURT", "COLONY ADVISER", "MILITARY", "MISSIONARY", "TRADE ADVISER"
@@ -148,7 +150,11 @@ public class FrontierOverlay : MonoBehaviour
         if (current.story.HasValue)
         {
             int i = (int)current.story.Value;
-            view.storyImage.sprite = artwork.storyImages[i];
+            bool showMap = current.story == FrontierStory.NewWorldArrival;
+            view.storyImage.sprite = showMap ? null : artwork.storyImages[i];
+            view.storyImage.color = showMap ? new Color(0f, 0f, 0f, 0.12f) : Color.white;
+            foreach (var brand in view.storyBrand)
+                brand.SetActive(!showMap);
             view.storyTitle.text = StoryTitles[i];
             view.storyBody.text = StoryBodies[i];
             view.storyContinueLabel.text = StoryButtons[i];
