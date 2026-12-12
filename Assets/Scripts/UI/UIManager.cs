@@ -134,7 +134,10 @@ public class UIManager : MonoBehaviour
     public UnitDrag CurUnitIcon { get { return curUnitIcon; } set { curUnitIcon = value; } }
 
 
-    public bool IsWorldInputBlocked => IsTownOpen || inEurope || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen);
+    public bool IsWorldInputBlocked => IsTownOpen || inEurope ||
+        (GameManager.instance != null && GameManager.instance.IsCombatInProgress) ||
+        (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) ||
+        (DialogManager.instance != null && DialogManager.instance.IsOpen);
     public static UIManager instance;
     private static readonly string[] Professions = {
         "Farmer", "Sugar Planter", "Tobacco Planter", "Cotton Planter",

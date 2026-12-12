@@ -259,22 +259,12 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    public void AttackUnit(Hex target, Unit defender) //Begin to Attack
+    public void AttackUnit(Hex target, Unit defender)
     {
-        //Debug.Log($"MoveCost-{target.MoveCost}");
-        //Debug.Log($"UnitMovementP-{movePoint}");
-        //Debug.Log("Attack");
-
-        if (target.MoveCost > movePoint)
+        if (target == null || defender == null || gameMgr.IsCombatInProgress || target.MoveCost > movePoint)
             return;
 
-        //isMoving = true;
-        targetHex = target;
         targetUnit = defender;
-        //Debug.Log($"Target Pos:{targetHex.transform.position.x},{targetHex.transform.position.y}");
-
-        //Attack Animation
-
         gameMgr.StartCombat(this, defender);
     }
 

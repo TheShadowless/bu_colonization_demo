@@ -50,17 +50,22 @@ public class AIManager : MonoBehaviour
             if (faction == GameManager.instance.PlayerFaction)
                 continue;
 
-            for (int i = 0; i < faction.Units.Count; i++)
+            // Combat can remove a unit from the faction during its turn.
+            foreach (Unit unit in faction.Units.ToArray())
             {
-                GameManager.instance.SelectAiUnit(faction.Units[i]);
+                if (unit == null || !faction.Units.Contains(unit)) continue;
 
-                if (faction.Units[i].Visible)
-                    CameraController.instance.MoveCamera(faction.Units[i].CurPos);
+                GameManager.instance.SelectAiUnit(unit);
 
-                if (faction.Units[i].UnitStatus == UnitStatus.OnBoard)
+                if (unit.Visible)
+                    CameraController.instance.MoveCamera(unit.CurPos);
+
+                if (unit.UnitStatus == UnitStatus.OnBoard)
                     continue;
-                //Debug.Log("Move");
-                AutoMoveToHex(faction.Units[i]);
+                AutoMoveToHex(unit);
+
+                if (GameManager.instance.IsCombatInProgress)
+                    yield return new WaitUntil(() => !GameManager.instance.IsCombatInProgress);
 
                 yield return new WaitForSeconds(0.1f);
             }

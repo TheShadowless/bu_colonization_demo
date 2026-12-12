@@ -77,8 +77,6 @@ public class StockSlot : MonoBehaviour, IDropHandler
 
             EUMgr.UpdateEuropePrice(productId);
 
-            stockText.text =
-                $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].AskPrice}";
             if (FrontierOverlay.Instance != null)
                 FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.FirstEuropeSale);
         }
@@ -109,8 +107,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
         image.sprite = gameMgr.ProductData[i].icons[0];
 
         if (Europe)
-            stockText.text = 
-                $"{EUMgr.EuropeStocks[i].BidPrice}/{EUMgr.EuropeStocks[i].AskPrice}";
+            RefreshEuropePrice();
         else
             UpdateStockText();
 
@@ -133,8 +130,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
             EUMgr.EuropeStocks[productId].Quantity += n;
             quantity = EUMgr.EuropeStocks[productId].Quantity;
 
-            stockText.text =
-                 $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].AskPrice}";
+            RefreshEuropePrice();
 
         }
         else
@@ -173,7 +169,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
     public void RefreshEuropePrice()
     {
         var stock = EUMgr.EuropeStocks[productId];
-        stockText.text = $"{stock.BidPrice}/{stock.AskPrice}";
+        stockText.text = $"{stock.BidPrice} / {stock.AskPrice}";
     }
 
     public void StockInitEurope(int i)

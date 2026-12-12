@@ -114,7 +114,7 @@ public class Dialog : MonoBehaviour
         {
             btnOkay.gameObject.SetActive(true);
             btnOkay.onClick.RemoveAllListeners();
-            btnOkay.onClick.AddListener(() => dialogMgr.ToggleArmyDialog(false));
+            btnOkay.onClick.AddListener(() => gameObject.SetActive(false));
         }
     }
 

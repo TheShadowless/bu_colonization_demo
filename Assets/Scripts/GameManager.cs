@@ -109,8 +109,7 @@ public class GameManager : MonoBehaviour
     public Unit CurTarget { get => curTarget; set => curTarget = value; }
     [SerializeField] private int year = 1600;
     public int Year { get => year; set => year = value; }
-    [SerializeField] private Unit winner;
-    [SerializeField] private Unit loser;
+    public bool IsCombatInProgress { get; private set; }
     [SerializeField] private Faction curForeignFaction;
     public Faction CurForeignFaction { get => curForeignFaction; set => curForeignFaction = value; }
     private bool foundNewLand;
@@ -597,7 +596,7 @@ public class GameManager : MonoBehaviour
 
     public void Endturn()
     {
-        if (!playerTurn || (UIManager.instance != null && UIManager.instance.IsTownOpen) || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
+        if (!playerTurn || IsCombatInProgress || (UIManager.instance != null && UIManager.instance.IsTownOpen) || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
 
         if (curUnit != null)
             curUnit.ToggleBorder(false, Color.green);
@@ -743,67 +742,21 @@ public class GameManager : MonoBehaviour
             MoveEuropeanShip(ship);
         }
     }
-    private IEnumerator ShowCasualtyReportWait(float seconds)
-    {
-        //attacking animation
-        yield return new WaitForSeconds(seconds);
-        Debug.Log("Show Combat Dialog");
-        DialogManager.instance.ToggleCombatPanel(true);
-    }
-    private void CalculateCombatLogic(Unit ourUnit, Unit enemyUnit)
-    {
-        if (ourUnit.Strength > enemyUnit.Strength)
-        {
-            winner = ourUnit;
-            loser = enemyUnit;
-        }
-        else if (ourUnit.Strength < enemyUnit.Strength)
-        {
-            winner = enemyUnit;
-            loser = ourUnit;
-        }
-        else//draw
-        {
-            int n = Random.Range(0, 2);
-
-            if (n == 0)
-            {
-                winner = ourUnit;
-                loser = enemyUnit;
-            }
-            else
-            {
-                winner = enemyUnit;
-                loser = ourUnit;
-            }
-        }
-    }
     public void SetupDeadUnit(Unit deadUnit)
     {
-        Faction faction = deadUnit.Faction;
-        Hex hex = deadUnit.CurHex;
+        if (deadUnit == null || !deadUnit.Faction.Units.Remove(deadUnit)) return;
 
-        if (deadUnit.UnitType == UnitType.Naval)
-        {
-            NavalUnit ship = (NavalUnit)deadUnit;
-
+        // Remove the unit from gameplay immediately, since Destroy runs at the end of the frame.
+        deadUnit.CurHex?.UnitsInHex.Remove(deadUnit);
+        if (deadUnit is NavalUnit ship)
             foreach (LandUnit passenger in ship.Passengers)
-            {
-                if (hex.UnitsInHex.Contains(passenger))
-                    hex.UnitsInHex.Remove(passenger);
+                SetupDeadUnit(passenger);
 
-                faction.Units.Remove(passenger);
-                Destroy(passenger.gameObject);
-            }
-        }
-
-        if (hex.UnitsInHex.Contains(deadUnit))
-            hex.UnitsInHex.Remove(deadUnit);
-
-        faction.Units.Remove(deadUnit);
-
-        if (deadUnit.gameObject != null)
-            Destroy(deadUnit.gameObject);
+        if (curUnit == deadUnit) curUnit = null;
+        if (curAiUnit == deadUnit) curAiUnit = null;
+        if (curTarget == deadUnit) curTarget = null;
+        deadUnit.gameObject.SetActive(false);
+        Destroy(deadUnit.gameObject);
     }
     private void ShowMilitaryResultDialog(Unit winner, Unit loser)
     {
@@ -824,28 +777,43 @@ public class GameManager : MonoBehaviour
         else if (winner.Faction.MetByPlayer || loser.Faction.MetByPlayer)
             DialogManager.instance.ShowScoutCombatResult(winner, loser);
     }
-    private IEnumerator ShowUnitDies(float seconds, Unit winner, Unit loser)
+    private IEnumerator PlayCombatReport(Unit winner, Unit loser)
     {
-        yield return new WaitForSeconds(seconds);
-        Debug.Log("Hide Combat Dialog");
+        yield return new WaitForSeconds(0.5f);
+        DialogManager.instance.ToggleCombatPanel(true);
+        yield return new WaitForSeconds(3.5f);
         DialogManager.instance.ToggleCombatPanel(false);
 
-        //loser dies animation
-        Debug.Log("Animation");
-
-        SetupDeadUnit(loser);
-        ShowMilitaryResultDialog(winner, loser);
+        ResolveCombat(winner, loser);
+        IsCombatInProgress = false;
     }
+
+    private void ResolveCombat(Unit winner, Unit loser)
+    {
+        if (winner != null && loser != null)
+            ShowMilitaryResultDialog(winner, loser);
+        SetupDeadUnit(loser);
+    }
+
     public void StartCombat(Unit attacker, Unit defender)
     {
+        if (IsCombatInProgress || attacker == null || defender == null || attacker.Faction == defender.Faction ||
+            !attacker.Faction.Units.Contains(attacker) || !defender.Faction.Units.Contains(defender)) return;
+
+        bool attackerWins = attacker.Strength > defender.Strength ||
+            (attacker.Strength == defender.Strength && Random.Range(0, 2) == 0);
+        Unit winner = attackerWins ? attacker : defender;
+        Unit loser = attackerWins ? defender : attacker;
+
+        if (attacker.Faction != playerFaction && defender.Faction != playerFaction)
+        {
+            ResolveCombat(winner, loser);
+            return;
+        }
+
+        IsCombatInProgress = true;
         DialogManager.instance.CombatAnalysisInit(attacker, defender);
-
-        if (attacker.Faction == playerFaction || defender.Faction == playerFaction)
-            StartCoroutine(ShowCasualtyReportWait(0.5f));
-
-        CalculateCombatLogic(attacker, defender);
-
-        StartCoroutine(ShowUnitDies(4f, winner, loser));
+        StartCoroutine(PlayCombatReport(winner, loser));
     }
     public void ShowFirstKingDialogText()
     {
