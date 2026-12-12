@@ -74,6 +74,11 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private TMP_Text moneyEuropeText;
 
+    [Header("Royal Orders")]
+    [SerializeField] private GameObject campaignHUD;
+    [SerializeField] private TMP_Text worldRoyalOrders;
+    [SerializeField] private TMP_Text europeRoyalOrders;
+
     [Header("Europe")]
     [SerializeField]
     private GameObject europePanel;
@@ -146,8 +151,8 @@ public class UIManager : MonoBehaviour
         (DialogManager.instance != null && DialogManager.instance.IsOpen);
     public static UIManager instance;
     private static readonly string[] Professions = {
-        "Farmer", "Sugar Planter", "Tobacco Planter", "Cotton Planter",
-        "Fur Trapper", "Lumberjack", "Ore Miner", "Silver Miner"
+        "ชาวนา", "ชาวไร่อ้อย", "ชาวไร่ยาสูบ", "ชาวไร่ฝ้าย",
+        "พรานดักสัตว์", "คนตัดไม้", "คนงานเหมืองแร่", "คนงานเหมืองเงิน"
     };
 
     private void Awake()
@@ -262,6 +267,7 @@ public class UIManager : MonoBehaviour
                 HideUnitWorkInTown(GameManager.instance.CurTown.CurHex);
         }
         townPanel.SetActive(show);
+        if (campaignHUD != null) campaignHUD.SetActive(!show && !inEurope);
     }
 
     public void SetupCurrentTown(Hex curHex, Hex[] aroundHexes)
@@ -289,9 +295,9 @@ public class UIManager : MonoBehaviour
         foreach (var slot in areaSlots) slot.RefreshYieldDisplay();
         UpdateTotalFoodIcons();
         if (townNameText != null)
-            townNameText.text = town.TownName + "     " + gm.CurrentYear + "     TURN " + gm.GameTurn + "     GOLD " + town.Faction.Gold;
+            townNameText.text = town.TownName + "     " + gm.CurrentYear + "     เทิร์น " + gm.GameTurn + "     ทอง " + town.Faction.Gold;
         if (infoText != null)
-            infoText.text = "BELLS  " + town.BellNum + "\nCROSSES  " + town.CrossNum + "\n" + town.Faction.Nation;
+            infoText.text = "ระฆัง " + town.BellNum + "\nไม้กางเขน " + town.CrossNum + "\n" + town.Faction.DisplayName;
         RefreshWarehouse(town);
         RefreshPort();
     }
@@ -311,10 +317,10 @@ public class UIManager : MonoBehaviour
                 if (stock != null) stock.UpdateStockText(history);
 
         if (warehouseTitle != null)
-            warehouseTitle.text = history ? "WAREHOUSE  /  STOCK AND LAST TURN" : "WAREHOUSE  /  STOCK AND FORECAST";
+            warehouseTitle.text = history ? "คลังสินค้า / ยอดสะสมและผลเทิร์นก่อน" : "คลังสินค้า / ยอดสะสมและผลคาดการณ์";
         if (warehouseViewButton != null) warehouseViewButton.interactable = town.HasCompletedProduction;
         if (warehouseViewButtonText != null)
-            warehouseViewButtonText.text = history ? "SHOW FORECAST" : "SHOW LAST TURN";
+            warehouseViewButtonText.text = history ? "ดูผลคาดการณ์" : "ดูผลเทิร์นก่อน";
         RefreshWorkshops();
     }
 
@@ -358,7 +364,7 @@ public class UIManager : MonoBehaviour
         foreach (var obj in foodIconList) if (obj != null) Destroy(obj);
         foodIconList.Clear();
         int total = GameManager.instance.CurTown.TotalYieldThisTurn[0];
-        if (foodText != null) foodText.text = "FOOD PER TURN  " + total;
+        if (foodText != null) foodText.text = "อาหารต่อเทิร์น " + total;
         if (foodParent == null) return;
         for (int i = 0; i < total; i++)
         {
@@ -385,7 +391,7 @@ public class UIManager : MonoBehaviour
         pendingWorker = drag;
         var worker = drag.LandUnit;
         var products = GameManager.instance.ProductData;
-        labelQuestionText.text = "Choose work for " + worker.UnitName;
+        labelQuestionText.text = "เลือกงานให้" + worker.UnitName;
 
         if (professionContextText != null)
         {
@@ -396,13 +402,13 @@ public class UIManager : MonoBehaviour
             {
                 int id = previous.YieldID;
                 int currentYield = YieldRules.FieldYield(previous, id, worker);
-                professionContextText.text = $"{terrain}  |  Current work: {currentYield} {products[id].productName} / turn on {TerrainName(previous)}";
+                professionContextText.text = $"{terrain}  |  งานเดิม {currentYield} {products[id].productName} ต่อเทิร์น ที่{TerrainName(previous)}";
             }
             else
             {
                 string instruction = worker.UnitStatus == UnitStatus.WorkInTown
-                    ? "Selecting a resource moves this worker out of the workshop."
-                    : "Choose a resource to produce each turn.";
+                    ? "การเลือกทรัพยากรจะย้ายคนงานออกจากโรงงาน"
+                    : "เลือกทรัพยากรที่จะผลิตในแต่ละเทิร์น";
                 professionContextText.text = $"{terrain}  |  {instruction}";
             }
         }
@@ -411,9 +417,9 @@ public class UIManager : MonoBehaviour
         {
             int baseline = YieldRules.NormalYield(slot.Hex, i);
             int amount = YieldRules.FieldYield(slot.Hex, i, worker);
-            string role = i == 0 && slot.Hex.HexType == HexType.Ocean ? "Fisherman" : Professions[i];
-            string yieldLine = amount > 0 ? $"{amount} {products[i].productName} / turn" : "Unavailable here";
-            if (amount > baseline) yieldLine += $"  <color=#A1DBB8>(base {baseline} x2)</color>";
+            string role = i == 0 && slot.Hex.HexType == HexType.Ocean ? "ชาวประมง" : Professions[i];
+            string yieldLine = amount > 0 ? $"{amount} {products[i].productName} ต่อเทิร์น" : "พื้นที่นี้ผลิตไม่ได้";
+            if (amount > baseline) yieldLine += $"  <color=#A1DBB8>(พื้นฐาน {baseline} ×2)</color>";
             btnYieldTexts[i].text = $"{role}\n{yieldLine}";
             bool available = amount > 0;
             btnYieldTexts[i].color = available ? new Color32(244, 235, 218, 255) : new Color32(163, 180, 181, 255);
@@ -427,7 +433,7 @@ public class UIManager : MonoBehaviour
     }
 
     private static string TerrainName(Hex hex) =>
-        string.IsNullOrWhiteSpace(hex.HexName) ? hex.HexType.ToString() : hex.HexName;
+        string.IsNullOrWhiteSpace(hex.HexName) ? "พื้นที่รอบเมือง" : hex.HexName;
 
     public void SelectYield(int id)
     {
@@ -466,7 +472,7 @@ public class UIManager : MonoBehaviour
         for (int i = count; i < portImages.Length; i++) portImages[i].gameObject.SetActive(false);
         bool docked = town.CurHex.UnitsInHex.Exists(u => u.UnitType == UnitType.Naval && u.Faction == town.Faction);
         if (docked) foreach (var image in portImages) image.gameObject.SetActive(false);
-        if (portText != null) portText.text = count == 0 ? "NO SHIPS NEARBY" : count + " SHIP(S) NEARBY";
+        if (portText != null) portText.text = count == 0 ? "ยังไม่มีเรือใกล้เมือง" : count + " ลำใกล้เมือง";
     }
     private void SetupYieldInTerrain()
     {
@@ -620,6 +626,32 @@ public class UIManager : MonoBehaviour
             cargoDrag.CargoDragInit(ship, icon, i);
         }
     }
+    public void RefreshRoyalOrders()
+    {
+        var game = GameManager.instance;
+        bool active = game != null && game.HasRoyalOrders;
+        if (worldRoyalOrders != null) worldRoyalOrders.transform.parent.gameObject.SetActive(active);
+        if (europeRoyalOrders != null) europeRoyalOrders.gameObject.SetActive(active);
+        if (!active || (worldRoyalOrders == null && europeRoyalOrders == null)) return;
+
+        var exports = GameManager.RoyalExportProducts;
+        var quantities = new string[exports.Count];
+        int distinctSold = 0;
+        for (int i = 0; i < exports.Count; i++)
+        {
+            int id = exports[i];
+            int sold = game.GetRoyalExportTotal(id);
+            if (sold > 0) distinctSold++;
+            quantities[i] = $"{game.ProductData[id].productName} {sold}";
+        }
+
+        string progress = distinctSold == exports.Count ? "ขายครบทุกชนิดแล้ว" : $"ขายแล้ว {distinctSold}/{exports.Count} ชนิด";
+        string caption = $"<color=#F2D49D>คำสั่งพระราชา</color>   {progress}   |   อาณานิคม {game.PlayerFaction.Towns.Count}\n" +
+            string.Join("   |   ", quantities);
+        if (worldRoyalOrders != null) worldRoyalOrders.text = caption;
+        if (europeRoyalOrders != null) europeRoyalOrders.text = caption;
+    }
+
     public void ToggleEuropePanel(bool flag)
     {
         if (flag == false)
@@ -647,7 +679,9 @@ public class UIManager : MonoBehaviour
             SetupUnitDragInEuropePort();
             SetupStockSlotsEurope();
             UpdateMoneyEuropeText();
+            RefreshRoyalOrders();
         }
+        if (campaignHUD != null) campaignHUD.SetActive(!inEurope && !IsTownOpen);
     }
     public void CheckEuropePanel()
     {
@@ -700,11 +734,11 @@ public class UIManager : MonoBehaviour
     {
         var gm=GameManager.instance;
         if(moneyText!=null)moneyText.text=gm.PlayerFaction.Money.ToString();
-        if(townNameText!=null && gm.CurTown!=null)townNameText.text=gm.CurTown.TownName+"     "+gm.Year+"     TURN "+gm.GameTurn+"     GOLD "+gm.PlayerFaction.Money;
+        if(townNameText!=null && gm.CurTown!=null)townNameText.text=gm.CurTown.TownName+"     "+gm.Year+"     เทิร์น "+gm.GameTurn+"     ทอง "+gm.PlayerFaction.Money;
     }
     public void UpdateMoneyEuropeText()
     {
-        moneyEuropeText.text = $"{GameManager.instance.PlayerFaction.Money}";
+        moneyEuropeText.text = $"ทอง {GameManager.instance.PlayerFaction.Money:N0}";
     }
     private void SetupShipsFromEurope(List<ShipInTransit> shipsToEU)
     {

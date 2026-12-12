@@ -63,8 +63,8 @@ public class ShipInPort : MonoBehaviour, IPointerClickHandler
     public void UpdateTurnText(int turn)
     {
         turnText.gameObject.SetActive(true);
-        turnText.text = ($"{turn}\nTurn(s)");
-        turnText.color = Color.yellow;
+        turnText.text = ($"{turn}\nเทิร์น");
+        turnText.color = new Color32(255, 212, 138, 255);
     }
 
     public ShipDrag GenerateShipDrag(NavalUnit ship)

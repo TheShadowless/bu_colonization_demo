@@ -20,6 +20,24 @@ public enum Nation
 
 public class Faction : MonoBehaviour
 {
+    public string DisplayName => NameOf(nation);
+    public static string NameOf(Nation value) => value switch
+    {
+        Nation.England => "อังกฤษ",
+        Nation.France => "ฝรั่งเศส",
+        Nation.Spain => "สเปน",
+        Nation.Netherland => "เนเธอร์แลนด์",
+        Nation.Portugal => "โปรตุเกส",
+        Nation.Sioux => "ซู",
+        Nation.Tupi => "ตูปี",
+        Nation.Iroquois => "อิโรควัวส์",
+        Nation.Apache => "อะแพชี",
+        Nation.Aztec => "แอซเท็ก",
+        Nation.Huron => "ฮูรอน",
+        Nation.Maya => "มายา",
+        Nation.Inca => "อินคา",
+        _ => "ไม่ทราบฝ่าย"
+    };
     public int Gold => money;
     [SerializeField]
     private Nation nation;

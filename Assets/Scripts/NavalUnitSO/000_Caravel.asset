@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4b5fad94210d84c97eed4a7492f7fc, type: 3}
   m_Name: 000_Caravel
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
-  unitName: Caravel
+  unitName: "\u0E40\u0E23\u0E37\u0E2D\u0E04\u0E32\u0E23\u0E32\u0E40\u0E27\u0E25"
   navalUnitType: 0
   strength: 2
   movePointMax: 4

@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 5
   startAsk: 8
   id: 2
-  productName: Tobacco
+  productName: "\u0E22\u0E32\u0E2A\u0E39\u0E1A"
   icons:
   - {fileID: 21300000, guid: 3e9b59a86bb820a4082f5fc02b58fd9d, type: 3}

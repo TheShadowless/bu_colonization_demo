@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21eff75f97387564db5a12136276f7c8, type: 3}
   m_Name: 012_fur_trapper
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
-  unitName: Fur Trapper
+  unitName: "\u0E1E\u0E23\u0E32\u0E19\u0E14\u0E31\u0E01\u0E2A\u0E31\u0E15\u0E27\u0E4C"
   landUnitType: 12
   strength: 1
   movePointMax: 3

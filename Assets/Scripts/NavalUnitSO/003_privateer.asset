@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4b5fad94210d84c97eed4a7492f7fc, type: 3}
   m_Name: 003_privateer
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
-  unitName: Privateer
+  unitName: "\u0E40\u0E23\u0E37\u0E2D\u0E44\u0E1E\u0E23\u0E40\u0E27\u0E40\u0E17\u0E35\u0E22\u0E23\u0E4C"
   navalUnitType: 3
   strength: 8
   movePointMax: 8

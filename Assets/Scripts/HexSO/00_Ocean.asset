@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
   m_Name: 00_Ocean
   m_EditorClassIdentifier: Assembly-CSharp::HexData
-  hexName: Ocean
+  hexName: "\u0E21\u0E2B\u0E32\u0E2A\u0E21\u0E38\u0E17\u0E23"
   type: 0
   terrainSprites:
   - {fileID: 21300000, guid: 354f85aad384d734a92adb9cbdc6ebe6, type: 3}
   forestSprites: []
   resourceYield: 0200000000000000000000000000000000000000000000000000000000000000
+  forestProducts: 0000000000000000
   moveCost: 1

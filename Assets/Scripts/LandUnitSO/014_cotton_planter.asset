@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21eff75f97387564db5a12136276f7c8, type: 3}
   m_Name: 014_cotton_planter
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
-  unitName: Cotton Planter
+  unitName: "\u0E0A\u0E32\u0E27\u0E44\u0E23\u0E48\u0E1D\u0E49\u0E32\u0E22"
   landUnitType: 14
   strength: 1
   movePointMax: 3

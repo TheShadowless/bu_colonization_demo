@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 3
   startAsk: 9
   id: 8
-  productName: Horses
+  productName: "\u0E21\u0E49\u0E32"
   icons:
   - {fileID: 21300000, guid: f5375af543355024290fada39be43c60, type: 3}

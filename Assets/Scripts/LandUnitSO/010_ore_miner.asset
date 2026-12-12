@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21eff75f97387564db5a12136276f7c8, type: 3}
   m_Name: 010_ore_miner
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
-  unitName: Ore Miner
+  unitName: "\u0E04\u0E19\u0E07\u0E32\u0E19\u0E40\u0E2B\u0E21\u0E37\u0E2D\u0E07\u0E41\u0E23\u0E48"
   landUnitType: 10
   strength: 1
   movePointMax: 3

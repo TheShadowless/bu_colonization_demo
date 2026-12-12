@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 5
   startAsk: 8
   id: 3
-  productName: Cotton
+  productName: "\u0E1D\u0E49\u0E32\u0E22"
   icons:
   - {fileID: 21300000, guid: 359543e66de4f62498925fdf0483d13c, type: 3}

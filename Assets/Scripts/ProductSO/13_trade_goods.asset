@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 2
   startAsk: 3
   id: 13
-  productName: Trade Goods
+  productName: "\u0E2A\u0E34\u0E19\u0E04\u0E49\u0E32\u0E04\u0E49\u0E32\u0E02\u0E32\u0E22"
   icons:
   - {fileID: 21300000, guid: 0e7e19de4f2c44f42a43ec5618c49cfb, type: 3}

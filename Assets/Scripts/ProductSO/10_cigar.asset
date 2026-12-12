@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 11
   startAsk: 12
   id: 10
-  productName: Cigars
+  productName: "\u0E0B\u0E34\u0E01\u0E32\u0E23\u0E4C"
   icons:
   - {fileID: 21300000, guid: aa81d7e6a8e2b804c972382cf3a42328, type: 3}

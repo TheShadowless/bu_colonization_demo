@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -95,9 +95,9 @@ MonoBehaviour:
   m_fontSize: 42
   m_fontSizeBase: 42
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 26.04
+  m_fontSizeMax: 42
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -231,6 +231,8 @@ MonoBehaviour:
   productId: 0
   quantity: 0
   stockText: {fileID: 5211337425425153722}
+  marketProductName: {fileID: 0}
+  turnChangeText: {fileID: 0}
   image: {fileID: 8253635177538392793}
   stockDrag: {fileID: 0}
   uiMgr: {fileID: 0}

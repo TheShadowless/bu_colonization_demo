@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 5
   startAsk: 8
   id: 5
-  productName: Lumber
+  productName: "\u0E44\u0E21\u0E49"
   icons:
   - {fileID: 21300000, guid: 8a2730092463bda4cb4da4b27f5a113c, type: 3}

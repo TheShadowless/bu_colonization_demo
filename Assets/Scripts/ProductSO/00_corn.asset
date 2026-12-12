@@ -15,7 +15,7 @@ MonoBehaviour:
   startBid: 1
   startAsk: 4
   id: 0
-  productName: Food
+  productName: "\u0E2D\u0E32\u0E2B\u0E32\u0E23"
   icons:
   - {fileID: 21300000, guid: fd5b3a8e9d76ce7439779604efaf2499, type: 3}
   - {fileID: 21300000, guid: 3738822dca81e5a43b96956bc0dcd32b, type: 3}

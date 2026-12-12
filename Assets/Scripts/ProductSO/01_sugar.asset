@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 5
   startAsk: 8
   id: 1
-  productName: Sugar
+  productName: "\u0E19\u0E49\u0E33\u0E15\u0E32\u0E25"
   icons:
   - {fileID: 21300000, guid: d991d50223e47cd4e94de837bff17ad5, type: 3}

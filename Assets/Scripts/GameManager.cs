@@ -117,6 +117,10 @@ public class GameManager : MonoBehaviour
     private bool firstTimeMakeLandfall;
     public bool FirstTimeMakeLandfall { get => firstTimeMakeLandfall; set => firstTimeMakeLandfall = value; }
 
+    internal static readonly IReadOnlyList<int> RoyalExportProducts = System.Array.AsReadOnly(new[] { 1, 2, 3 });
+    private readonly int[] royalExports = new int[YieldRules.ProductCount];
+    public bool HasRoyalOrders { get; private set; }
+
     public static GameManager instance;
 
     void Awake()
@@ -268,14 +272,14 @@ public class GameManager : MonoBehaviour
     public void ShowToggleBorder(Unit unit)
     {
         if (unit.Faction == playerFaction)
-            unit.ToggleBorder(true, Color.green);
+            unit.ToggleBorder(true, Unit.SelectedBorder);
         else
-            unit.ToggleBorder(true, Color.red);
+            unit.ToggleBorder(true, Unit.OpponentBorder);
     }
 
     public void ClearToggleBorder(Unit unit)
     {
-        unit.ToggleBorder(false, Color.green);
+        unit.ToggleBorder(false, Unit.SelectedBorder);
     }
 
     public void FocusPlayerUnit(Unit unit)
@@ -483,7 +487,12 @@ public class GameManager : MonoBehaviour
         curHex.Town = town;
 
         curTown = town;
-        if (faction == playerFaction && faction.Towns.Count == 1 && FrontierOverlay.Instance != null) FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.FirstColony);
+        if (faction == playerFaction)
+        {
+            UIManager.instance.RefreshRoyalOrders();
+            if (faction.Towns.Count == 1 && FrontierOverlay.Instance != null)
+                FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.FirstColony);
+        }
     }
 
     private void GenerateAllNativeTowns()
@@ -597,7 +606,7 @@ public class GameManager : MonoBehaviour
         if (!playerTurn || IsCombatInProgress || FrontierHelp.IsOpen || (UIManager.instance != null && UIManager.instance.IsTownOpen) || (FrontierOverlay.Instance != null && FrontierOverlay.Instance.IsOpen) || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
 
         if (curUnit != null)
-            curUnit.ToggleBorder(false, Color.green);
+            curUnit.ToggleBorder(false, Unit.SelectedBorder);
 
         year++;
         DialogManager.instance.ToggleAiMoveDialog(true);
@@ -791,7 +800,28 @@ public class GameManager : MonoBehaviour
     }
     public void ShowFirstKingDialogText()
     {
+        HasRoyalOrders = true;
         DialogManager.instance.ShowFirstKingQuestDialogText();
+        UIManager.instance.RefreshRoyalOrders();
+    }
+
+    public int GetRoyalExportTotal(int productId)
+    {
+        return productId >= 0 && productId < royalExports.Length ? royalExports[productId] : 0;
+    }
+
+    public void RecordRoyalExport(int productId, int quantity)
+    {
+        if (!HasRoyalOrders || quantity <= 0) return;
+
+        foreach (int requestedProduct in RoyalExportProducts)
+        {
+            if (requestedProduct != productId) continue;
+
+            royalExports[productId] += quantity;
+            UIManager.instance.RefreshRoyalOrders();
+            return;
+        }
     }
     public bool CheckIfAroundHexHasTown(Hex hex)
     {

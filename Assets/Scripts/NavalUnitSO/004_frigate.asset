@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4b5fad94210d84c97eed4a7492f7fc, type: 3}
   m_Name: 004_frigate
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
-  unitName: Frigate
+  unitName: "\u0E40\u0E23\u0E37\u0E2D\u0E1F\u0E23\u0E34\u0E40\u0E01\u0E15"
   navalUnitType: 4
   strength: 16
   movePointMax: 6

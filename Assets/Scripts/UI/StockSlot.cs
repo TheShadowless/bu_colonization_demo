@@ -19,6 +19,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
     [SerializeField]
     private TMP_Text stockText;
     public TMP_Text StockText { get { return stockText; } set { stockText = value; } }
+    [SerializeField] private TMP_Text marketProductName;
     [SerializeField] private TMP_Text turnChangeText;
     public TMP_Text TurnChangeText => turnChangeText;
 
@@ -82,6 +83,7 @@ public class StockSlot : MonoBehaviour, IDropHandler
             uiMgr.UpdateMoneyEuropeText();
 
             EUMgr.UpdateEuropePrice(productId);
+            gameMgr.RecordRoyalExport(productId, sold);
 
             if (FrontierOverlay.Instance != null)
                 FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.FirstEuropeSale);
@@ -193,10 +195,10 @@ public class StockSlot : MonoBehaviour, IDropHandler
 
     public void StockInitEurope(int i)
     {
-        //Debug.Log($"stock Init Europe:{i}");
-
         productId = i;
-        image.sprite = gameMgr.ProductData[i].icons[0];
+        var product = gameMgr.ProductData[i];
+        image.sprite = product.icons[0];
+        if (marketProductName != null) marketProductName.text = product.productName;
 
         quantity = EUMgr.EuropeStocks[productId].Quantity;
         RefreshEuropePrice();

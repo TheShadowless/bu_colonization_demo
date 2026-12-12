@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 12
   startAsk: 13
   id: 15
-  productName: Musket
+  productName: "\u0E1B\u0E37\u0E19\u0E04\u0E32\u0E1A\u0E28\u0E34\u0E25\u0E32"
   icons:
   - {fileID: 21300000, guid: e5afea0820c77854388234bd140d2dff, type: 3}

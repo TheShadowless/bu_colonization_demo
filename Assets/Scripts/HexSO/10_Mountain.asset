@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
   m_Name: 10_Mountain
   m_EditorClassIdentifier: Assembly-CSharp::HexData
-  hexName: Mountains
+  hexName: "\u0E20\u0E39\u0E40\u0E02\u0E32"
   type: 10
   terrainSprites:
   - {fileID: 21300000, guid: 1415f03ad135f7a4e8989d596a1ddb7d, type: 3}
   forestSprites: []
   resourceYield: 0100000000000000000000000000000000000000000000000500000005000000
+  forestProducts: 0000000000000000
   moveCost: 3

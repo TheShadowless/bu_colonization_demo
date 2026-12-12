@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 16
   startAsk: 17
   id: 7
-  productName: Silver
+  productName: "\u0E41\u0E23\u0E48\u0E40\u0E07\u0E34\u0E19"
   icons:
   - {fileID: 21300000, guid: 6e706465b7a99e5488f5c8b9e03d1dea, type: 3}

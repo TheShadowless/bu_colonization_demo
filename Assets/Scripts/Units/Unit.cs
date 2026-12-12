@@ -177,6 +177,9 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         curPos = hex.Pos;
     }
 
+    public static readonly Color32 SelectedBorder = new Color32(255, 215, 124, 255);
+    public static readonly Color32 OpponentBorder = new Color32(221, 107, 83, 255);
+
     public void ToggleBorder(bool flag, Color32 color)
     {
         borderSprite.gameObject.SetActive(flag);
@@ -235,14 +238,14 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         if (faction == gameMgr.PlayerFaction)
         {
             gameMgr.ClearDarkFogAroundUnit(this);
-            ToggleBorder(true, Color.green);
+            ToggleBorder(true, SelectedBorder);
         }
         gameMgr.HideOtherLandUnits(this);
     }
 
     private void MoveToHex()
     {
-        ToggleBorder(false, Color.green);
+        ToggleBorder(false, SelectedBorder);
         //Debug.Log($"CurPos-{curPos.x}:{curPos.y}");
         //Debug.Log(targetHex);
 

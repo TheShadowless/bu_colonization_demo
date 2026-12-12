@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4b5fad94210d84c97eed4a7492f7fc, type: 3}
   m_Name: 005_man_of_war
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
-  unitName: Man of War
+  unitName: "\u0E40\u0E23\u0E37\u0E2D\u0E23\u0E1A\u0E41\u0E19\u0E27\u0E1B\u0E23\u0E30\u0E08\u0E31\u0E0D\u0E1A\u0E32\u0E19"
   navalUnitType: 5
   strength: 24
   movePointMax: 6

@@ -50,7 +50,7 @@ public sealed class TownWorkshopSlot : MonoBehaviour, IDropHandler
 
         if (occupied && (draggedWorker != null || rejectedDrop))
         {
-            productionText.text = "Occupied · Move worker";
+            productionText.text = "มีคนงานแล้ว · ย้ายคนเดิมก่อน";
             return;
         }
 
@@ -59,7 +59,7 @@ public sealed class TownWorkshopSlot : MonoBehaviour, IDropHandler
             ? $"{recipe.InputPerBatch} {recipe.InputName} → 1 {recipe.OutputName}"
             : batches > 0
                 ? $"−{batches * recipe.InputPerBatch} {recipe.InputName}  ·  +{batches} {recipe.OutputName}"
-                : $"Needs {town.GetMissingWorkshopInput(recipeIndex)} more {recipe.InputName}";
+                : $"ขาด{recipe.InputName}อีก {town.GetMissingWorkshopInput(recipeIndex)}";
     }
 
     public void PreviewDrop(Town town, LandUnit worker)

@@ -65,10 +65,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MAP
+  m_text: "\u0E41\u0E1C\u0E19\u0E17\u0E35\u0E48"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -95,9 +95,9 @@ MonoBehaviour:
   m_fontSize: 27
   m_fontSizeBase: 27
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16.74
+  m_fontSizeMax: 27
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -279,10 +279,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Explore the coast, found a colony and trade with Europe.
+  m_text: "\u0E2A\u0E33\u0E23\u0E27\u0E08\u0E0A\u0E32\u0E22\u0E1D\u0E31\u0E48\u0E07
+    \u0E15\u0E31\u0E49\u0E07\u0E2D\u0E32\u0E13\u0E32\u0E19\u0E34\u0E04\u0E21 \u0E41\u0E25\u0E30\u0E04\u0E49\u0E32\u0E02\u0E32\u0E22\u0E01\u0E31\u0E1A\u0E22\u0E38\u0E42\u0E23\u0E1B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -309,9 +310,9 @@ MonoBehaviour:
   m_fontSize: 27
   m_fontSizeBase: 27
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16.74
+  m_fontSizeMax: 27
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -497,29 +498,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Drag goods
-
-    Move cargo between stock and ship
-
-
-    Right click a
-    passenger
-
-    Mark for boarding
-
-
-    Backspace
-
-    End the turn
-
-
-    Esc
-
-    Return
-    to the previous screen'
+  m_text: "\u0E25\u0E32\u0E01\u0E2A\u0E34\u0E19\u0E04\u0E49\u0E32\n\u0E02\u0E19\u0E02\u0E2D\u0E07\u0E23\u0E30\u0E2B\u0E27\u0E48\u0E32\u0E07\u0E04\u0E25\u0E31\u0E07\u0E01\u0E31\u0E1A\u0E40\u0E23\u0E37\u0E2D\n\n\u0E04\u0E25\u0E34\u0E01\u0E02\u0E27\u0E32\u0E17\u0E35\u0E48\u0E1C\u0E39\u0E49\u0E42\u0E14\u0E22\u0E2A\u0E32\u0E23\n\u0E2A\u0E31\u0E48\u0E07\u0E02\u0E36\u0E49\u0E19\u0E40\u0E23\u0E37\u0E2D\n\nBackspace\n\u0E08\u0E1A\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19\n\nEsc\n\u0E01\u0E25\u0E31\u0E1A\u0E2B\u0E19\u0E49\u0E32\u0E01\u0E48\u0E2D\u0E19\u0E2B\u0E19\u0E49\u0E32"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -546,9 +528,9 @@ MonoBehaviour:
   m_fontSize: 22
   m_fontSizeBase: 22
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 13.64
+  m_fontSizeMax: 22
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -863,10 +845,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: HOW TO PLAY
+  m_text: "\u0E27\u0E34\u0E18\u0E35\u0E40\u0E25\u0E48\u0E19"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -893,9 +875,9 @@ MonoBehaviour:
   m_fontSize: 49
   m_fontSizeBase: 49
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 30.380001
+  m_fontSizeMax: 49
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1076,10 +1058,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TRADE & TURNS
+  m_text: "\u0E01\u0E32\u0E23\u0E04\u0E49\u0E32\u0E41\u0E25\u0E30\u0E40\u0E17\u0E34\u0E23\u0E4C\u0E19"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1106,9 +1088,9 @@ MonoBehaviour:
   m_fontSize: 27
   m_fontSizeBase: 27
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16.74
+  m_fontSizeMax: 27
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1213,28 +1195,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'P
-
-    Clear a forest
-
-
-    B
-
-    Found a colony
-
-
-    Enter
-
-    Open
-    the town
-
-
-    Drag a worker
-
-    Assign to a hex or workshop'
+  m_text: "P\n\u0E16\u0E32\u0E07\u0E1B\u0E48\u0E32\n\nB\n\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E2D\u0E32\u0E13\u0E32\u0E19\u0E34\u0E04\u0E21\n\nEnter\n\u0E40\u0E1B\u0E34\u0E14\u0E2B\u0E19\u0E49\u0E32\u0E40\u0E21\u0E37\u0E2D\u0E07\n\n\u0E25\u0E32\u0E01\u0E04\u0E19\u0E07\u0E32\u0E19\n\u0E2A\u0E48\u0E07\u0E25\u0E07\u0E1E\u0E37\u0E49\u0E19\u0E17\u0E35\u0E48\u0E2B\u0E23\u0E37\u0E2D\u0E42\u0E23\u0E07\u0E07\u0E32\u0E19"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1261,9 +1225,9 @@ MonoBehaviour:
   m_fontSize: 22
   m_fontSizeBase: 22
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 13.64
+  m_fontSizeMax: 22
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1499,28 +1463,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'WASD / arrows
-
-    Pan the map
-
-
-    Scroll or Z / X
-
-    Zoom
-
-
-    Left
-    click / Tab
-
-    Select a unit
-
-
-    Right click
-
-    Move to a hex'
+  m_text: "WASD / \u0E1B\u0E38\u0E48\u0E21\u0E25\u0E39\u0E01\u0E28\u0E23\n\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E41\u0E1C\u0E19\u0E17\u0E35\u0E48\n\n\u0E25\u0E49\u0E2D\u0E40\u0E21\u0E32\u0E2A\u0E4C
+    \u0E2B\u0E23\u0E37\u0E2D Z / X\n\u0E22\u0E48\u0E2D\u0E41\u0E25\u0E30\u0E02\u0E22\u0E32\u0E22\u0E20\u0E32\u0E1E\n\n\u0E04\u0E25\u0E34\u0E01\u0E0B\u0E49\u0E32\u0E22
+    / Tab\n\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E22\u0E39\u0E19\u0E34\u0E15\n\n\u0E04\u0E25\u0E34\u0E01\u0E02\u0E27\u0E32\n\u0E40\u0E14\u0E34\u0E19\u0E44\u0E1B\u0E0A\u0E48\u0E2D\u0E07\u0E2B\u0E01\u0E40\u0E2B\u0E25\u0E35\u0E48\u0E22\u0E21"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1547,9 +1495,9 @@ MonoBehaviour:
   m_fontSize: 22
   m_fontSizeBase: 22
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 13.64
+  m_fontSizeMax: 22
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1654,10 +1602,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: COLONY
+  m_text: "\u0E2D\u0E32\u0E13\u0E32\u0E19\u0E34\u0E04\u0E21"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1684,9 +1632,9 @@ MonoBehaviour:
   m_fontSize: 27
   m_fontSizeBase: 27
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16.74
+  m_fontSizeMax: 27
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -1791,10 +1739,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BACK
+  m_text: "\u0E22\u0E49\u0E2D\u0E19\u0E01\u0E25\u0E31\u0E1A"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
-  m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
+  m_sharedMaterial: {fileID: -8810563607847129357, guid: 3f54fa772cf7e984d8f8d9175f9f0842, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1821,9 +1769,9 @@ MonoBehaviour:
   m_fontSize: 27
   m_fontSizeBase: 27
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16.74
+  m_fontSizeMax: 27
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512

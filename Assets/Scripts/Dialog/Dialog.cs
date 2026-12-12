@@ -79,14 +79,14 @@ public class Dialog : MonoBehaviour
     {
         attackerFactionImage.sprite = attacker.Faction.ShieldIcon;
         if (attackerFactionText != null)
-            attackerFactionText.text = attacker.Faction.Nation.ToString();
+            attackerFactionText.text = attacker.Faction.DisplayName;
         attackerImage[0].sprite = attacker.UnitSprite.sprite;
         attackerNameText[0].text = attacker.UnitName;
         attackerStrText[0].text = attacker.Strength.ToString();
 
         defenderFactionImage.sprite = defender.Faction.ShieldIcon;
         if (defenderFactionText != null)
-            defenderFactionText.text = defender.Faction.Nation.ToString();
+            defenderFactionText.text = defender.Faction.DisplayName;
         defenderImage[0].sprite = defender.UnitSprite.sprite;
         defenderNameText[0].text = defender.UnitName;
         defenderStrText[0].text = defender.Strength.ToString();
@@ -96,8 +96,8 @@ public class Dialog : MonoBehaviour
     {
         if (notiText != null)
             notiText.text =
-                ($"<color=yellow>{winner.Faction.Nation} {winner.UnitName}</color> defeats " +
-                $"<color=yellow>{loser.Faction.Nation} {loser.UnitName}</color> ");
+                ($"<color=yellow>{winner.Faction.DisplayName} {winner.UnitName}</color> เอาชนะ " +
+                $"<color=yellow>{loser.Faction.DisplayName} {loser.UnitName}</color> ");
 
         if (btnYes != null)
             btnYes.gameObject.SetActive(false);
@@ -122,16 +122,16 @@ public class Dialog : MonoBehaviour
         {
             if (faction.IsEuropean)
                 notiText.text =
-                    ($"Greetings and welcome to <color=yellow>New {faction.Nation}</color>. " +
-                    $"We have justly claimed all of this land in the name of King of " +
-                    $"<color=yellow>{faction.Nation}</color>. Please do not interfere with us. " +
-                    $"We propose a <color=yellow>peace treaty</color>. Do you agree?");
+                    ($"ยินดีต้อนรับสู่อาณานิคมของ<color=yellow>{faction.DisplayName}</color> " +
+                    $"เราครอบครองดินแดนนี้ในพระนามของกษัตริย์" +
+                    $"<color=yellow>{faction.DisplayName}</color> โปรดเคารพเขตแดนของเรา " +
+                    $"เราขอเสนอ<color=yellow>สนธิสัญญาสันติภาพ</color> คุณยอมรับหรือไม่");
             else
                 notiText.text =
-                    ($"The <color=yellow>{faction.Nation}</color> tribe welcomes you." +
-                    $"To celebrate our friendship, we generously offer you " +
-                    $"the land you now occupy as a gift. Will you accept our treaty " +
-                    $"and live with us in peace as brothers?");
+                    ($"<color=yellow>{faction.DisplayName}</color> ยินดีต้อนรับ " +
+                    $"เพื่อแสดงมิตรภาพ เรายินดีแบ่งปัน" +
+                    $"พื้นที่ที่คุณอยู่ คุณจะยอมรับสนธิสัญญา" +
+                    $"และอยู่ร่วมกันอย่างสงบหรือไม่");
         }
 
         if (btnYes != null)
@@ -164,12 +164,12 @@ public class Dialog : MonoBehaviour
         {
             if (faction.IsEuropean)
                 notiText.text =
-                    ($"This means you are at war with <color=yellow>{faction.Nation}</color> already. " +
-                    $"See you on the battlefield!");
+                    ($"คุณเข้าสู่สงครามกับ<color=yellow>{faction.DisplayName}</color> แล้ว " +
+                    $"พบกันในสนามรบ");
             else
                 notiText.text =
-                    ($"My tribe, <color=yellow>{faction.Nation}</color> tribe will kill all of you. " +
-                    $"Prepare to Die!!!");
+                    ($"ชาว<color=yellow>{faction.DisplayName}</color> จะต่อสู้กับคุณ " +
+                    $"เตรียมรับศึกได้เลย");
         }
 
         if (btnYes != null)
@@ -191,15 +191,15 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                ($"We are currently at peace with <color=yellow>{faction.Nation}</color>. " +
-                $"Do you really want to attack?");
+                ($"ขณะนี้เราอยู่ในภาวะสันติภาพกับ<color=yellow>{faction.DisplayName}</color> " +
+                $"ต้องการเริ่มโจมตีและประกาศสงครามหรือไม่");
         }
 
         if (yesText != null)
-            yesText.text = ($"Yes, let's declare WAR on them!!!");
+            yesText.text = ($"ประกาศสงครามและโจมตี");
 
         if (noText != null)
-            noText.text = ($"No, call off the attack.");
+            noText.text = ($"ยกเลิกการโจมตี");
 
         if (btnYes != null)
             btnYes.gameObject.SetActive(true);
@@ -216,7 +216,7 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                ($"You are now at war with <color=yellow>{faction.Nation}</color>.");
+                ($"คุณประกาศสงครามกับ<color=yellow>{faction.DisplayName}</color>.");
         }
 
         if (btnYes != null)
@@ -232,9 +232,9 @@ public class Dialog : MonoBehaviour
     public void ShowMarketSummary(int increased, int decreased, string product, int bid, int ask)
     {
         if (notiText != null)
-            notiText.text = $"Europe market this turn\n{increased} rose  /  {decreased} fell\n" +
-                $"Largest change: <color=yellow>{product}</color>  ({bid} / {ask})\n" +
-                "Open Europe for all Sell / Buy prices.";
+            notiText.text = $"ตลาดยุโรปเทิร์นนี้\nราคาขึ้น {increased} ชนิด / ราคาลง {decreased} ชนิด\n" +
+                $"เปลี่ยนมากที่สุด <color=yellow>{product}</color>  ({bid} / {ask})\n" +
+                "เปิดท่าเรือยุโรปเพื่อดูราคาขาย / ซื้อทั้งหมด";
 
         if (btnYes != null)
             btnYes.gameObject.SetActive(false);
@@ -255,8 +255,8 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                $"Due to religious unrest, <color=yellow>{unitName}</color> wants to immigrate to the new world. " +
-                $"They are waiting at your Europe home port. Press <color=yellow>E</color>.";
+                $"เนื่องจากความขัดแย้งทางศาสนา <color=yellow>{unitName}</color> ต้องการย้ายมาโลกใหม่ " +
+                $"กำลังรอที่ท่าเรือยุโรป กดปุ่มยุโรปบนแถบด้านบน";
         }
 
         if (btnYes != null)
@@ -278,8 +278,8 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                "Press <color=yellow>Tab</color> until a passenger is selected. " +
-                "Right-click a reachable coastal land tile to go ashore.";
+                "กด <color=yellow>Tab</color> จนเลือกผู้โดยสารบนเรือ " +
+                "คลิกขวาที่ช่องชายฝั่งที่อยู่ติดกันเพื่อนำคนขึ้นบก";
         }
 
         if (btnYes != null)
@@ -299,8 +299,8 @@ public class Dialog : MonoBehaviour
         if (notiText != null)
         {
             notiText.text =
-                "Select your Pioneers and choose a site. Press <color=yellow>P</color> on forest, then end the turn to clear it. " +
-                "On clear ground, press <color=yellow>B</color> to start founding the colony.";
+                "เลือกนักบุกเบิกและทำเล กด <color=yellow>P</color> บนพื้นที่ป่า แล้วจบเทิร์นเพื่อถางป่า " +
+                "เมื่อพื้นที่โล่งแล้ว กด <color=yellow>B</color> เพื่อเริ่มสร้างอาณานิคม";
         }
 
         if (btnYes != null)

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
   m_Name: 02_Prairie
   m_EditorClassIdentifier: Assembly-CSharp::HexData
-  hexName: Prairie
+  hexName: "\u0E17\u0E38\u0E48\u0E07\u0E2B\u0E0D\u0E49\u0E32\u0E41\u0E1E\u0E23\u0E23\u0E35"
   type: 2
   terrainSprites:
   - {fileID: 21300000, guid: 1dafdf502ffa76b43b9124a3d43805c0, type: 3}

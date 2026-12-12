@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 2
   startAsk: 3
   id: 14
-  productName: Tools
+  productName: "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E21\u0E37\u0E2D"
   icons:
   - {fileID: 21300000, guid: e59ab9a3a02270247ba16e772a60b924, type: 3}

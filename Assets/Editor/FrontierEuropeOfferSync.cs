@@ -68,12 +68,12 @@ public static class FrontierEuropeOfferSync
                 var image = button.transform.Find("UnitImage")?.GetComponent<UnityEngine.UI.Image>();
                 if (nameText == null || priceText == null || image == null || icon == null)
                     throw new InvalidOperationException($"Incomplete offer visuals on {button.name}.");
-                if (nameText.text == label && priceText.text == price + " GOLD" && image.sprite == icon)
+                if (nameText.text == label && priceText.text == price + " ทอง" && image.sprite == icon)
                     continue;
 
                 Undo.RecordObjects(new UnityEngine.Object[] {nameText, priceText, image}, "Sync Europe offer");
                 nameText.text = label;
-                priceText.text = price + " GOLD";
+                priceText.text = price + " ทอง";
                 image.sprite = icon;
                 EditorUtility.SetDirty(nameText);
                 EditorUtility.SetDirty(priceText);

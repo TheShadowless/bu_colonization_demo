@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 11
   startAsk: 12
   id: 9
-  productName: Rum
+  productName: "\u0E40\u0E2B\u0E25\u0E49\u0E32\u0E23\u0E31\u0E21"
   icons:
   - {fileID: 21300000, guid: 6641f6850ca2cbd43b17107cb3e4023a, type: 3}

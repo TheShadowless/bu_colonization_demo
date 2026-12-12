@@ -31,8 +31,8 @@ public class Town : MonoBehaviour, IPointerClickHandler
 
     public static readonly WorkshopRecipe[] WorkshopRecipes =
     {
-        new WorkshopRecipe(6, 14, LandUnitType.Blacksmiths, "Ore", "Tools"),
-        new WorkshopRecipe(14, 15, LandUnitType.Gunsmiths, "Tools", "Muskets")
+        new WorkshopRecipe(6, 14, LandUnitType.Blacksmiths, "แร่เหล็ก", "เครื่องมือ"),
+        new WorkshopRecipe(14, 15, LandUnitType.Gunsmiths, "เครื่องมือ", "ปืน")
     };
 
     private readonly int[] lastProduction = new int[YieldRules.ProductCount];
@@ -95,7 +95,7 @@ public class Town : MonoBehaviour, IPointerClickHandler
         faction = fact;
         flagSprite.sprite = fact.FlagIcon;
         townSprite.sprite = fact.TownIcon;
-        townName = fact.Nation + (fact.IsEuropean ? " Colony " : " Village ") + (fact.Towns.Count + 1);
+        townName = fact.DisplayName + (fact.IsEuropean ? " อาณานิคม " : " หมู่บ้าน ") + (fact.Towns.Count + 1);
     }
 
     public void RecalculateProduction()

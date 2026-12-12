@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 11
   startAsk: 12
   id: 12
-  productName: Coats
+  productName: "\u0E40\u0E2A\u0E37\u0E49\u0E2D\u0E02\u0E19\u0E2A\u0E31\u0E15\u0E27\u0E4C"
   icons:
   - {fileID: 21300000, guid: d25af96e38bde6d42ae3303244dcc929, type: 3}

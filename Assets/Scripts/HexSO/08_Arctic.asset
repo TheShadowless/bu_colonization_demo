@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6e664f78db6cf4ea442f2a32ce0257, type: 3}
   m_Name: 08_Arctic
   m_EditorClassIdentifier: Assembly-CSharp::HexData
-  hexName: Arctic
+  hexName: "\u0E40\u0E02\u0E15\u0E02\u0E31\u0E49\u0E27\u0E42\u0E25\u0E01"
   type: 8
   terrainSprites:
   - {fileID: 21300000, guid: 92afd7de891b52a4191516149c943d3d, type: 3}
   forestSprites: []
   resourceYield: 0100000000000000000000000000000000000000000000000100000000000000
+  forestProducts: 0000000000000000
   moveCost: 1

@@ -15,6 +15,6 @@ MonoBehaviour:
   startBid: 11
   startAsk: 12
   id: 11
-  productName: Clothes
+  productName: "\u0E1C\u0E49\u0E32"
   icons:
   - {fileID: 21300000, guid: c3102730985ab6643aa364959ef26750, type: 3}

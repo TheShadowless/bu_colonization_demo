@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4b5fad94210d84c97eed4a7492f7fc, type: 3}
   m_Name: 001_Merchantman
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
-  unitName: Merchantman
+  unitName: "\u0E40\u0E23\u0E37\u0E2D\u0E1E\u0E32\u0E13\u0E34\u0E0A\u0E22\u0E4C"
   navalUnitType: 1
   strength: 6
   movePointMax: 5

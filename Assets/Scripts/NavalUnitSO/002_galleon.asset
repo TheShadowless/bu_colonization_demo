@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4b5fad94210d84c97eed4a7492f7fc, type: 3}
   m_Name: 002_galleon
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
-  unitName: Galleon
+  unitName: "\u0E40\u0E23\u0E37\u0E2D\u0E41\u0E01\u0E25\u0E40\u0E25\u0E35\u0E22\u0E19"
   navalUnitType: 2
   strength: 10
   movePointMax: 6

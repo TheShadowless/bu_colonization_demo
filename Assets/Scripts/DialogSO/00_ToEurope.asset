@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogData
   advisorSprite: {fileID: 0}
   dialogSprite: {fileID: 0}
-  question: We have reached the high seas, Your Excellency. Shall we sail for Europe?
+  question: "\u0E40\u0E23\u0E37\u0E2D\u0E21\u0E32\u0E16\u0E36\u0E07\u0E40\u0E02\u0E15\u0E17\u0E30\u0E40\u0E25\u0E2B\u0E25\u0E27\u0E07\u0E41\u0E25\u0E49\u0E27
+    \u0E15\u0E49\u0E2D\u0E07\u0E01\u0E32\u0E23\u0E2D\u0E2D\u0E01\u0E40\u0E14\u0E34\u0E19\u0E17\u0E32\u0E07\u0E44\u0E1B\u0E22\u0E38\u0E42\u0E23\u0E1B\u0E2B\u0E23\u0E37\u0E2D\u0E44\u0E21\u0E48"
   answers:
-  - Yes, steady as she goes.
-  - No, let us remain in these waters.
+  - "\u0E44\u0E1B\u0E22\u0E38\u0E42\u0E23\u0E1B"
+  - "\u0E2D\u0E22\u0E39\u0E48\u0E43\u0E19\u0E19\u0E48\u0E32\u0E19\u0E19\u0E49\u0E33\u0E19\u0E35\u0E49\u0E15\u0E48\u0E2D"

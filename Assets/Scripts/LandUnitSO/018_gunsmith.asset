@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21eff75f97387564db5a12136276f7c8, type: 3}
   m_Name: 018_gunsmith
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
-  unitName: Gunsmith
+  unitName: "\u0E0A\u0E48\u0E32\u0E07\u0E17\u0E33\u0E1B\u0E37\u0E19"
   landUnitType: 18
   strength: 1
   movePointMax: 3

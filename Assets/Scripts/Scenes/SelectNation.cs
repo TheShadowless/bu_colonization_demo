@@ -14,11 +14,10 @@ public class SelectNation : MonoBehaviour
     [SerializeField] private TMP_Text leaderName;
     [SerializeField] private Button[] nationButtons;
 
-    private static readonly string[] NationNames = { "England", "France", "Spain", "Netherlands", "Portugal" };
     private static readonly string[] LeaderNames = {
-        "Sir Francis Drake", "Samuel de Champlain", "Pedro Menéndez de Avilés", "Piet Heyn", "Duarte Coelho Pereira"
+        "เซอร์ฟรานซิส เดรก", "ซามูเอล เดอ ช็องแปลง", "เปโดร เมเนนเดซ เด อาบิเลส", "ปีต เฮย์น", "ดูอาร์เต โกเอลโย เปเรย์รา"
     };
-    private static readonly Color Selected = new Color32(65, 99, 103, 255);
+    private static readonly Color Selected = new Color32(37, 104, 96, 255);
     private static readonly Color Unselected = new Color32(22, 39, 49, 255);
 
     [SerializeField]
@@ -54,7 +53,7 @@ public class SelectNation : MonoBehaviour
         var faction = europeanFactions[index];
         leaderImage.sprite = faction.leaderSprite;
         flagImage.sprite = faction.flagIcon;
-        selectedLabel.text = NationNames[index].ToUpperInvariant();
+        selectedLabel.text = Faction.NameOf(faction.nation);
         leaderName.text = LeaderNames[index];
         for (int buttonIndex = 0; buttonIndex < nationButtons.Length; buttonIndex++)
             nationButtons[buttonIndex].targetGraphic.color = buttonIndex == index ? Selected : Unselected;

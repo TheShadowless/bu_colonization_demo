@@ -65,7 +65,7 @@ public class DialogManager : MonoBehaviour
     public void ToggleAiMoveDialog(bool flag)
     {
         if (flag)
-            dialogs[1].NotiText.text = ($"Year: {GameManager.instance.Year}\nAI is moving...");
+            dialogs[1].NotiText.text = ($"ปี {GameManager.instance.Year}\nฝ่ายอื่นกำลังเดิน...");
 
         dialogs[1].gameObject.SetActive(flag);
     }
@@ -157,8 +157,8 @@ public class DialogManager : MonoBehaviour
     public void ShowFirstKingQuestDialogText()
     {
         ToggleKingDialog(true);
-        string text = "Establish few colonies and sell these raw materials to our market: <color=yellow>Sugar</color>," +
-            " <color=yellow>Tobacco</color> and <color=yellow>Cotton</color>.";
+        string text = "จงตั้งอาณานิคมและส่งทรัพยากรเหล่านี้มาขายที่ยุโรป <color=#FFD48A>น้ำตาล</color>" +
+            " <color=#FFD48A>ยาสูบ</color> และ <color=#FFD48A>ฝ้าย</color>";
         dialogs[5].ShowNotiText(text);
     }
     #endregion
@@ -172,22 +172,22 @@ public class DialogManager : MonoBehaviour
     public void ShowColonyClearLandText()
     {
         ToggleColonyDialog(true);
-        string text = "You must build a settlement on cleared land or hill, not forest or mountain. Press <color=yellow>P</color> to clear forest.";
+        string text = "สร้างเมืองได้บนพื้นที่โล่งหรือเนินเขา หากมีป่าให้กด <color=#FFD48A>P</color> เพื่อถางก่อน ส่วนภูเขาสร้างเมืองไม่ได้";
         dialogs[6].ShowNotiText(text);
     }
 
     public void ShowColonyNotEnoughToolsText(int n)
     {
         ToggleColonyDialog(true);
-        string text = $"You don't have enough tools. This unit currently has only <color=yellow>{n}</color> tools." +
-            $"You must have at least 20 tools. Buy more tools from Europe or get it from Blacksmith's house";
+        string text = $"เครื่องมือไม่พอ ยูนิตนี้มีเครื่องมือ <color=#FFD48A>{n}</color> ชิ้น " +
+            $"ต้องมีอย่างน้อย 20 ชิ้น ซื้อเพิ่มจากยุโรปหรือผลิตที่โรงตีเหล็ก";
         dialogs[6].ShowNotiText(text);
     }
 
     public void ShowColonyHasOtherTownAround()
     {
         ToggleColonyDialog(true);
-        string text = $"You can't build a settlement next to another settlement or village.";
+        string text = $"ตั้งเมืองติดกับเมืองหรือหมู่บ้านอื่นไม่ได้";
         dialogs[6].ShowNotiText(text);
     }
 
