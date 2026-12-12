@@ -29,7 +29,8 @@ public class EuropeManager : MonoBehaviour
     private List<LandUnit> landUnitsInEurope = new List<LandUnit>(); //people waiting at the port
     public List<LandUnit> LandUnitsInEurope { get { return landUnitsInEurope; } set { landUnitsInEurope = value; } }
 
-    private int normalStock = 500;
+    private const int NormalStock = 500;
+    private const int StockPerPriceStep = 100;
 
     public static EuropeManager instance;
 
@@ -59,7 +60,7 @@ public class EuropeManager : MonoBehaviour
             europeStocks[i] =
                 new EUStock(i,
                 gameMgr.ProductData[i].startBid, gameMgr.ProductData[i].startAsk,
-                normalStock);
+                NormalStock);
         }
     }
 
@@ -146,22 +147,18 @@ public class EuropeManager : MonoBehaviour
         shipsReachEurope.Clear();
     }
 
-    public void UpdateEuropePrice(int i)
+    public int UpdateEuropePrice(int i)
     {
-        int diffStock = europeStocks[i].Quantity - normalStock;
-        //Debug.Log($"Diff Stock-{i} = {diffStock}");
-
-        int diffPrice = diffStock / -100;
-        //Debug.Log($"Diff Price-{i} = {diffPrice}");
-
         var stock = europeStocks[i];
+        var product = GameManager.instance.ProductData[i];
+        int adjustment = (NormalStock - stock.Quantity) / StockPerPriceStep;
         int previousBid = stock.BidPrice;
         int previousAsk = stock.AskPrice;
-        stock.UpdatePrice(diffPrice);
-        if (stock.BidPrice == previousBid && stock.AskPrice == previousAsk) return;
-
-        UIManager.instance.RefreshEuropePrice(i);
-        DialogManager.instance.PriceChangeNotification(i, previousBid, previousAsk, stock.BidPrice, stock.AskPrice);
+        stock.SetPrices(product.startBid + adjustment, product.startAsk + adjustment);
+        int change = stock.AskPrice - previousAsk;
+        if (change == 0) change = stock.BidPrice - previousBid;
+        if (change != 0) UIManager.instance.RefreshEuropePrice(i);
+        return change;
     }
 
     public void AllowToGoToNewWorld(NavalUnit ship)
@@ -199,11 +196,26 @@ public class EuropeManager : MonoBehaviour
 
     public void ConsumeEUStock()
     {
+        int increased = 0;
+        int decreased = 0;
+        int largestChange = 0;
+        int largestChangeProduct = -1;
         for (int i = 0; i < europeStocks.Length; i++)
         {
-            europeStocks[i].UpdateQuantity(Random.Range(-1, -25));
-            UpdateEuropePrice(i);
+            europeStocks[i].UpdateQuantity(-Random.Range(1, 26));
+            int change = UpdateEuropePrice(i);
+            if (change > 0) increased++;
+            if (change < 0) decreased++;
+            if (Mathf.Abs(change) <= Mathf.Abs(largestChange)) continue;
+            largestChange = change;
+            largestChangeProduct = i;
         }
+
+        if (largestChangeProduct < 0) return;
+
+        string product = GameManager.instance.ProductData[largestChangeProduct].productName;
+        var stock = europeStocks[largestChangeProduct];
+        DialogManager.instance.ShowMarketSummary(increased, decreased, product, stock.BidPrice, stock.AskPrice);
     }
 
     public void RandomImmigrantsToNewWorld()

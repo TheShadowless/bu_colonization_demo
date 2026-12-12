@@ -68,10 +68,11 @@ public class CargoSlot : MonoBehaviour, IDropHandler
 
         if (stockDrag.Cargo == null || stockDrag.Cargo.Quantity <= 0) return;
         int requested = stockDrag.Cargo.Quantity;
+        int askPrice = 0;
         if (uiMgr.InEurope)
         {
-            int ask = Mathf.Max(1, EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice);
-            requested = Mathf.Min(requested, gameMgr.PlayerFaction.Money / ask);
+            askPrice = EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice;
+            requested = Mathf.Min(requested, gameMgr.PlayerFaction.Money / askPrice);
         }
         if (requested <= 0) return;
         int cargoLeft = ship.AddCargo(holdId, new Cargo(stockDrag.Cargo.ProductID, requested));
@@ -82,8 +83,7 @@ public class CargoSlot : MonoBehaviour, IDropHandler
         {
             uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlotsEurope);
             //Buy from market
-            gameMgr.PlayerFaction.Money -=
-                accepted * EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice;
+            gameMgr.PlayerFaction.Money -= accepted * askPrice;
 
             uiMgr.UpdateMoneyEuropeText();
 

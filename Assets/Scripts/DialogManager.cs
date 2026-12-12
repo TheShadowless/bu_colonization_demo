@@ -204,12 +204,10 @@ public class DialogManager : MonoBehaviour
         dialogs[7].gameObject.SetActive(flag);
     }
 
-    public void PriceChangeNotification(int id, int previousBid, int previousAsk, int newBid, int newAsk)
+    public void ShowMarketSummary(int increased, int decreased, string product, int bid, int ask)
     {
-        dialogs[7].gameObject.SetActive(true);
-
-        string product = GameManager.instance.ProductData[id].productName;
-        dialogs[7].PriceInEuropeChange(product, previousBid, previousAsk, newBid, newAsk);
+        ToggleTradeDialog(true);
+        dialogs[7].ShowMarketSummary(increased, decreased, product, bid, ask);
     }
     #endregion
 

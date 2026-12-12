@@ -50,6 +50,7 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         unitImage.raycastTarget = false;
+        UIManager.instance.PreviewWorkshopDrop(landUnit);
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -64,6 +65,7 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         transform.SetParent(iconParent);
         UpdateWorkplaceLayout();
         unitImage.raycastTarget = true;
+        UIManager.instance.PreviewWorkshopDrop(null);
     }
 
     private void UpdateWorkplaceLayout()

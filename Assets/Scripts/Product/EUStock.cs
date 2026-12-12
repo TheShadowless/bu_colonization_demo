@@ -26,19 +26,10 @@ public class EUStock
         quantity = q;
     }
 
-    public void UpdatePrice(int increment)
+    public void SetPrices(int bid, int ask)
     {
-        bidPrice += increment;
-        if (bidPrice < 0)
-            bidPrice = 0;
-        else if (bidPrice > 19)
-            bidPrice = 19;
-
-        askPrice += increment;
-        if (askPrice < 0)
-            askPrice = 0;
-        else if (askPrice > 20)
-            askPrice = 20;
+        askPrice = Mathf.Clamp(ask, 1, 20);
+        bidPrice = Mathf.Clamp(bid, 0, askPrice - 1);
     }
 
     public void UpdateQuantity(int increment)

@@ -234,14 +234,12 @@ public class Dialog : MonoBehaviour
             btnOkay.gameObject.SetActive(true);
     }
 
-    public void PriceInEuropeChange(string productName, int previousBid, int previousAsk, int newBid, int newAsk)
+    public void ShowMarketSummary(int increased, int decreased, string product, int bid, int ask)
     {
         if (notiText != null)
-        {
-            notiText.text = 
-                $"<color=yellow>{productName}</color> prices changed in Europe.\n" +
-                $"Sell (Bid) {previousBid} → {newBid}     Buy (Ask) {previousAsk} → {newAsk}";
-        }
+            notiText.text = $"Europe market this turn\n{increased} rose  /  {decreased} fell\n" +
+                $"Largest change: <color=yellow>{product}</color>  ({bid} / {ask})\n" +
+                "Open Europe for all Sell / Buy prices.";
 
         if (btnYes != null)
             btnYes.gameObject.SetActive(false);

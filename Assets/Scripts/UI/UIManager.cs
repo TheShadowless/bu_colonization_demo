@@ -298,6 +298,13 @@ public class UIManager : MonoBehaviour
         foreach (var slot in workshopSlots) slot.Refresh(town);
     }
 
+    public void PreviewWorkshopDrop(LandUnit worker)
+    {
+        var town = GameManager.instance.CurTown;
+        if (!IsTownOpen || town == null) return;
+        foreach (var slot in workshopSlots) slot.PreviewDrop(town, worker);
+    }
+
     public void RefreshEuropePrice(int productId)
     {
         if (inEurope && productId >= 0 && productId < stockSlotsEurope.Length)

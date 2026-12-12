@@ -140,10 +140,20 @@ public class Town : MonoBehaviour, IPointerClickHandler
         var worker = GetWorkshopWorker(index);
         if (worker == null) return 0;
         var recipe = WorkshopRecipes[index];
-        int harvested = recipe.Input < fieldYieldThisTurn.Length ? fieldYieldThisTurn[recipe.Input] : 0;
-        int available = warehouse[recipe.Input] + harvested;
         int capacity = worker.LandUnitType == recipe.Specialist ? 2 : 1;
-        return Mathf.Clamp(available / recipe.InputPerBatch, 0, capacity);
+        return Mathf.Clamp(GetAvailableWorkshopInput(recipe) / recipe.InputPerBatch, 0, capacity);
+    }
+
+    public int GetMissingWorkshopInput(int index)
+    {
+        var recipe = WorkshopRecipes[index];
+        return Mathf.Max(0, recipe.InputPerBatch - GetAvailableWorkshopInput(recipe));
+    }
+
+    private int GetAvailableWorkshopInput(WorkshopRecipe recipe)
+    {
+        int harvested = recipe.Input < fieldYieldThisTurn.Length ? fieldYieldThisTurn[recipe.Input] : 0;
+        return warehouse[recipe.Input] + harvested;
     }
 
     private void ApplyWorkshopYields()
