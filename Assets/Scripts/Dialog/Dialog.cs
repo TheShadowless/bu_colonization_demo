@@ -36,6 +36,9 @@ public class Dialog : MonoBehaviour
     private Image attackerFactionImage;
 
     [SerializeField]
+    private TMP_Text attackerFactionText;
+
+    [SerializeField]
     private Image[] attackerImage;
 
     [SerializeField]
@@ -47,6 +50,9 @@ public class Dialog : MonoBehaviour
     //Defender
     [SerializeField]
     private Image defenderFactionImage;
+
+    [SerializeField]
+    private TMP_Text defenderFactionText;
 
     [SerializeField]
     private Image[] defenderImage;
@@ -71,13 +77,16 @@ public class Dialog : MonoBehaviour
 
     public void DialogCombatAnalysisInit(Unit attacker, Unit defender)
     {
-        //Debug.Log(attackerFactionImage);
         attackerFactionImage.sprite = attacker.Faction.ShieldIcon;
+        if (attackerFactionText != null)
+            attackerFactionText.text = attacker.Faction.Nation.ToString();
         attackerImage[0].sprite = attacker.UnitSprite.sprite;
         attackerNameText[0].text = attacker.UnitName;
         attackerStrText[0].text = attacker.Strength.ToString();
 
         defenderFactionImage.sprite = defender.Faction.ShieldIcon;
+        if (defenderFactionText != null)
+            defenderFactionText.text = defender.Faction.Nation.ToString();
         defenderImage[0].sprite = defender.UnitSprite.sprite;
         defenderNameText[0].text = defender.UnitName;
         defenderStrText[0].text = defender.Strength.ToString();

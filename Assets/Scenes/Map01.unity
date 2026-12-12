@@ -15896,6 +15896,7 @@ MonoBehaviour:
   okayText: {fileID: 0}
   charImage: {fileID: 0}
   attackerFactionImage: {fileID: 721981199}
+  attackerFactionText: {fileID: 1708575349}
   attackerImage:
   - {fileID: 1860173163}
   - {fileID: 771148853}
@@ -15909,6 +15910,7 @@ MonoBehaviour:
   - {fileID: 1224613587}
   - {fileID: 1844440754}
   defenderFactionImage: {fileID: 1823529377}
+  defenderFactionText: {fileID: 1296425242}
   defenderImage:
   - {fileID: 1044724704}
   - {fileID: 332593896}
@@ -41267,7 +41269,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: Defender
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
   m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
@@ -41297,9 +41299,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -54089,7 +54091,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Text
+  m_text: Attacker
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
   m_sharedMaterial: {fileID: 2652546319420345968, guid: 2782436734ce7f34391215342dd5c9cb, type: 2}
@@ -54119,9 +54121,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
