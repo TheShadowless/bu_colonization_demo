@@ -15,9 +15,11 @@ public sealed class TownWarehouseLayout : MonoBehaviour
     private RectLayout[] originalCells;
     private RectLayout[] originalNames;
     private RectLayout[] originalQuantities;
+    private RectLayout[] originalTurnChanges;
     private TMP_Text[] names;
     private float[] nameSizes;
     private float[] quantitySizes;
+    private float[] turnChangeSizes;
     private bool isCompact;
 
     private readonly struct RectLayout
@@ -48,21 +50,26 @@ public sealed class TownWarehouseLayout : MonoBehaviour
         originalCells = new RectLayout[cells.Length];
         originalNames = new RectLayout[cells.Length];
         originalQuantities = new RectLayout[cells.Length];
+        originalTurnChanges = new RectLayout[cells.Length];
         names = new TMP_Text[cells.Length];
         nameSizes = new float[cells.Length];
         quantitySizes = new float[cells.Length];
+        turnChangeSizes = new float[cells.Length];
 
         for (int i = 0; i < cells.Length; i++)
         {
             var stock = cells[i];
             foreach (var text in stock.GetComponentsInChildren<TMP_Text>(true))
-                if (text != stock.StockText) names[i] = text;
+                if (text != stock.StockText && text != stock.TurnChangeText) names[i] = text;
 
             originalCells[i] = new RectLayout((RectTransform)stock.transform);
             originalNames[i] = new RectLayout(names[i].rectTransform);
             originalQuantities[i] = new RectLayout(stock.StockText.rectTransform);
             nameSizes[i] = names[i].fontSize;
             quantitySizes[i] = stock.StockText.fontSize;
+            if (stock.TurnChangeText == null) continue;
+            originalTurnChanges[i] = new RectLayout(stock.TurnChangeText.rectTransform);
+            turnChangeSizes[i] = stock.TurnChangeText.fontSize;
         }
     }
 
@@ -95,12 +102,20 @@ public sealed class TownWarehouseLayout : MonoBehaviour
         {
             var cell = (RectTransform)cells[i].transform;
             var quantity = cells[i].StockText;
+            var turnChange = cells[i].TurnChangeText;
             var name = names[i];
             originalCells[i].Restore(cell);
             originalNames[i].Restore(name.rectTransform);
             originalQuantities[i].Restore(quantity.rectTransform);
             name.fontSize = compact ? 24f : nameSizes[i];
             quantity.fontSize = compact ? 22f : quantitySizes[i];
+            if (turnChange != null)
+            {
+                originalTurnChanges[i].Restore(turnChange.rectTransform);
+                turnChange.fontSize = compact ? 21f : turnChangeSizes[i];
+                turnChange.fontSizeMax = turnChange.fontSize;
+                quantity.fontSizeMax = quantity.fontSize;
+            }
             if (!compact) continue;
 
             cell.sizeDelta = new Vector2(width, 64f);
@@ -108,7 +123,11 @@ public sealed class TownWarehouseLayout : MonoBehaviour
             name.rectTransform.anchoredPosition = new Vector2(58f, -1f);
             name.rectTransform.sizeDelta = new Vector2(width - 65f, 34f);
             quantity.rectTransform.anchoredPosition = new Vector2(58f, -29f);
-            quantity.rectTransform.sizeDelta = new Vector2(width - 65f, 33f);
+            quantity.rectTransform.sizeDelta = new Vector2(turnChange == null ? width - 65f : 78f, 33f);
+            if (turnChange == null) continue;
+
+            turnChange.rectTransform.anchoredPosition = new Vector2(141f, -29f);
+            turnChange.rectTransform.sizeDelta = new Vector2(width - 148f, 33f);
         }
     }
 }

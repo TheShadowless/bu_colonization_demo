@@ -58,7 +58,7 @@ public sealed class TownWorkshopSlot : MonoBehaviour, IDropHandler
         productionText.text = worker == null
             ? $"{recipe.InputPerBatch} {recipe.InputName} → 1 {recipe.OutputName}"
             : batches > 0
-                ? $"-{batches * recipe.InputPerBatch} {recipe.InputName} / +{batches} {recipe.OutputName}"
+                ? $"−{batches * recipe.InputPerBatch} {recipe.InputName}  ·  +{batches} {recipe.OutputName}"
                 : $"Needs {town.GetMissingWorkshopInput(recipeIndex)} more {recipe.InputName}";
     }
 

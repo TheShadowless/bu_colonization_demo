@@ -19,6 +19,12 @@ public class StockSlot : MonoBehaviour, IDropHandler
     [SerializeField]
     private TMP_Text stockText;
     public TMP_Text StockText { get { return stockText; } set { stockText = value; } }
+    [SerializeField] private TMP_Text turnChangeText;
+    public TMP_Text TurnChangeText => turnChangeText;
+
+    private static readonly Color SurplusColor = new Color32(161, 219, 184, 255);
+    private static readonly Color ConsumptionColor = new Color32(255, 184, 161, 255);
+    private static readonly Color NoChangeColor = new Color32(170, 187, 194, 255);
 
     [SerializeField]
     private Image image;
@@ -120,7 +126,18 @@ public class StockSlot : MonoBehaviour, IDropHandler
     public void UpdateStockText()
     {
         if (town == null) return;
-        stockText.text = town.Warehouse[productId] + " (" + town.TotalYieldThisTurn[productId].ToString("+0;-0;0") + ")";
+        int stored = town.Warehouse[productId];
+        int change = town.TotalYieldThisTurn[productId];
+        string perTurn = change.ToString("+0;-0;0");
+        if (turnChangeText == null)
+        {
+            stockText.text = $"{stored} ({perTurn})";
+            return;
+        }
+
+        stockText.text = stored.ToString();
+        turnChangeText.text = change == 0 ? "—" : perTurn;
+        turnChangeText.color = change > 0 ? SurplusColor : change < 0 ? ConsumptionColor : NoChangeColor;
     }
 
     public void UpdateQuantityStock(int n)
