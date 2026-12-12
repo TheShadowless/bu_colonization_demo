@@ -123,11 +123,13 @@ public class StockSlot : MonoBehaviour, IDropHandler
         }
     }
 
-    public void UpdateStockText()
+    public void UpdateStockText(bool showLastTurn = false)
     {
         if (town == null) return;
         int stored = town.Warehouse[productId];
-        int change = town.TotalYieldThisTurn[productId];
+        int change = showLastTurn && town.HasCompletedProduction
+            ? town.GetLastProductionChange(productId)
+            : town.TotalYieldThisTurn[productId];
         string perTurn = change.ToString("+0;-0;0");
         if (turnChangeText == null)
         {

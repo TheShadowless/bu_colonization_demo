@@ -23,6 +23,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject blockImage;
     [SerializeField] private GameObject professionPanel;
     [SerializeField] private TMP_Text labelQuestionText;
+    [SerializeField] private TMP_Text professionContextText;
+    private UnitDrag pendingWorker;
     [SerializeField] private TMP_Text[] btnYieldTexts;
     [SerializeField] private Button[] professionButtons;
     [SerializeField] private Image[] professionImages;
@@ -32,6 +34,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text townNameText;
     [SerializeField] private TMP_Text infoText;
     [SerializeField] private TMP_Text[] warehouseTexts;
+    [SerializeField] private TMP_Text warehouseTitle;
+    [SerializeField] private Button warehouseViewButton;
+    [SerializeField] private TMP_Text warehouseViewButtonText;
+    private bool showLastProduction;
     [SerializeField] private Image[] portImages;
     [SerializeField] private TMP_Text portText;
     [SerializeField]
@@ -148,6 +154,8 @@ public class UIManager : MonoBehaviour
     {
         instance = this;
         workshopSlots = townPanel.GetComponentsInChildren<TownWorkshopSlot>(true);
+        if (warehouseViewButton != null)
+            warehouseViewButton.onClick.AddListener(ToggleWarehouseView);
     }
 
     private void Update()
@@ -259,6 +267,7 @@ public class UIManager : MonoBehaviour
     public void SetupCurrentTown(Hex curHex, Hex[] aroundHexes)
     {
         CloseProfession();
+        showLastProduction = false;
         SetupHexSlots(curHex, aroundHexes);
         CheckShipArriveWithPassenger(curHex);
         RebuildWorkerIcons();
@@ -289,12 +298,32 @@ public class UIManager : MonoBehaviour
 
     public void RefreshWarehouse(Town town)
     {
+        bool history = showLastProduction && town.HasCompletedProduction;
         if (warehouseTexts != null)
             for (int i = 0; i < warehouseTexts.Length && i < YieldRules.ProductCount; i++)
                 if (warehouseTexts[i] != null)
-                    warehouseTexts[i].text = town.Warehouse[i] + "  (" + town.TotalYieldThisTurn[i].ToString("+0;-0;0") + ")";
-        if (stockSlots != null) foreach (var stock in stockSlots) if (stock != null) stock.UpdateStockText();
+                {
+                    int change = history ? town.GetLastProductionChange(i) : town.TotalYieldThisTurn[i];
+                    warehouseTexts[i].text = town.Warehouse[i] + "  (" + change.ToString("+0;-0;0") + ")";
+                }
+        if (stockSlots != null)
+            foreach (var stock in stockSlots)
+                if (stock != null) stock.UpdateStockText(history);
+
+        if (warehouseTitle != null)
+            warehouseTitle.text = history ? "WAREHOUSE  /  STOCK AND LAST TURN" : "WAREHOUSE  /  STOCK AND FORECAST";
+        if (warehouseViewButton != null) warehouseViewButton.interactable = town.HasCompletedProduction;
+        if (warehouseViewButtonText != null)
+            warehouseViewButtonText.text = history ? "SHOW FORECAST" : "SHOW LAST TURN";
         RefreshWorkshops();
+    }
+
+    private void ToggleWarehouseView()
+    {
+        var town = GameManager.instance.CurTown;
+        if (!IsTownOpen || IsProfessionOpen || town == null || !town.HasCompletedProduction) return;
+        showLastProduction = !showLastProduction;
+        RefreshWarehouse(town);
     }
 
     private void RefreshWorkshops()
@@ -348,50 +377,75 @@ public class UIManager : MonoBehaviour
         foodIconList.Clear();
     }
 
-    public void SelectProfession(TerrainSlot slot)
+    public void SelectProfession(TerrainSlot slot, UnitDrag drag)
     {
-        if (slot == null || slot.Hex == null || slot.Hex.Labor == null) return;
+        if (IsProfessionOpen || slot == null || !slot.CanAssign(drag)) return;
+
         currentSlot = slot;
-        labelQuestionText.text = "Choose work for " + slot.Hex.Labor.UnitName;
-        for (int i = 0; i < 8; i++)
+        pendingWorker = drag;
+        var worker = drag.LandUnit;
+        var products = GameManager.instance.ProductData;
+        labelQuestionText.text = "Choose work for " + worker.UnitName;
+
+        if (professionContextText != null)
         {
-            int amount = slot.NormalYield[i];
-            string role = i == 0 && slot.Hex.HexType == HexType.Ocean ? "Fisherman" : Professions[i];
-            btnYieldTexts[i].text = role + "\n" + amount + " " + GameManager.instance.ProductData[i].productName + " / turn";
-            professionButtons[i].interactable = amount > 0;
-            professionImages[i].sprite = GameManager.instance.ProductData[i].IconFor(slot.Hex);
+            string terrain = TerrainName(slot.Hex);
+            var previous = drag.AssignedTerrain != null ? drag.AssignedTerrain.Hex : null;
+            if (previous != null && previous.Labor == worker && previous.YieldID >= 0 &&
+                previous.YieldID < YieldRules.RawProductCount)
+            {
+                int id = previous.YieldID;
+                int currentYield = YieldRules.FieldYield(previous, id, worker);
+                professionContextText.text = $"{terrain}  |  Current work: {currentYield} {products[id].productName} / turn on {TerrainName(previous)}";
+            }
+            else
+            {
+                string instruction = worker.UnitStatus == UnitStatus.WorkInTown
+                    ? "Selecting a resource moves this worker out of the workshop."
+                    : "Choose a resource to produce each turn.";
+                professionContextText.text = $"{terrain}  |  {instruction}";
+            }
         }
+
+        for (int i = 0; i < YieldRules.RawProductCount; i++)
+        {
+            int baseline = YieldRules.NormalYield(slot.Hex, i);
+            int amount = YieldRules.FieldYield(slot.Hex, i, worker);
+            string role = i == 0 && slot.Hex.HexType == HexType.Ocean ? "Fisherman" : Professions[i];
+            string yieldLine = amount > 0 ? $"{amount} {products[i].productName} / turn" : "Unavailable here";
+            if (amount > baseline) yieldLine += $"  <color=#A1DBB8>(base {baseline} x2)</color>";
+            btnYieldTexts[i].text = $"{role}\n{yieldLine}";
+            bool available = amount > 0;
+            btnYieldTexts[i].color = available ? new Color32(244, 235, 218, 255) : new Color32(163, 180, 181, 255);
+            professionButtons[i].interactable = available;
+            professionImages[i].color = available ? Color.white : new Color(1f, 1f, 1f, .48f);
+            professionImages[i].sprite = products[i].IconFor(slot.Hex);
+        }
+
         blockImage.SetActive(true);
         professionPanel.SetActive(true);
     }
 
+    private static string TerrainName(Hex hex) =>
+        string.IsNullOrWhiteSpace(hex.HexName) ? hex.HexType.ToString() : hex.HexName;
+
     public void SelectYield(int id)
     {
-        if (currentSlot == null || id < 0 || id >= 8 || currentSlot.NormalYield[id] <= 0) return;
-        currentSlot.SelectYield(id);
-        CloseProfession();
-    }
+        if (currentSlot == null || !currentSlot.TryAssignYield(pendingWorker, id)) return;
 
-    public void CancelProfession()
-    {
-        bool rebuild = false;
-        if (currentSlot != null && currentSlot.Hex != null &&
-            currentSlot.Hex.YieldID == -1 && currentSlot.Hex.Labor != null)
-        {
-            currentSlot.Hex.Labor.UnitStatus = UnitStatus.None;
-            currentSlot.Hex.Labor = null;
-            rebuild = true;
-        }
         CloseProfession();
-        if (rebuild) RebuildWorkerIcons();
+        RebuildWorkerIcons();
         RefreshProduction();
     }
+
+    public void CancelProfession() => CloseProfession();
 
     private void CloseProfession()
     {
         if (blockImage != null) blockImage.SetActive(false);
         if (professionPanel != null) professionPanel.SetActive(false);
         currentSlot = null;
+        pendingWorker = null;
     }
 
     private void RefreshPort()
@@ -425,35 +479,6 @@ public class UIManager : MonoBehaviour
             {
                 terrainSlot.AdjustActualYield();
             }
-        }
-    }
-    public void UpdateLabelQuestionText()
-    {
-        if (currentSlot == null)
-            return;
-
-        string s = string.Format("Select a profession for {0}", currentSlot.Hex.Labor.UnitName);
-        labelQuestionText.text = s;
-    }
-    public void UpdateButtonTextsYield()
-    {
-        if (currentSlot == null)
-            return;
-
-        for (int i = 0; i < btnYieldTexts.Length; i++)
-        {
-            int id = GameManager.instance.GetIfProductIDDoubledFromExpert(currentSlot.Hex);
-            int n = 0;
-
-            if (i == id)
-                n = currentSlot.NormalYield[i] * 2;
-            else
-                n = currentSlot.NormalYield[i];
-
-            string s = string.Format("{0} {1}",
-                n, GameManager.instance.ProductData[i].productName);
-
-            btnYieldTexts[i].text = s;
         }
     }
     public GameObject GenerateFoodIcon()

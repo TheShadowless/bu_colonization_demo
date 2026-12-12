@@ -7,6 +7,8 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 {
     private bool dragging;
     private Vector3 originalScale;
+    private Transform originParent;
+    private Vector2 originPosition;
     [SerializeField] private Image statusIcon;
     [SerializeField]
     private Image unitImage;
@@ -21,6 +23,7 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     [SerializeField]
     private TerrainSlot terrainSlot;
+    public TerrainSlot AssignedTerrain => terrainSlot;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,7 +49,8 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     {
         if (UIManager.instance.IsProfessionOpen || UIManager.instance.InEurope) return;
         dragging = true;
-        iconParent = transform.parent;
+        originParent = iconParent = transform.parent;
+        originPosition = ((RectTransform)transform).anchoredPosition;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         unitImage.raycastTarget = false;
@@ -63,6 +67,8 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         if (!dragging) return;
         dragging = false;
         transform.SetParent(iconParent);
+        if (iconParent == originParent)
+            ((RectTransform)transform).anchoredPosition = originPosition;
         UpdateWorkplaceLayout();
         unitImage.raycastTarget = true;
         UIManager.instance.PreviewWorkshopDrop(null);
@@ -112,7 +118,7 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         if (eventData.button == PointerEventData.InputButton.Right && (landUnit.UnitStatus == UnitStatus.None || landUnit.UnitStatus == UnitStatus.ToBoard || landUnit.UnitStatus == UnitStatus.Hidden))
         { UIManager.instance.CurLandUnit=landUnit; UIManager.instance.CurUnitIcon=this; UIManager.instance.ToggleOrderPanel(true); return; }
         if (!dragging && terrainSlot != null && eventData.button == PointerEventData.InputButton.Left &&
-            !UIManager.instance.IsProfessionOpen) UIManager.instance.SelectProfession(terrainSlot);
+            !UIManager.instance.IsProfessionOpen) UIManager.instance.SelectProfession(terrainSlot, this);
     }
     public void CheckStatusIcon()
     {

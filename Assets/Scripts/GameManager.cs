@@ -902,78 +902,8 @@ public class GameManager : MonoBehaviour
         }
         return destHex;
     }
-    public int GetIfProductIDDoubledFromExpert(Hex hex)
-    {
-        LandUnit landUnit = (LandUnit)hex.Labor;
-        if (landUnit == null)
-            return -1;
-
-        int productID = -1;
-
-        switch (landUnit.LandUnitType)
-        {
-            case LandUnitType.Farmers:
-                if (hex.HexType != HexType.Ocean)
-                    productID = 0;//Corn
-                break;
-            case LandUnitType.Fishermen:
-                if (hex.HexType == HexType.Ocean)
-                    productID = 0;//Fish
-                break;
-            case LandUnitType.SugarPlanters:
-                productID = 1;
-                break;
-            case LandUnitType.TobaccoPlanters:
-                productID = 2;
-                break;
-            case LandUnitType.CottonPlanters:
-                productID = 3;
-                break;
-            case LandUnitType.FurTrappers:
-                productID = 4;
-                break;
-            case LandUnitType.Lumberjacks:
-                productID = 5;
-                break;
-            case LandUnitType.OreMiners:
-                productID = 6;
-                break;
-            case LandUnitType.SilverMiners:
-                productID = 7;
-                break;
-            case LandUnitType.Ranchers:
-                productID = 8;
-                break;
-            case LandUnitType.RumDistillers:
-                productID = 9;
-                break;
-            case LandUnitType.Tobacconists:
-                productID = 10;
-                break;
-            case LandUnitType.CottonWeavers:
-                productID = 11;
-                break;
-            case LandUnitType.FurTraders:
-                productID = 12;
-                break;
-            case LandUnitType.Blacksmiths:
-                productID = 14;
-                break;
-            case LandUnitType.Gunsmiths:
-                productID = 15;
-                break;
-            case LandUnitType.Carpenters:
-                productID = 16;//Hammers
-                break;
-            case LandUnitType.FirebrandPreachers:
-                productID = 17;//Crosses
-                break;
-            case LandUnitType.Statesmen:
-                productID = 18;//Bells
-                break;
-        }
-        return productID;
-    }
+    public int GetIfProductIDDoubledFromExpert(Hex hex) =>
+        hex != null ? YieldRules.SpecialistProduct(hex, hex.Labor as LandUnit) : -1;
     public void ToAttackNationAtPeace(Unit defender)
     {
         if (defender.Faction != null)

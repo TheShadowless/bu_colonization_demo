@@ -35,6 +35,10 @@ public class Town : MonoBehaviour, IPointerClickHandler
         new WorkshopRecipe(14, 15, LandUnitType.Gunsmiths, "Tools", "Muskets")
     };
 
+    private readonly int[] lastProduction = new int[YieldRules.ProductCount];
+    public bool HasCompletedProduction { get; private set; }
+    public int GetLastProductionChange(int productId) => lastProduction[productId];
+
     private readonly LandUnit[] workshopWorkers = new LandUnit[WorkshopRecipes.Length];
     private readonly int[] fieldYieldThisTurn = new int[YieldRules.RawProductCount];
     [SerializeField] private int crossNum;
@@ -109,7 +113,7 @@ public class Town : MonoBehaviour, IPointerClickHandler
             if (worker == null || worker.CurHex != curHex || worker.Faction != faction ||
                 worker.UnitStatus != UnitStatus.WorkInField || hex.YieldID < 0 ||
                 hex.YieldID >= YieldRules.RawProductCount) continue;
-            totalYieldThisTurn[hex.YieldID] += YieldRules.NormalYield(hex, hex.YieldID) * (gameManager.GetIfProductIDDoubledFromExpert(hex) == hex.YieldID ? 2 : 1);
+            totalYieldThisTurn[hex.YieldID] += YieldRules.FieldYield(hex, hex.YieldID, worker as LandUnit);
         }
         System.Array.Copy(totalYieldThisTurn, fieldYieldThisTurn, fieldYieldThisTurn.Length);
         ApplyWorkshopYields();
@@ -175,6 +179,15 @@ public class Town : MonoBehaviour, IPointerClickHandler
             UIManager.instance != null && !UIManager.instance.IsTownOpen)
             gameManager.SetupCurrentTown(this);
     }
-    public void AccumulateToWarehouse() { RecalculateProduction(); for(int i=0;i<16;i++) warehouse[i] += totalYieldThisTurn[i]; }
+    public void AccumulateToWarehouse()
+    {
+        RecalculateProduction();
+        for (int i = 0; i < YieldRules.ProductCount; i++)
+        {
+            lastProduction[i] = totalYieldThisTurn[i];
+            warehouse[i] += lastProduction[i];
+        }
+        HasCompletedProduction = true;
+    }
 
 }
