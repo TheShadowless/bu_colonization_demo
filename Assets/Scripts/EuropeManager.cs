@@ -141,14 +141,20 @@ public class EuropeManager : MonoBehaviour
         shipsReachEurope.Clear();
     }
 
+    public (int bid, int ask) PricesAt(int i, int quantity)
+    {
+        var product = GameManager.instance.ProductData[i];
+        int adjustment = (NormalStock - quantity) / StockPerPriceStep;
+        return EUStock.LimitPrices(product.startBid + adjustment, product.startAsk + adjustment);
+    }
+
     public int UpdateEuropePrice(int i)
     {
         var stock = europeStocks[i];
-        var product = GameManager.instance.ProductData[i];
-        int adjustment = (NormalStock - stock.Quantity) / StockPerPriceStep;
+        var price = PricesAt(i, stock.Quantity);
         int previousBid = stock.BidPrice;
         int previousAsk = stock.AskPrice;
-        stock.SetPrices(product.startBid + adjustment, product.startAsk + adjustment);
+        stock.SetPrices(price.bid, price.ask);
         int change = stock.AskPrice - previousAsk;
         if (change == 0) change = stock.BidPrice - previousBid;
         if (change != 0) UIManager.instance.RefreshEuropePrice(i);
@@ -163,15 +169,29 @@ public class EuropeManager : MonoBehaviour
         UIManager.instance.UpdateIconsFromEuropeToNewWorld();
     }
 
+    private static bool ReadyToBoard(LandUnit unit) =>
+        unit.UnitType == UnitType.Land && unit.UnitStatus == UnitStatus.ToBoard;
+
+    public int WaitingPassengers
+    {
+        get
+        {
+            int count = 0;
+            foreach (var unit in landUnitsInEurope)
+                if (ReadyToBoard(unit)) count++;
+            return count;
+        }
+    }
+
     public void CheckIfPassengerInEuropeReadyToBoardShip(NavalUnit ship)
     {
         List<LandUnit> unitsToRemove = new List<LandUnit>();
 
         foreach (LandUnit landUnit in landUnitsInEurope)
         {
-            if (landUnit.UnitType == UnitType.Land && landUnit.UnitStatus == UnitStatus.ToBoard)
+            if (ReadyToBoard(landUnit))
             {
-                if ((ship.Passengers.Count + ship.CargoList.Count) < ship.CargoHoldNum)
+                if (ship.FreeHolds > 0)
                 {
                     landUnit.BoardingShip(ship);
                     landUnit.gameObject.SetActive(false);

@@ -28,7 +28,7 @@ public class ToNewWorldSlot : MonoBehaviour, IDropHandler
         EUMgr.AllowToGoToNewWorld(shipDrag.Ship); //go to New World
 
         if (FrontierJournal.Instance)
-            FrontierJournal.Instance.Departed(EUMgr.LandUnitsInEurope.FindAll(u => u.UnitStatus == UnitStatus.ToBoard).Count);
+            FrontierJournal.Instance.Departed(EUMgr.WaitingPassengers);
         UIMgr.DestroyOldUnitDrag();
         UIMgr.SetupUnitDragInEuropePort();
     }

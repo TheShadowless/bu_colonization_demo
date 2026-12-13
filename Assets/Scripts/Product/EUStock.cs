@@ -26,11 +26,13 @@ public class EUStock
         quantity = q;
     }
 
-    public void SetPrices(int bid, int ask)
+    public static (int bid, int ask) LimitPrices(int bid, int ask)
     {
-        askPrice = Mathf.Clamp(ask, 1, 20);
-        bidPrice = Mathf.Clamp(bid, 0, askPrice - 1);
+        ask = Mathf.Clamp(ask, 1, 20);
+        return (Mathf.Clamp(bid, 0, ask - 1), ask);
     }
+
+    public void SetPrices(int bid, int ask) => (bidPrice, askPrice) = LimitPrices(bid, ask);
 
     public void UpdateQuantity(int increment)
     {

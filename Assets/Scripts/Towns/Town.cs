@@ -102,21 +102,45 @@ public class Town : MonoBehaviour, IPointerClickHandler
     {
         if (totalYieldThisTurn == null || totalYieldThisTurn.Length != YieldRules.ProductCount)
             totalYieldThisTurn = new int[YieldRules.ProductCount];
-        System.Array.Clear(totalYieldThisTurn, 0, totalYieldThisTurn.Length);
-        System.Array.Clear(fieldYieldThisTurn, 0, fieldYieldThisTurn.Length);
+        if (curHex != null) curHex.YieldID = 0;
+        CalculateProduction(totalYieldThisTurn, fieldYieldThisTurn, null, null, -1);
+    }
+
+    // Use the settlement calculation without moving a worker or writing to the warehouse.
+    public int[] PreviewField(LandUnit worker, Hex target, int product)
+    {
+        var net = new int[YieldRules.ProductCount];
+        CalculateProduction(net, new int[YieldRules.RawProductCount], worker, target, product);
+        return net;
+    }
+
+    private void CalculateProduction(int[] net, int[] harvest, LandUnit moving, Hex target, int product)
+    {
+        System.Array.Clear(net, 0, net.Length);
+        System.Array.Clear(harvest, 0, harvest.Length);
         if (curHex == null || gameManager == null) return;
-        curHex.YieldID = 0;
-        totalYieldThisTurn[0] = YieldRules.NormalYield(curHex, 0);
+        net[0] = YieldRules.NormalYield(curHex, 0);
         foreach (var hex in HexCalculator.GetHexAround(gameManager.AllHexes, curHex))
         {
             var worker = hex.Labor;
             if (worker == null || worker.CurHex != curHex || worker.Faction != faction ||
                 worker.UnitStatus != UnitStatus.WorkInField || hex.YieldID < 0 ||
                 hex.YieldID >= YieldRules.RawProductCount) continue;
-            totalYieldThisTurn[hex.YieldID] += YieldRules.FieldYield(hex, hex.YieldID, worker as LandUnit);
+            if (worker != moving)
+                net[hex.YieldID] += YieldRules.FieldYield(hex, hex.YieldID, worker as LandUnit);
         }
-        System.Array.Copy(totalYieldThisTurn, fieldYieldThisTurn, fieldYieldThisTurn.Length);
-        ApplyWorkshopYields();
+        if (moving != null && target != null && product >= 0 && product < harvest.Length)
+            net[product] += YieldRules.FieldYield(target, product, moving);
+        System.Array.Copy(net, harvest, harvest.Length);
+        for (int i = 0; i < workshopWorkers.Length; i++)
+        {
+            var worker = GetWorkshopWorker(i);
+            if (worker == null || worker == moving) continue;
+            var recipe = WorkshopRecipes[i];
+            int batches = Batches(recipe, worker, harvest);
+            net[recipe.Input] -= batches * recipe.InputPerBatch;
+            net[recipe.Output] += batches;
+        }
     }
 
     public LandUnit GetWorkshopWorker(int index)
@@ -143,33 +167,25 @@ public class Town : MonoBehaviour, IPointerClickHandler
     {
         var worker = GetWorkshopWorker(index);
         if (worker == null) return 0;
-        var recipe = WorkshopRecipes[index];
+        return Batches(WorkshopRecipes[index], worker, fieldYieldThisTurn);
+    }
+
+    private int Batches(WorkshopRecipe recipe, LandUnit worker, int[] harvest)
+    {
         int capacity = worker.LandUnitType == recipe.Specialist ? 2 : 1;
-        return Mathf.Clamp(GetAvailableWorkshopInput(recipe) / recipe.InputPerBatch, 0, capacity);
+        return Mathf.Clamp(GetAvailableWorkshopInput(recipe, harvest) / recipe.InputPerBatch, 0, capacity);
     }
 
     public int GetMissingWorkshopInput(int index)
     {
         var recipe = WorkshopRecipes[index];
-        return Mathf.Max(0, recipe.InputPerBatch - GetAvailableWorkshopInput(recipe));
+        return Mathf.Max(0, recipe.InputPerBatch - GetAvailableWorkshopInput(recipe, fieldYieldThisTurn));
     }
 
-    private int GetAvailableWorkshopInput(WorkshopRecipe recipe)
+    private int GetAvailableWorkshopInput(WorkshopRecipe recipe, int[] harvest)
     {
-        int harvested = recipe.Input < fieldYieldThisTurn.Length ? fieldYieldThisTurn[recipe.Input] : 0;
+        int harvested = recipe.Input < harvest.Length ? harvest[recipe.Input] : 0;
         return warehouse[recipe.Input] + harvested;
-    }
-
-    private void ApplyWorkshopYields()
-    {
-        for (int i = 0; i < workshopWorkers.Length; i++)
-        {
-            int batches = GetWorkshopBatches(i);
-            if (batches == 0) continue;
-            var recipe = WorkshopRecipes[i];
-            totalYieldThisTurn[recipe.Input] -= batches * recipe.InputPerBatch;
-            totalYieldThisTurn[recipe.Output] += batches;
-        }
     }
 
     public void OnPointerClick(PointerEventData eventData)

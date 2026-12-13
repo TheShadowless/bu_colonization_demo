@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 using TMPro;
 using UnityEngine.UI;
 
-public class StockSlot : MonoBehaviour, IDropHandler
+public class StockSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField]
     private Town town;
@@ -187,6 +187,18 @@ public class StockSlot : MonoBehaviour, IDropHandler
     {
         if (stockDrag != null)
             stockDrag.Image.raycastTarget = flag;
+    }
+
+    public void OnPointerEnter(PointerEventData e)
+    {
+        if (marketProductName && uiMgr.InEurope && uiMgr.TradePreview)
+            uiMgr.TradePreview.Buy(productId, false);
+    }
+
+    public void OnPointerExit(PointerEventData e)
+    {
+        if (marketProductName && uiMgr && uiMgr.TradePreview)
+            uiMgr.TradePreview.ClearHover();
     }
 
     public void RefreshEuropePrice()

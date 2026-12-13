@@ -23,6 +23,8 @@ public class ShipDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
         shipImage.raycastTarget = false;
+        var ui = UIManager.instance;
+        if (ui.InEurope && ui.TradePreview) ui.TradePreview.Departure(ship);
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -34,6 +36,8 @@ public class ShipDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     public void OnEndDrag(PointerEventData eventData)
     {
         //Debug.Log("End Drag");
+        var ui = UIManager.instance;
+        if (ui.InEurope && ui.TradePreview) ui.TradePreview.EndDrag();
         transform.SetParent(iconParent);
         shipImage.raycastTarget = true;
         transform.position = iconParent.position;

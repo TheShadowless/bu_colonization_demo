@@ -136,24 +136,24 @@ public class NavalUnit : Unit
         }
     }
 
+    public int FreeHolds => Mathf.Max(0, cargoHoldNum - cargoList.Count - passengers.Count);
+
+    public int CargoSpace(int hold, int product)
+    {
+        if (hold < 0 || hold >= cargoHoldNum) return 0;
+        if (hold >= cargoList.Count)
+            return FreeHolds > 0 ? 100 : 0;
+        var existing = cargoList[hold];
+        return existing.ProductID == product ? Mathf.Max(0, 100 - existing.Quantity) : 0;
+    }
+
     public int AddCargo(int id, Cargo newCargo)
     {
         if (newCargo == null || newCargo.Quantity <= 0) return 0;
-        if (id < 0 || id >= cargoHoldNum) return newCargo.Quantity;
-        int accepted;
-        if (id < cargoList.Count)
-        {
-            var existing = cargoList[id];
-            if (existing.ProductID != newCargo.ProductID) return newCargo.Quantity;
-            accepted = Mathf.Min(newCargo.Quantity, Mathf.Max(0, 100 - existing.Quantity));
-            existing.Quantity += accepted;
-        }
-        else
-        {
-            if (cargoList.Count + passengers.Count >= cargoHoldNum) return newCargo.Quantity;
-            accepted = Mathf.Min(100, newCargo.Quantity);
-            cargoList.Add(new Cargo(newCargo.ProductID, accepted));
-        }
+        int accepted = Mathf.Min(newCargo.Quantity, CargoSpace(id, newCargo.ProductID));
+        if (accepted == 0) return newCargo.Quantity;
+        if (id < cargoList.Count) cargoList[id].Quantity += accepted;
+        else cargoList.Add(new Cargo(newCargo.ProductID, accepted));
         return newCargo.Quantity - accepted;
     }
 }

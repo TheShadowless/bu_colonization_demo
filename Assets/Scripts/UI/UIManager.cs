@@ -25,6 +25,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text labelQuestionText;
     [SerializeField] private TMP_Text professionContextText;
     private UnitDrag pendingWorker;
+    [SerializeField] private FieldPlanner fieldPlanner;
+    [SerializeField] private TradePreview tradePreview;
+    public TradePreview TradePreview => tradePreview;
     [SerializeField] private TMP_Text[] btnYieldTexts;
     [SerializeField] private Button[] professionButtons;
     [SerializeField] private Image[] professionImages;
@@ -389,8 +392,18 @@ public class UIManager : MonoBehaviour
     {
         if (IsProfessionOpen || slot == null || !slot.CanAssign(drag)) return;
 
-        currentSlot = slot;
         pendingWorker = drag;
+        PreviewTerrain(slot);
+        blockImage.SetActive(true);
+        professionPanel.SetActive(true);
+    }
+
+    public void PreviewTerrain(TerrainSlot slot)
+    {
+        var drag = pendingWorker;
+        if (!slot || !drag || !slot.CanAssign(drag)) return;
+        currentSlot = slot;
+        if (fieldPlanner) fieldPlanner.Present(areaSlots, slot, drag);
         var worker = drag.LandUnit;
         var products = GameManager.instance.ProductData;
         labelQuestionText.text = "เลือกงานให้" + worker.UnitName;
@@ -422,6 +435,8 @@ public class UIManager : MonoBehaviour
             string role = i == 0 && slot.Hex.HexType == HexType.Ocean ? "ชาวประมง" : Professions[i];
             string yieldLine = amount > 0 ? $"{amount} {products[i].productName} ต่อเทิร์น" : "พื้นที่นี้ผลิตไม่ได้";
             if (amount > baseline) yieldLine += $"  <color=#A1DBB8>(พื้นฐาน {baseline} ×2)</color>";
+            if (amount > 0 && GameManager.instance.AwaitsExport(i))
+                role += "   <color=#F7D18E>ราชสำนักรอรับ</color>";
             btnYieldTexts[i].text = $"{role}\n{yieldLine}";
             bool available = amount > 0;
             btnYieldTexts[i].color = available ? new Color32(244, 235, 218, 255) : new Color32(163, 180, 181, 255);
@@ -429,9 +444,6 @@ public class UIManager : MonoBehaviour
             professionImages[i].color = available ? Color.white : new Color(1f, 1f, 1f, .48f);
             professionImages[i].sprite = products[i].IconFor(slot.Hex);
         }
-
-        blockImage.SetActive(true);
-        professionPanel.SetActive(true);
     }
 
     private static string TerrainName(Hex hex) =>
@@ -531,6 +543,7 @@ public class UIManager : MonoBehaviour
     }
     public void SetupCargoSlot(NavalUnit ship, CargoSlot[] cargoSlots)
     {
+        if (cargoSlots == cargoSlotsEurope && tradePreview) tradePreview.SelectShip(ship);
         for (int i = 0; i < cargoSlots.Length; i++)
         {
             if (i < ship.CargoHoldNum)
@@ -677,6 +690,7 @@ public class UIManager : MonoBehaviour
 
             SetupShipsToEurope(EuropeManager.instance.ShipsToEurope);
             SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);
+            if (tradePreview) tradePreview.SelectShip(null);
             SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
             SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
             DestroyOldUnitDrag();
@@ -767,6 +781,7 @@ public class UIManager : MonoBehaviour
 
         DeleteAllCargoDragsInSlots(cargoSlotsEurope);
         DisableAllCargoSlots(cargoSlotsEurope);
+        if (tradePreview) tradePreview.SelectShip(null);
         SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
     }
     public void ShowColonyClearLandText()

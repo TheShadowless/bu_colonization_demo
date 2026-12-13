@@ -62,6 +62,8 @@ public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         transform.SetAsLastSibling();
         image.raycastTarget = false;
 
+        var ui = UIManager.instance;
+        if (ui.InEurope && ui.TradePreview) ui.TradePreview.Buy(stockSlot.ProductId, true);
         StockDragSetQuantity();
     }
 
@@ -82,6 +84,9 @@ public class StockDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         stockSlot.UpdateQuantityStock(cargo.Quantity);
         if (UIManager.instance.InEurope && cargo.Quantity < reservedQuantity)
             EuropeManager.instance.UpdateEuropePrice(stockSlot.ProductId);
+        var ui = UIManager.instance;
+        if (ui.InEurope && ui.TradePreview)
+            ui.TradePreview.FinishPurchase(stockSlot.ProductId, reservedQuantity - cargo.Quantity);
         reservedQuantity = 0;
         cargo.Quantity = 0;
     }

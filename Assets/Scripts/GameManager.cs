@@ -814,6 +814,14 @@ public class GameManager : MonoBehaviour
         return productId >= 0 && productId < royalExports.Length ? royalExports[productId] : 0;
     }
 
+    public bool AwaitsExport(int id)
+    {
+        if (!HasRoyalOrders || GetRoyalExportTotal(id) != 0) return false;
+        foreach (int item in RoyalExportProducts)
+            if (item == id) return true;
+        return false;
+    }
+
     public void RecordRoyalExport(int productId, int quantity)
     {
         if (!HasRoyalOrders || quantity <= 0) return;

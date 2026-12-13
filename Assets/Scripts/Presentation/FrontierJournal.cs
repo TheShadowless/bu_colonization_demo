@@ -18,7 +18,7 @@ public sealed class FrontierJournal : MonoBehaviour
 
     private readonly List<(FrontierRole role, string text)> entries = new();
     private readonly HashSet<string> learned = new();
-    private readonly Dictionary<Town, (int product, int forecast)> plans = new();
+    private readonly Dictionary<Town, (int product, int forecast, int? previous)> plans = new();
     private readonly Dictionary<Town, int> tracked = new();
     private readonly Dictionary<Town, string> reports = new();
     private Town firstTown;
@@ -189,7 +189,7 @@ public sealed class FrontierJournal : MonoBehaviour
     {
         suggested = null;
         if (reports.Remove(town, out string report))
-            Note(FrontierRole.ColonyAdviser, "ผู้ดูแลเมือง", report + " • กดดูผลเทิร์นก่อนเพื่อตรวจคลัง");
+            Note(FrontierRole.ColonyAdviser, "ผู้ดูแลเมือง", report + " • ดูรายละเอียดที่คลัง");
         if (Shipping(town)) return;
         if (tracked.ContainsKey(town)) return;
         bool idle = town.CurHex.UnitsInHex.Exists(u => u is LandUnit && u.Faction == town.Faction && u.UnitStatus == UnitStatus.None);
@@ -207,7 +207,7 @@ public sealed class FrontierJournal : MonoBehaviour
             {
                 int amount = field.NormalYield[id];
                 if (amount <= 0) continue;
-                int priority = amount + (id >= 1 && id <= 3 && Game.GetRoyalExportTotal(id) == 0 ? 100 : id == 0 ? 50 : 0);
+                int priority = amount + (Game.AwaitsExport(id) ? 100 : id == 0 ? 50 : 0);
                 if (priority <= score) continue;
                 best = field;
                 bestId = id;
@@ -219,7 +219,7 @@ public sealed class FrontierJournal : MonoBehaviour
             Note(FrontierRole.ColonyAdviser, "ที่ปรึกษา", "ยังไม่มีพื้นที่ว่างที่ผลิตได้ ลองจัดคนเข้าโรงตีเหล็กหรือย้ายคนงานเดิม");
             return;
         }
-        string goal = bestId >= 1 && bestId <= 3 ? $"ราชสำนักรอ{NameOf(bestId)}" : $"เมืองต้องการ{NameOf(bestId)}";
+        string goal = Game.AwaitsExport(bestId) ? $"ราชสำนักรอ{NameOf(bestId)}" : $"เมืองต้องการ{NameOf(bestId)}";
         Note(FrontierRole.ColonyAdviser, "ที่ปรึกษา", $"{goal} ลากคนว่างไปช่องที่ชี้ หรือเลือกทำเลอื่นได้");
         suggested = best;
         fieldCue.SetParent(best.transform, false);
@@ -256,7 +256,7 @@ public sealed class FrontierJournal : MonoBehaviour
         {
             if (!town || !tracked.TryGetValue(town, out int id)) continue;
             town.RecalculateProduction();
-            plans[town] = (id, town.TotalYieldThisTurn[id]);
+            plans[town] = (id, town.TotalYieldThisTurn[id], town.HasCompletedProduction ? town.GetLastProductionChange(id) : (int?)null);
         }
     }
 
@@ -266,8 +266,14 @@ public sealed class FrontierJournal : MonoBehaviour
         {
             var town = pair.Key;
             if (!town || town.Faction != Game.PlayerFaction) continue;
-            var (id, forecast) = pair.Value;
-            string report = $"{town.TownName} • {NameOf(id)}สุทธิ คาด {forecast} ได้จริง {town.GetLastProductionChange(id)}";
+            var (id, forecast, previous) = pair.Value;
+            int actual = town.GetLastProductionChange(id);
+            string report = $"{town.TownName} • {NameOf(id)}สุทธิ คาด {forecast} ได้จริง {actual}";
+            if (previous.HasValue)
+            {
+                int delta = actual - previous.Value;
+                report += delta == 0 ? " • เท่าเทิร์นก่อน" : $" • เทียบเทิร์นก่อน {delta:+0;-0}";
+            }
             reports[town] = report;
             Note(FrontierRole.ColonyAdviser, "ผู้ดูแลเมือง", report, learned.Add("report:" + town.TownName + ":" + id));
         }
@@ -338,8 +344,8 @@ public sealed class FrontierJournal : MonoBehaviour
     public void PassengerOrder()
     {
         var port = EuropeManager.instance;
-        int waiting = port.LandUnitsInEurope.FindAll(u => u.UnitStatus == UnitStatus.ToBoard).Count;
-        bool fits = port.ShipsInEurope.Exists(s => s.CargoHoldNum - s.Passengers.Count - s.CargoList.Count >= waiting);
+        int waiting = port.WaitingPassengers;
+        bool fits = port.ShipsInEurope.Exists(s => s.FreeHolds >= waiting);
         Note(FrontierRole.NavalOfficer, "นายท่า", fits ? $"ผู้โดยสารรอ {waiting} คน ลากเรือที่มีที่พอไปช่องโลกใหม่" :
             $"ผู้โดยสารรอ {waiting} คน ไม่มีเรือลำเดียวที่รับได้ครบ ลองขนของลงหรือแบ่งเที่ยว");
     }

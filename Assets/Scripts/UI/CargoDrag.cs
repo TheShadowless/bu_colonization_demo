@@ -51,6 +51,7 @@ public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         transform.SetAsLastSibling();
         image.raycastTarget = false;
 
+        if (uiMgr.InEurope && uiMgr.TradePreview) uiMgr.TradePreview.Sell(cargo.ProductID, cargo.Quantity);
         CargoDragDeductQuantity();
         //Debug.Log("CargoDrag - Begin Drag");
         uiMgr.ToggleStockDragRaycast(false);
@@ -73,7 +74,7 @@ public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         if (cargo.Quantity > 0 && cargoListId < ship.CargoList.Count)
             ship.CargoList[cargoListId].Quantity += cargo.Quantity;
 
-        //Debug.Log("CargoDrag - End Drag - Return");
+        if (uiMgr.InEurope && uiMgr.TradePreview) uiMgr.TradePreview.EndDrag();
         uiMgr.ToggleStockDragRaycast(true);
     }
 
