@@ -89,7 +89,10 @@ public class CargoSlot : MonoBehaviour, IDropHandler
 
         }
         else
+        {
             uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlots);
+            if (FrontierJournal.Instance) FrontierJournal.Instance.Loaded(ship, stockDrag.Cargo.ProductID, accepted);
+        }
 
     }
 }

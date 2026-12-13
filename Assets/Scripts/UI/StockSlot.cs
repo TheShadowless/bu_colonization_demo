@@ -77,15 +77,17 @@ public class StockSlot : MonoBehaviour, IDropHandler
         {
             uiMgr.UpdateCargoSlots(cargoDrag.Ship, uiMgr.CargoSlotsEurope);
             //Sell to market
-            gameMgr.PlayerFaction.Money +=
-                sold * EUMgr.EuropeStocks[productId].BidPrice;
+            int bid = EUMgr.EuropeStocks[productId].BidPrice;
+            gameMgr.PlayerFaction.Money += sold * bid;
 
             uiMgr.UpdateMoneyEuropeText();
 
             EUMgr.UpdateEuropePrice(productId);
             gameMgr.RecordRoyalExport(productId, sold);
 
-            if (FrontierOverlay.Instance != null)
+            if (FrontierJournal.Instance)
+                FrontierJournal.Instance.Sold(productId, sold, bid, EUMgr.EuropeStocks[productId].BidPrice);
+            else if (FrontierOverlay.Instance != null)
                 FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.FirstEuropeSale);
         }
         else

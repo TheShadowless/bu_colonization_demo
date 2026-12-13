@@ -71,11 +71,11 @@ public class FrontierOverlay : MonoBehaviour
     static readonly string[] StoryBodies = {
         "จงออกเรือสำรวจโลกใหม่ และวางรากฐานอาณานิคม",
         "เรือคาราเวล พร้อมออกจากท่า เส้นทางใหม่เริ่มต้นจากที่นี่",
-        "มองเห็นแนวชายฝั่งแล้ว เตรียมนำเรือเข้าใกล้ฝั่ง",
-        "คณะสำรวจขึ้นฝั่งพร้อมเสบียง และเริ่มสำรวจพื้นที่",
-        "ชุมชนเล็กริมอ่าวเริ่มต้นขึ้น พร้อมบ้านและพื้นที่เก็บเสบียง",
+        "เห็นฝั่งแล้ว กัปตัน! จะส่งใครขึ้นไปสำรวจก่อนดี",
+        "เราขึ้นฝั่งแล้ว ที่ปรึกษากำลังรอให้ท่านเลือกทำเลเมืองแรก",
+        "บ้านหลังแรกพร้อมแล้ว มาจัดงานให้ชาวเมืองกันเถอะ  (Esc กลับแผนที่)",
         "สินค้าจากอาณานิคมถึงยุโรปแล้ว การเดินทางเริ่มสร้างผลตอบแทน",
-        "ขนเสบียง น้ำจืด และเครื่องมือขึ้น เรือคาราเวล ให้พร้อม ก่อนนำคณะสำรวจออกสู่โลกใหม่",
+        "ทหารกับนักบุกเบิกขึ้นเรือแล้ว กัปตัน เราต้องหาชายฝั่งที่เหมาะจะตั้งเมือง",
         "เรือมาถึงน่านน้ำโลกใหม่แล้ว เตรียมรับคำสั่งจากพระราชสำนัก"
     };
     static readonly string[] StoryButtons = {
@@ -98,7 +98,7 @@ public class FrontierOverlay : MonoBehaviour
     {
         if (!IsOpen || Keyboard.current == null) return;
         if (Keyboard.current.enterKey.wasPressedThisFrame) Accept();
-        else if (Keyboard.current.escapeKey.wasPressedThisFrame && current != null && current.cancel != null) Cancel();
+        else if (Keyboard.current.escapeKey.wasPressedThisFrame && current != null && (current.cancel != null || current.onCancel != null)) Cancel();
     }
 
     void OnDestroy()
@@ -115,10 +115,10 @@ public class FrontierOverlay : MonoBehaviour
 
     public bool HasSeen(FrontierStory story) => seenStories.Contains(story);
 
-    public bool ShowStoryOnce(FrontierStory story, Action onContinue = null)
+    public bool ShowStoryOnce(FrontierStory story, Action onContinue = null, Action onSkip = null, string body = null)
     {
         if (!seenStories.Add(story)) return false;
-        requests.Enqueue(new Request { story = story, onAccept = onContinue });
+        requests.Enqueue(new Request { story = story, onAccept = onContinue, onCancel = onSkip, body = body });
         Pump();
         return true;
     }
@@ -156,7 +156,7 @@ public class FrontierOverlay : MonoBehaviour
             foreach (var brand in view.storyBrand)
                 brand.SetActive(!showMap);
             view.storyTitle.text = StoryTitles[i];
-            view.storyBody.text = StoryBodies[i];
+            view.storyBody.text = current.body ?? StoryBodies[i];
             view.storyContinueLabel.text = StoryButtons[i];
             bool departure = current.story == FrontierStory.Departure;
             view.departureRoot.SetActive(departure);
@@ -177,6 +177,8 @@ public class FrontierOverlay : MonoBehaviour
             acceptRect.anchoredPosition = new Vector2(current.cancel == null ? 1262 : 1332, -291);
             acceptRect.sizeDelta = new Vector2(width, 80);
             view.acceptLabel.rectTransform.sizeDelta = new Vector2(width - 24, 64);
+            if (acceptRect.Find("Fill") is RectTransform fill)
+                fill.sizeDelta = new Vector2(width - 4, 76);
             view.dialogRoot.SetActive(true);
         }
     }
@@ -184,7 +186,7 @@ public class FrontierOverlay : MonoBehaviour
     public void Accept() => Complete(false);
     public void Cancel()
     {
-        if (current != null && current.cancel != null) Complete(true);
+        if (current != null && (current.cancel != null || current.onCancel != null)) Complete(true);
     }
 
     void Complete(bool cancelled)
@@ -199,4 +201,3 @@ public class FrontierOverlay : MonoBehaviour
         Pump();
     }
 }
-

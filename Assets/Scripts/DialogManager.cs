@@ -121,6 +121,7 @@ public class DialogManager : MonoBehaviour
     {
         GameManager.instance.CurForeignFaction.MetByPlayer = true;
         GameManager.instance.CurForeignFaction.AtPeaceWithPlayer = flag;
+        if (FrontierJournal.Instance) FrontierJournal.Instance.Treaty(GameManager.instance.CurForeignFaction.DisplayName, flag);
 
         if (flag)
             ToggleForeignDialog(false);
@@ -143,8 +144,12 @@ public class DialogManager : MonoBehaviour
 
     public void ShowScoutToMakeLandFall()
     {
-        dialogs[4].gameObject.SetActive(true);
-        dialogs[4].NotifyAboutMakingLandFall();
+        if (FrontierJournal.Instance) FrontierJournal.Instance.Scout();
+        else
+        {
+            dialogs[4].gameObject.SetActive(true);
+            dialogs[4].NotifyAboutMakingLandFall();
+        }
     }
     #endregion
 
@@ -193,8 +198,12 @@ public class DialogManager : MonoBehaviour
 
     public void ShowColonyNotifyBuildSettlement()
     {
-        ToggleColonyDialog(true);
-        dialogs[6].NotifyAboutBuildingSettlement();
+        if (FrontierJournal.Instance) FrontierJournal.Instance.Landfall();
+        else
+        {
+            ToggleColonyDialog(true);
+            dialogs[6].NotifyAboutBuildingSettlement();
+        }
     }
     #endregion
 
@@ -206,6 +215,11 @@ public class DialogManager : MonoBehaviour
 
     public void ShowMarketSummary(int increased, int decreased, string product, int bid, int ask)
     {
+        if (FrontierJournal.Instance)
+        {
+            FrontierJournal.Instance.Market(increased, decreased, product, bid, ask);
+            return;
+        }
         ToggleTradeDialog(true);
         dialogs[7].ShowMarketSummary(increased, decreased, product, bid, ask);
     }
@@ -219,6 +233,11 @@ public class DialogManager : MonoBehaviour
 
     public void ImmigrantsNotification(int id)
     {
+        if (FrontierJournal.Instance)
+        {
+            FrontierJournal.Instance.Immigrant(GameManager.instance.LandUnitData[id].unitName);
+            return;
+        }
         ToggleReligiousDialog(true);
 
         string unitName = GameManager.instance.LandUnitData[id].unitName;

@@ -238,6 +238,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         if (faction == gameMgr.PlayerFaction)
         {
             gameMgr.ClearDarkFogAroundUnit(this);
+            if (this is NavalUnit && FrontierJournal.Instance) FrontierJournal.Instance.Moved(this);
             ToggleBorder(true, SelectedBorder);
         }
         gameMgr.HideOtherLandUnits(this);

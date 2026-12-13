@@ -490,7 +490,8 @@ public class GameManager : MonoBehaviour
         if (faction == playerFaction)
         {
             UIManager.instance.RefreshRoyalOrders();
-            if (faction.Towns.Count == 1 && FrontierOverlay.Instance != null)
+            if (FrontierJournal.Instance) FrontierJournal.Instance.Founded(town);
+            else if (faction.Towns.Count == 1 && FrontierOverlay.Instance != null)
                 FrontierOverlay.Instance.ShowStoryOnce(FrontierStory.FirstColony);
         }
     }
@@ -608,6 +609,7 @@ public class GameManager : MonoBehaviour
         if (curUnit != null)
             curUnit.ToggleBorder(false, Unit.SelectedBorder);
 
+        if (FrontierJournal.Instance) FrontierJournal.Instance.BeforeTurn();
         year++;
         DialogManager.instance.ToggleAiMoveDialog(true);
 
@@ -657,6 +659,7 @@ public class GameManager : MonoBehaviour
         playerTurn = true;
         SelectPlayerFirstUnit();
         AccumulateStockAllTowns();
+        if (FrontierJournal.Instance) FrontierJournal.Instance.AfterTurn();
 
         EuropeManager.instance.RandomImmigrantsToNewWorld();
 
@@ -801,6 +804,7 @@ public class GameManager : MonoBehaviour
     public void ShowFirstKingDialogText()
     {
         HasRoyalOrders = true;
+        if (FrontierJournal.Instance) FrontierJournal.Instance.Depart();
         DialogManager.instance.ShowFirstKingQuestDialogText();
         UIManager.instance.RefreshRoyalOrders();
     }

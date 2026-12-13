@@ -89,6 +89,7 @@ public class EuropeManager : MonoBehaviour
             if (shipInTransit.TurnLeft == 1)
             {
                 shipsInEurope.Add(shipInTransit.Ship);
+                if (FrontierJournal.Instance) FrontierJournal.Instance.Arrived(shipInTransit.Ship);
                 shipsReachEurope.Add(shipInTransit);
 
                 //Passenger arrives Europe

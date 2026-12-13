@@ -165,6 +165,7 @@ public class UIManager : MonoBehaviour
 
     private void Update()
     {
+        if (FrontierOverlay.Instance && FrontierOverlay.Instance.IsOpen) return;
         if (FrontierProductionGuide.Instance != null && FrontierProductionGuide.Instance.IsOpen)
         {
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) FrontierProductionGuide.Instance.Close();
@@ -282,6 +283,7 @@ public class UIManager : MonoBehaviour
         DestroyAllShipIcons();
         SetupShipsInPort(curHex);
         SetupShipsCargoSlot(curHex);
+        if (FrontierJournal.Instance) FrontierJournal.Instance.EnterTown(curHex.Town);
         UpdateMoneyText();
     }
 
@@ -438,6 +440,8 @@ public class UIManager : MonoBehaviour
     public void SelectYield(int id)
     {
         if (currentSlot == null || !currentSlot.TryAssignYield(pendingWorker, id)) return;
+        if (FrontierJournal.Instance)
+            FrontierJournal.Instance.Assigned(GameManager.instance.CurTown, currentSlot.Hex, pendingWorker.LandUnit, id);
 
         CloseProfession();
         RebuildWorkerIcons();
@@ -678,6 +682,7 @@ public class UIManager : MonoBehaviour
             DestroyOldUnitDrag();
             SetupUnitDragInEuropePort();
             SetupStockSlotsEurope();
+            if (FrontierJournal.Instance) FrontierJournal.Instance.AtPort();
             UpdateMoneyEuropeText();
             RefreshRoyalOrders();
         }
@@ -876,6 +881,7 @@ public class UIManager : MonoBehaviour
                 break;
             case 1:
                 curLandUnit.UnitStatus = UnitStatus.ToBoard;
+                if (inEurope && FrontierJournal.Instance) FrontierJournal.Instance.PassengerOrder();
                 curUnitIcon.CheckStatusIcon();
                 break;
             case 2:

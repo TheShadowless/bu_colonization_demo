@@ -134,6 +134,7 @@ public class Dialog : MonoBehaviour
                     $"และอยู่ร่วมกันอย่างสงบหรือไม่");
         }
 
+        if (notiText != null) notiText.text += "\n<color=#FFD48A>หากปฏิเสธ ทั้งสองฝ่ายจะเข้าสู่สงคราม</color>";
         if (btnYes != null)
             btnYes.gameObject.SetActive(true);
 

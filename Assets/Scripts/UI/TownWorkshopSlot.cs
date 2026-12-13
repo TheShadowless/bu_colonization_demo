@@ -97,5 +97,6 @@ public sealed class TownWorkshopSlot : MonoBehaviour, IDropHandler
         drag.IconParent = workerAnchor;
         drag.transform.position = workerAnchor.position;
         ui.RefreshProduction();
+        if (FrontierJournal.Instance) FrontierJournal.Instance.Workshop(town, recipeIndex);
     }
 }
